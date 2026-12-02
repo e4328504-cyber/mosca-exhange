@@ -5,47 +5,54 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
     <title>MOSCA Обмен</title>
     <script src="https://telegram.org/js/telegram-web-app.js"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Manrope:wght@400;600&display=swap" rel="stylesheet">
     <style>
         * { margin: 0; padding: 0; box-sizing: border-box; }
         body {
-            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            font-family: 'Manrope', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
             background: #000;
             color: #fff;
             min-height: 100vh;
             overflow-x: hidden;
+            -webkit-tap-highlight-color: transparent;
         }
-        /* Видео на весь экран */
+        /* Видео на всю площадь экрана */
         .bg-video {
             position: fixed;
             top: 0; left: 0;
-            width: 100%; height: 100%;
+            width: 100vw; height: 100vh;
             object-fit: cover;
             z-index: -1;
         }
-        /* Тёмно-зелёное затемнение поверх видео */
+        /* Полупрозрачное затемнение поверх видео (не непрозрачный чёрный слой) */
         .bg-overlay {
             position: fixed;
-            top: 0; left: 0; width: 100%; height: 100%;
-            background: rgba(0, 20, 0, 0.75);
+            top: 0; left: 0; width: 100vw; height: 100vh;
+            background: rgba(0, 30, 15, 0.55);
             z-index: -1;
         }
         .container {
             max-width: 500px;
             margin: 0 auto;
-            padding: 24px 16px;
+            padding: 30px 20px;
             display: none;
             flex-direction: column;
             align-items: center;
-            gap: 14px;
+            gap: 16px;
+            min-height: 100vh;
+            justify-content: flex-start;
         }
         .container.active { display: flex; }
-        /* Логотип MOSCA с O-индикатором */
+        /* Логотип MOSCA — белый, с засечками, O с вертикальными полосами */
         .logo {
-            margin-top: 30px;
+            margin-top: 20px;
             text-align: center;
         }
         .logo-text {
-            font-size: 64px;
+            font-family: 'Playfair Display', serif;
+            font-size: 56px;
             font-weight: 900;
             letter-spacing: -1px;
             color: #fff;
@@ -55,109 +62,98 @@
             display: inline-block;
             width: 1.1em;
             height: 1.1em;
-            background: #0a1a0a;
+            background: transparent;
             border-radius: 50%;
             vertical-align: middle;
-            margin: 0 6px;
+            margin: 0 4px;
             position: relative;
-            overflow: hidden;
-            border: 2px solid rgba(255,255,255,0.2);
+            border: 1px solid rgba(255,255,255,0.3);
         }
         .logo-text .o::before {
             content: "";
             position: absolute;
-            top: 0; left: 0; width: 100%; height: 100%;
-            background: repeating-linear-gradient(
-                90deg,
-                #0a1a0b 0%,
-                #0a1a0b 22%,
-                #fff 22%,
-                #fff 28%,
-                #0a1a0b 28%,
-                #0a1a0b 36%,
-                #fff 36%,
-                #fff 42%,
-                #0a1a0b 42%,
-                #0a1a0b 50%,
-                #fff 50%,
-                #fff 56%,
-                #0a1a0b 56%,
-                #0a1a0b 64%,
-                #fff 64%,
-                #fff 70%,
-                #0a1a0b 70%,
-                #0a1a0b 78%,
-                #fff 78%,
-                #fff 84%,
-                #0a1a0b 84%,
-                #0a1a0b 92%,
-                #fff 92%,
-                #fff 98%,
-                #0a1a0b 98%,
-                #0a1a0b 100%
-            );
-            background-size: 200% 100%;
-            animation: equalizer 1.5s ease-in-out infinite;
+            top: 50%; left: 50%;
+            width: 60%; height: 2px;
+            background: #fff;
+            transform: translate(-50%, -50%);
+            animation: equalizer 1.4s ease-in-out infinite;
+        }
+        .logo-text .o::after {
+            content: "";
+            position: absolute;
+            top: 50%; left: 50%;
+            width: 2px; height: 60%;
+            background: #fff;
+            transform: translate(-50%, -50%);
+            animation: equalizer2 1.4s ease-in-out infinite;
         }
         @keyframes equalizer {
-            0%, 100% { background-position: 0 0; }
-            50% { background-position: 100% 0; }
+            0%, 100% { transform: translate(-50%, -50%) scaleX(1); opacity: 0.8; }
+            50% { transform: translate(-50%, -50%) scaleX(0.4); opacity: 1; }
+        }
+        @keyframes equalizer2 {
+            0%, 100% { transform: translate(-50%, -50%) scaleY(1); opacity: 0.8; }
+            50% { transform: translate(-50%, -50%) scaleY(0.4); opacity: 1; }
         }
         .logo-sub {
-            font-size: 17px;
+            font-family: 'Manrope', sans-serif;
+            font-size: 15px;
             font-weight: 600;
-            letter-spacing: 2px;
+            letter-spacing: 3px;
             color: rgba(255,255,255,0.9);
-            margin-top: 10px;
+            margin-top: 8px;
+            text-transform: uppercase;
         }
-        /* Кнопки */
+        /* Кнопки — прозрачные, тонкая тёмно-зелёная обводка, скруглённые углы */
         .btn-wide {
             width: 100%;
-            height: 60px;
+            height: 56px;
             border-radius: 14px;
-            border: 1px solid rgba(255,255,255,0.12);
+            border: 1px solid rgba(34, 197, 94, 0.35);
             background: rgba(255,255,255,0.03);
             color: #fff;
-            font-size: 19px;
-            font-weight: 600;
+            font-family: 'Manrope', sans-serif;
+            font-size: 17px;
+            font-weight: 500;
             cursor: pointer;
-            backdrop-filter: blur(8px);
+            backdrop-filter: blur(6px);
             transition: all 0.2s;
             display: flex;
             align-items: center;
             justify-content: center;
-            margin-bottom: 10px;
+            margin-bottom: 14px;
         }
         .btn-wide:active {
-            background: rgba(255,255,255,0.08);
-            border-color: rgba(255,255,255,0.25);
+            background: rgba(34, 197, 94, 0.1);
+            border-color: rgba(34, 197, 94, 0.6);
             transform: scale(0.98);
         }
         .btn-row {
             width: 100%;
             display: flex;
-            gap: 10px;
-            margin-bottom: 10px;
+            gap: 14px;
+            margin-bottom: 14px;
         }
         .btn-half {
             flex: 1;
-            height: 60px;
+            height: 56px;
             border-radius: 14px;
-            border: 1px solid rgba(255,255,255,0.12);
+            border: 1px solid rgba(34, 197, 94, 0.35);
             background: rgba(255,255,255,0.03);
             color: #fff;
-            font-size: 17px;
-            font-weight: 600;
+            font-family: 'Manrope', sans-serif;
+            font-size: 16px;
+            font-weight: 500;
             cursor: pointer;
-            backdrop-filter: blur(8px);
+            backdrop-filter: blur(6px);
             transition: all 0.2s;
             display: flex;
             align-items: center;
             justify-content: center;
         }
         .btn-half:active {
-            background: rgba(255,255,255,0.08);
-            border-color: rgba(255,255,255,0.25);
+            background: rgba(34, 197, 94, 0.1);
+            border-color: rgba(34, 197, 94, 0.6);
             transform: scale(0.98);
         }
         tg-main-button { display: none; }
@@ -190,49 +186,49 @@
 
     <div class="container" id="page-exchange">
         <div style="width:100%; text-align:center; margin-bottom:20px;">
-            <h2 style="font-size:22px;">ОБМЕН</h2>
+            <h2 style="font-size:22px; font-family:'Manrope', sans-serif; font-weight:600;">ОБМЕН</h2>
         </div>
         <button class="btn-wide" onclick="showPage('page-main')">Перейти на главный экран</button>
     </div>
 
     <div class="container" id="page-rates">
         <div style="width:100%; text-align:center; margin-bottom:24px;">
-            <h2 style="font-size:22px;">Курс USDT</h2>
+            <h2 style="font-size:22px; font-family:'Manrope', sans-serif; font-weight:600;">Курс USDT</h2>
         </div>
         <button class="btn-wide" onclick="showPage('page-main')">Перейти на главный экран</button>
     </div>
 
     <div class="container" id="page-orders">
         <div style="width:100%; text-align:center; margin-bottom:24px;">
-            <h2 style="font-size:22px;">Все заявки</h2>
+            <h2 style="font-size:22px; font-family:'Manrope', sans-serif; font-weight:600;">Все заявки</h2>
         </div>
         <button class="btn-wide" onclick="showPage('page-main')">Перейти на главный экран</button>
     </div>
 
     <div class="container" id="page-support">
         <div style="width:100%; text-align:center; margin-bottom:24px;">
-            <h2 style="font-size:22px;">Поддержка</h2>
+            <h2 style="font-size:22px; font-family:'Manrope', sans-serif; font-weight:600;">Поддержка</h2>
         </div>
         <button class="btn-wide" onclick="showPage('page-main')">Перейти на главный экран</button>
     </div>
 
     <div class="container" id="page-about">
         <div style="width:100%; text-align:center; margin-bottom:24px;">
-            <h2 style="font-size:22px;">О нас</h2>
+            <h2 style="font-size:22px; font-family:'Manrope', sans-serif; font-weight:600;">О нас</h2>
         </div>
         <button class="btn-wide" onclick="showPage('page-main')">Перейти на главный экран</button>
     </div>
 
     <div class="container" id="page-aml">
         <div style="width:100%; text-align:center; margin-bottom:24px;">
-            <h2 style="font-size:22px;">AML проверка</h2>
+            <h2 style="font-size:22px; font-family:'Manrope', sans-serif; font-weight:600;">AML проверка</h2>
         </div>
         <button class="btn-wide" onclick="showPage('page-main')">Перейти на главный экран</button>
     </div>
 
     <div class="container" id="page-referral">
         <div style="width:100%; text-align:center; margin-bottom:24px;">
-            <h2 style="font-size:22px;">Реферальная программа</h2>
+            <h2 style="font-size:22px; font-family:'Manrope', sans-serif; font-weight:600;">Реферальная программа</h2>
         </div>
         <button class="btn-wide" onclick="showPage('page-main')">Перейти на главный экран</button>
     </div>
@@ -241,8 +237,8 @@
         const tg = Telegram.WebApp;
         tg.expand();
         tg.ready();
-        tg.setHeaderColor('#0b1a0b');
-        tg.setBackgroundColor('#0b1a0b');
+        tg.setHeaderColor('#000000');
+        tg.setBackgroundColor('#000000');
 
         function showPage(id) {
             document.querySelectorAll('.container').forEach(c => c.classList.remove('active'));
@@ -259,4 +255,4 @@
     </script>
 
 </body>
-        </html>й
+    </html>
