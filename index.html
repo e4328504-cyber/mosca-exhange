@@ -1,140 +1,280 @@
 <!DOCTYPE html>
 <html lang="ru">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-  <meta name="theme-color" content="#000000">
-  <title>MOSCA</title>
-
-  <script src="https://telegram.org/js/telegram-web-app.js"></script>
-
-  <style>
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
-
-    html, body {
-      width: 100%;
-      height: 100%;
-      min-height: 100%;
-      overflow: hidden;
-      background: #000;
-      font-family: Arial, sans-serif;
-    }
-
-    #background-video {
-      position: fixed;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      z-index: 0;
-      pointer-events: none;
-    }
-
-    .overlay {
-      position: fixed;
-      inset: 0;
-      z-index: 1;
-      display: flex;
-      flex-direction: column;
-      justify-content: flex-end;
-      align-items: center;
-      padding: 30px 20px;
-      padding-bottom: max(35px, env(safe-area-inset-bottom));
-      pointer-events: none;
-    }
-
-    .exchange-button {
-      pointer-events: auto;
-      width: 100%;
-      max-width: 340px;
-      min-height: 58px;
-      border: 1px solid rgba(255,255,255,0.5);
-      border-radius: 16px;
-      background: rgba(0,0,0,0.55);
-      color: white;
-      font-size: 18px;
-      font-weight: bold;
-      cursor: pointer;
-      backdrop-filter: blur(10px);
-      -webkit-backdrop-filter: blur(10px);
-    }
-
-    .exchange-button:active {
-      transform: scale(0.98);
-    }
-
-    #video-error {
-      display: none;
-      position: fixed;
-      z-index: 2;
-      top: 15px;
-      left: 15px;
-      right: 15px;
-      padding: 12px;
-      color: white;
-      background: rgba(150,0,0,0.8);
-      border-radius: 8px;
-      font-size: 13px;
-      text-align: center;
-    }
-  </style>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>MOSCA Обмен</title>
+    <script src="https://telegram.org/js/telegram-web-app.js"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600&family=Playfair+Display:wght@700;900&display=swap" rel="stylesheet">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: 'Manrope', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            color: #fff;
+            min-height: 100vh;
+            overflow-x: hidden;
+            -webkit-tap-highlight-color: transparent;
+            background: #000;
+        }
+        /* Видеофон — оставлен без изменений */
+        .bg-video {
+            position: fixed;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: center;
+            z-index: 0;
+            pointer-events: none;
+        }
+        .bg-overlay {
+            position: fixed;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 15, 10, 0.35);
+            z-index: 1;
+            pointer-events: none;
+        }
+        .container {
+            max-width: 500px;
+            margin: 0 auto;
+            padding: 30px 20px;
+            display: none;
+            flex-direction: column;
+            align-items: center;
+            gap: 14px;
+            min-height: 100vh;
+            justify-content: flex-start;
+            position: relative;
+            z-index: 10;
+        }
+        .container.active { display: flex; }
+        .logo {
+            margin-top: 10px;
+            text-align: center;
+            cursor: pointer;
+        }
+        .logo-text {
+            font-family: 'Playfair Display', serif;
+            font-size: 56px;
+            font-weight: 900;
+            letter-spacing: -1px;
+            color: #fff;
+            line-height: 0.9;
+            display: inline-flex;
+            align-items: center;
+        }
+        .logo-o {
+            position: relative;
+            display: inline-block;
+            width: 1.1em;
+            height: 1.1em;
+            margin: 0 3px;
+        }
+        .logo-o::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            border: 1px solid rgba(255,255,255,0.5);
+            border-radius: 50%;
+        }
+        .logo-o .bar {
+            position: absolute;
+            left: 50%;
+            transform: translateX(-50%);
+            background: #fff;
+            width: 2px;
+            border-radius: 1px;
+            animation: equalizer 1.6s ease-in-out infinite;
+        }
+        .logo-o .bar:nth-child(1) { top: 20%; height: 60%; animation-delay: 0s; }
+        .logo-o .bar:nth-child(2) { top: 15%; height: 70%; animation-delay: 0.15s; }
+        .logo-o .bar:nth-child(3) { top: 10%; height: 80%; animation-delay: 0.3s; }
+        .logo-o .bar:nth-child(4) { top: 20%; height: 60%; animation-delay: 0.45s; }
+        .logo-o .bar:nth-child(5) { top: 25%; height: 50%; animation-delay: 0.6s; }
+        @keyframes equalizer {
+            0%, 100% { transform: translateX(-50%) scaleY(1); opacity: 0.9; }
+            50% { transform: translateX(-50%) scaleY(0.4); opacity: 0.6; }
+        }
+        .logo-sub {
+            font-family: 'Manrope', sans-serif;
+            font-size: 15px;
+            font-weight: 600;
+            letter-spacing: 3px;
+            color: rgba(255,255,255,0.9);
+            margin-top: 8px;
+            text-transform: uppercase;
+        }
+        .btn-wide {
+            width: 100%;
+            height: 56px;
+            border-radius: 14px;
+            border: 1px solid rgba(255,255,255,0.12);
+            background: rgba(255,255,255,0.03);
+            color: #fff;
+            font-family: 'Manrope', sans-serif;
+            font-size: 17px;
+            font-weight: 500;
+            cursor: pointer;
+            backdrop-filter: blur(4px);
+            transition: all 0.2s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 12px;
+        }
+        .btn-wide:active {
+            background: rgba(255,255,255,0.08);
+            border-color: rgba(255,255,255,0.3);
+            transform: scale(0.98);
+        }
+        .btn-row {
+            width: 100%;
+            display: flex;
+            gap: 12px;
+            margin-bottom: 12px;
+        }
+        .btn-half {
+            flex: 1;
+            height: 56px;
+            border-radius: 14px;
+            border: 1px solid rgba(255,255,255,0.12);
+            background: rgba(255,255,255,0.03);
+            color: #fff;
+            font-family: 'Manrope', sans-serif;
+            font-size: 16px;
+            font-weight: 500;
+            cursor: pointer;
+            backdrop-filter: blur(4px);
+            transition: all 0.2s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .btn-half:active {
+            background: rgba(255,255,255,0.08);
+            border-color: rgba(255,255,255,0.3);
+            transform: scale(0.98);
+        }
+        tg-main-button { display: none; }
+        .stub-title {
+            font-size: 22px;
+            font-weight: 600;
+            text-align: center;
+            margin-top: 60px;
+        }
+        .stub-text {
+            font-size: 15px;
+            color: rgba(255,255,255,0.6);
+            text-align: center;
+            margin-top: 12px;
+        }
+    </style>
 </head>
-
 <body>
 
-  <video
-    id="background-video"
-    autoplay
-    muted
-    loop
-    playsinline
-    webkit-playsinline
-    preload="auto"
-  >
-    <source src="./mosca-bg%20(1).mp4" type="video/mp4">
-  </video>
+    <video class="bg-video" autoplay muted loop playsinline webkit-playsinline preload="auto">
+        <source src="./mosca-bg%20(1).mp4" type="video/mp4">
+    </video>
+    <div class="bg-overlay"></div>
 
-  <div id="video-error">
-    Видео не загрузилось. Проверьте имя и расположение файла mosca-bg (1).mp4.
-  </div>
+    <div class="container active" id="page-main">
+        <div class="logo" onclick="showPage('page-main')">
+            <div class="logo-text">M<span class="logo-o"><div class="bar"></div><div class="bar"></div><div class="bar"></div><div class="bar"></div><div class="bar"></div></span>SCA</div>
+            <div class="logo-sub">ОБМЕН КРИПТОВАЛЮТ</div>
+        </div>
+        <button class="btn-wide" onclick="showPage('page-exchange')">Купить / Продать USDT</button>
+        <div class="btn-row">
+            <button class="btn-half" onclick="showPage('page-rates')">Курс</button>
+            <button class="btn-half" onclick="showPage('page-orders')">Все заявки</button>
+        </div>
+        <div class="btn-row">
+            <button class="btn-half" onclick="showPage('page-support')">Поддержка</button>
+            <button class="btn-half" onclick="showPage('page-about')">О нас</button>
+        </div>
+        <button class="btn-wide" onclick="showPage('page-aml')">AML проверка</button>
+        <button class="btn-wide" onclick="showPage('page-referral')">Реферальная программа</button>
+    </div>
 
-  <div class="overlay">
-    <button class="exchange-button" id="exchange-button">
-      Обмен
-    </button>
-  </div>
+    <div class="container" id="page-exchange">
+        <div class="logo" onclick="showPage('page-main')">
+            <div class="logo-text">M<span class="logo-o"><div class="bar"></div><div class="bar"></div><div class="bar"></div><div class="bar"></div><div class="bar"></div></span>SCA</div>
+            <div class="logo-sub">ОБМЕН КРИПТОВАЛЮТ</div>
+        </div>
+        <div class="stub-title">Купить / Продать USDT</div>
+        <div class="stub-text">Раздел в разработке</div>
+    </div>
 
-  <script>
-    const tg = window.Telegram?.WebApp;
+    <div class="container" id="page-rates">
+        <div class="logo" onclick="showPage('page-main')">
+            <div class="logo-text">M<span class="logo-o"><div class="bar"></div><div class="bar"></div><div class="bar"></div><div class="bar"></div><div class="bar"></div></span>SCA</div>
+            <div class="logo-sub">ОБМЕН КРИПТОВАЛЮТ</div>
+        </div>
+        <div class="stub-title">Курс</div>
+        <div class="stub-text">Раздел в разработке</div>
+    </div>
 
-    if (tg) {
-      tg.ready();
-      tg.expand();
-    }
+    <div class="container" id="page-orders">
+        <div class="logo" onclick="showPage('page-main')">
+            <div class="logo-text">M<span class="logo-o"><div class="bar"></div><div class="bar"></div><div class="bar"></div><div class="bar"></div><div class="bar"></div></span>SCA</div>
+            <div class="logo-sub">ОБМЕН КРИПТОВАЛЮТ</div>
+        </div>
+        <div class="stub-title">Все заявки</div>
+        <div class="stub-text">Раздел в разработке</div>
+    </div>
 
-    const video = document.getElementById('background-video');
-    const error = document.getElementById('video-error');
+    <div class="container" id="page-support">
+        <div class="logo" onclick="showPage('page-main')">
+            <div class="logo-text">M<span class="logo-o"><div class="bar"></div><div class="bar"></div><div class="bar"></div><div class="bar"></div><div class="bar"></div></span>SCA</div>
+            <div class="logo-sub">ОБМЕН КРИПТОВАЛЮТ</div>
+        </div>
+        <div class="stub-title">Поддержка</div>
+        <div class="stub-text">Раздел в разработке</div>
+    </div>
 
-    video.play().catch(() => {
-      error.style.display = 'block';
-    });
+    <div class="container" id="page-about">
+        <div class="logo" onclick="showPage('page-main')">
+            <div class="logo-text">M<span class="logo-o"><div class="bar"></div><div class="bar"></div><div class="bar"></div><div class="bar"></div><div class="bar"></div></span>SCA</div>
+            <div class="logo-sub">ОБМЕН КРИПТОВАЛЮТ</div>
+        </div>
+        <div class="stub-title">О нас</div>
+        <div class="stub-text">Раздел в разработке</div>
+    </div>
 
-    video.addEventListener('error', () => {
-      error.style.display = 'block';
-    });
+    <div class="container" id="page-aml">
+        <div class="logo" onclick="showPage('page-main')">
+            <div class="logo-text">M<span class="logo-o"><div class="bar"></div><div class="bar"></div><div class="bar"></div><div class="bar"></div><div class="bar"></div></span>SCA</div>
+            <div class="logo-sub">ОБМЕН КРИПТОВАЛЮТ</div>
+        </div>
+        <div class="stub-title">AML проверка</div>
+        <div class="stub-text">Раздел в разработке</div>
+    </div>
 
-    document.getElementById('exchange-button').addEventListener('click', () => {
-      if (tg) {
-        tg.sendData(JSON.stringify({
-          action: 'exchange'
-        }));
-      }
-    });
-  </script>
+    <div class="container" id="page-referral">
+        <div class="logo" onclick="showPage('page-main')">
+            <div class="logo-text">M<span class="logo-o"><div class="bar"></div><div class="bar"></div><div class="bar"></div><div class="bar"></div><div class="bar"></div></span>SCA</div>
+            <div class="logo-sub">ОБМЕН КРИПТОВАЛЮТ</div>
+        </div>
+        <div class="stub-title">Реферальная программа</div>
+        <div class="stub-text">Раздел в разработке</div>
+    </div>
+
+    <script>
+        const tg = Telegram.WebApp;
+        tg.expand();
+        tg.ready();
+        tg.setHeaderColor('#000000');
+        tg.setBackgroundColor('#000000');
+
+        function showPage(id) {
+            document.querySelectorAll('.container').forEach(c => c.classList.remove('active'));
+            document.getElementById(id).classList.add('active');
+            tg.MainButton.hide();
+        }
+    </script>
 
 </body>
-</html>
+                                                                                                         </html>
