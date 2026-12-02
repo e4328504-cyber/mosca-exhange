@@ -41,83 +41,93 @@
         .container {
             max-width: 500px;
             margin: 0 auto;
-            padding: 30px 20px;
+            padding: 20px 20px 40px;
             display: none;
             flex-direction: column;
             align-items: center;
-            gap: 12px;
+            gap: 10px;
             min-height: 100vh;
             justify-content: flex-start;
             position: relative;
             z-index: 10;
         }
         .container.active { display: flex; }
+
+        /* Логотип MOSCA — точная копия референса */
         .logo {
-            margin-top: 10px;
+            margin-top: 8px;
             text-align: center;
             cursor: pointer;
         }
-        .logo-text {
-            font-family: 'Playfair Display', serif;
-            font-size: 56px;
-            font-weight: 900;
-            letter-spacing: -1px;
-            color: #fff;
-            line-height: 0.9;
+        .logo-word {
             display: inline-flex;
             align-items: center;
+            gap: 2px;
+        }
+        .logo-letter {
+            font-family: 'Playfair Display', serif;
+            font-size: 48px;
+            font-weight: 900;
+            color: #fff;
+            line-height: 1;
         }
         .logo-o {
             position: relative;
-            display: inline-block;
-            width: 1.1em;
-            height: 1.1em;
-            margin: 0 3px;
+            width: 52px;
+            height: 52px;
         }
-        .logo-o::before {
-            content: "";
+        .logo-o-ring {
             position: absolute;
             inset: 0;
             border: 1px solid rgba(255,255,255,0.5);
             border-radius: 50%;
         }
-        .logo-o .bar {
+        .logo-o-bars {
+            position: absolute;
+            inset: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            pointer-events: none;
+        }
+        .logo-bar {
             position: absolute;
             left: 50%;
             transform: translateX(-50%);
-            background: #fff;
             width: 2px;
+            background: #fff;
             border-radius: 1px;
             animation: equalizer 1.6s ease-in-out infinite;
         }
-        .logo-o .bar:nth-child(1) { top: 20%; height: 60%; animation-delay: 0s; }
-        .logo-o .bar:nth-child(2) { top: 15%; height: 70%; animation-delay: 0.15s; }
-        .logo-o .bar:nth-child(3) { top: 10%; height: 80%; animation-delay: 0.3s; }
-        .logo-o .bar:nth-child(4) { top: 20%; height: 60%; animation-delay: 0.45s; }
-        .logo-o .bar:nth-child(5) { top: 25%; height: 50%; animation-delay: 0.6s; }
+        .logo-bar:nth-child(1) { top: 22%; height: 58%; animation-delay: 0s; }
+        .logo-bar:nth-child(2) { top: 16%; height: 70%; animation-delay: 0.15s; }
+        .logo-bar:nth-child(3) { top: 10%; height: 82%; animation-delay: 0.3s; }
+        .logo-bar:nth-child(4) { top: 22%; height: 58%; animation-delay: 0.45s; }
+        .logo-bar:nth-child(5) { top: 28%; height: 48%; animation-delay: 0.6s; }
         @keyframes equalizer {
             0%, 100% { transform: translateX(-50%) scaleY(1); opacity: 0.9; }
             50% { transform: translateX(-50%) scaleY(0.4); opacity: 0.6; }
         }
         .logo-sub {
             font-family: 'Manrope', sans-serif;
-            font-size: 15px;
+            font-size: 14px;
             font-weight: 600;
-            letter-spacing: 3px;
-            color: rgba(255,255,255,0.9);
-            margin-top: 8px;
+            letter-spacing: 2px;
+            color: rgba(255,255,255,0.85);
+            margin-top: 6px;
             text-transform: uppercase;
         }
+
         /* Кнопки — как на референсе */
         .btn-wide {
             width: 100%;
-            height: 56px;
-            border-radius: 14px;
+            height: 52px;
+            border-radius: 12px;
             border: 1px solid rgba(255,255,255,0.12);
             background: rgba(255,255,255,0.03);
             color: #fff;
             font-family: 'Manrope', sans-serif;
-            font-size: 17px;
+            font-size: 16px;
             font-weight: 500;
             cursor: pointer;
             backdrop-filter: blur(4px);
@@ -125,7 +135,7 @@
             display: flex;
             align-items: center;
             justify-content: center;
-            margin-bottom: 12px;
+            margin-bottom: 10px;
         }
         .btn-wide:active {
             background: rgba(255,255,255,0.08);
@@ -135,18 +145,18 @@
         .btn-row {
             width: 100%;
             display: flex;
-            gap: 12px;
-            margin-bottom: 12px;
+            gap: 10px;
+            margin-bottom: 10px;
         }
         .btn-half {
             flex: 1;
-            height: 56px;
-            border-radius: 14px;
+            height: 52px;
+            border-radius: 12px;
             border: 1px solid rgba(255,255,255,0.12);
             background: rgba(255,255,255,0.03);
             color: #fff;
             font-family: 'Manrope', sans-serif;
-            font-size: 16px;
+            font-size: 15px;
             font-weight: 500;
             cursor: pointer;
             backdrop-filter: blur(4px);
@@ -161,17 +171,18 @@
             transform: scale(0.98);
         }
         tg-main-button { display: none; }
+
         .stub-title {
-            font-size: 22px;
+            font-size: 20px;
             font-weight: 600;
             text-align: center;
-            margin-top: 60px;
+            margin-top: 50px;
         }
         .stub-text {
-            font-size: 15px;
+            font-size: 14px;
             color: rgba(255,255,255,0.6);
             text-align: center;
-            margin-top: 12px;
+            margin-top: 10px;
         }
     </style>
 </head>
@@ -184,7 +195,22 @@
 
     <div class="container active" id="page-main">
         <div class="logo" onclick="showPage('page-main')">
-            <div class="logo-text">M<span class="logo-o"><div class="bar"></div><div class="bar"></div><div class="bar"></div><div class="bar"></div><div class="bar"></div></span>SCA</div>
+            <div class="logo-word">
+                <span class="logo-letter">M</span>
+                <div class="logo-o">
+                    <div class="logo-o-ring"></div>
+                    <div class="logo-o-bars">
+                        <div class="logo-bar"></div>
+                        <div class="logo-bar"></div>
+                        <div class="logo-bar"></div>
+                        <div class="logo-bar"></div>
+                        <div class="logo-bar"></div>
+                    </div>
+                </div>
+                <span class="logo-letter">S</span>
+                <span class="logo-letter">C</span>
+                <span class="logo-letter">A</span>
+            </div>
             <div class="logo-sub">ОБМЕН КРИПТОВАЛЮТ</div>
         </div>
         <button class="btn-wide" onclick="showPage('page-exchange')">Купить / Продать USDT</button>
@@ -202,7 +228,22 @@
 
     <div class="container" id="page-exchange">
         <div class="logo" onclick="showPage('page-main')">
-            <div class="logo-text">M<span class="logo-o"><div class="bar"></div><div class="bar"></div><div class="bar"></div><div class="bar"></div><div class="bar"></div></span>SCA</div>
+            <div class="logo-word">
+                <span class="logo-letter">M</span>
+                <div class="logo-o">
+                    <div class="logo-o-ring"></div>
+                    <div class="logo-o-bars">
+                        <div class="logo-bar"></div>
+                        <div class="logo-bar"></div>
+                        <div class="logo-bar"></div>
+                        <div class="logo-bar"></div>
+                        <div class="logo-bar"></div>
+                    </div>
+                </div>
+                <span class="logo-letter">S</span>
+                <span class="logo-letter">C</span>
+                <span class="logo-letter">A</span>
+            </div>
             <div class="logo-sub">ОБМЕН КРИПТОВАЛЮТ</div>
         </div>
         <div class="stub-title">Купить / Продать USDT</div>
@@ -211,7 +252,22 @@
 
     <div class="container" id="page-rates">
         <div class="logo" onclick="showPage('page-main')">
-            <div class="logo-text">M<span class="logo-o"><div class="bar"></div><div class="bar"></div><div class="bar"></div><div class="bar"></div><div class="bar"></div></span>SCA</div>
+            <div class="logo-word">
+                <span class="logo-letter">M</span>
+                <div class="logo-o">
+                    <div class="logo-o-ring"></div>
+                    <div class="logo-o-bars">
+                        <div class="logo-bar"></div>
+                        <div class="logo-bar"></div>
+                        <div class="logo-bar"></div>
+                        <div class="logo-bar"></div>
+                        <div class="logo-bar"></div>
+                    </div>
+                </div>
+                <span class="logo-letter">S</span>
+                <span class="logo-letter">C</span>
+                <span class="logo-letter">A</span>
+            </div>
             <div class="logo-sub">ОБМЕН КРИПТОВАЛЮТ</div>
         </div>
         <div class="stub-title">Курс</div>
@@ -220,7 +276,22 @@
 
     <div class="container" id="page-orders">
         <div class="logo" onclick="showPage('page-main')">
-            <div class="logo-text">M<span class="logo-o"><div class="bar"></div><div class="bar"></div><div class="bar"></div><div class="bar"></div><div class="bar"></div></span>SCA</div>
+            <div class="logo-word">
+                <span class="logo-letter">M</span>
+                <div class="logo-o">
+                    <div class="logo-o-ring"></div>
+                    <div class="logo-o-bars">
+                        <div class="logo-bar"></div>
+                        <div class="logo-bar"></div>
+                        <div class="logo-bar"></div>
+                        <div class="logo-bar"></div>
+                        <div class="logo-bar"></div>
+                    </div>
+                </div>
+                <span class="logo-letter">S</span>
+                <span class="logo-letter">C</span>
+                <span class="logo-letter">A</span>
+            </div>
             <div class="logo-sub">ОБМЕН КРИПТОВАЛЮТ</div>
         </div>
         <div class="stub-title">Все заявки</div>
@@ -229,7 +300,22 @@
 
     <div class="container" id="page-support">
         <div class="logo" onclick="showPage('page-main')">
-            <div class="logo-text">M<span class="logo-o"><div class="bar"></div><div class="bar"></div><div class="bar"></div><div class="bar"></div><div class="bar"></div></span>SCA</div>
+            <div class="logo-word">
+                <span class="logo-letter">M</span>
+                <div class="logo-o">
+                    <div class="logo-o-ring"></div>
+                    <div class="logo-o-bars">
+                        <div class="logo-bar"></div>
+                        <div class="logo-bar"></div>
+                        <div class="logo-bar"></div>
+                        <div class="logo-bar"></div>
+                        <div class="logo-bar"></div>
+                    </div>
+                </div>
+                <span class="logo-letter">S</span>
+                <span class="logo-letter">C</span>
+                <span class="logo-letter">A</span>
+            </div>
             <div class="logo-sub">ОБМЕН КРИПТОВАЛЮТ</div>
         </div>
         <div class="stub-title">Поддержка</div>
@@ -238,7 +324,22 @@
 
     <div class="container" id="page-about">
         <div class="logo" onclick="showPage('page-main')">
-            <div class="logo-text">M<span class="logo-o"><div class="bar"></div><div class="bar"></div><div class="bar"></div><div class="bar"></div><div class="bar"></div></span>SCA</div>
+            <div class="logo-word">
+                <span class="logo-letter">M</span>
+                <div class="logo-o">
+                    <div class="logo-o-ring"></div>
+                    <div class="logo-o-bars">
+                        <div class="logo-bar"></div>
+                        <div class="logo-bar"></div>
+                        <div class="logo-bar"></div>
+                        <div class="logo-bar"></div>
+                        <div class="logo-bar"></div>
+                    </div>
+                </div>
+                <span class="logo-letter">S</span>
+                <span class="logo-letter">C</span>
+                <span class="logo-letter">A</span>
+            </div>
             <div class="logo-sub">ОБМЕН КРИПТОВАЛЮТ</div>
         </div>
         <div class="stub-title">О нас</div>
@@ -247,7 +348,22 @@
 
     <div class="container" id="page-aml">
         <div class="logo" onclick="showPage('page-main')">
-            <div class="logo-text">M<span class="logo-o"><div class="bar"></div><div class="bar"></div><div class="bar"></div><div class="bar"></div><div class="bar"></div></span>SCA</div>
+            <div class="logo-word">
+                <span class="logo-letter">M</span>
+                <div class="logo-o">
+                    <div class="logo-o-ring"></div>
+                    <div class="logo-o-bars">
+                        <div class="logo-bar"></div>
+                        <div class="logo-bar"></div>
+                        <div class="logo-bar"></div>
+                        <div class="logo-bar"></div>
+                        <div class="logo-bar"></div>
+                    </div>
+                </div>
+                <span class="logo-letter">S</span>
+                <span class="logo-letter">C</span>
+                <span class="logo-letter">A</span>
+            </div>
             <div class="logo-sub">ОБМЕН КРИПТОВАЛЮТ</div>
         </div>
         <div class="stub-title">AML проверка</div>
@@ -256,7 +372,22 @@
 
     <div class="container" id="page-referral">
         <div class="logo" onclick="showPage('page-main')">
-            <div class="logo-text">M<span class="logo-o"><div class="bar"></div><div class="bar"></div><div class="bar"></div><div class="bar"></div><div class="bar"></div></span>SCA</div>
+            <div class="logo-word">
+                <span class="logo-letter">M</span>
+                <div class="logo-o">
+                    <div class="logo-o-ring"></div>
+                    <div class="logo-o-bars">
+                        <div class="logo-bar"></div>
+                        <div class="logo-bar"></div>
+                        <div class="logo-bar"></div>
+                        <div class="logo-bar"></div>
+                        <div class="logo-bar"></div>
+                    </div>
+                </div>
+                <span class="logo-letter">S</span>
+                <span class="logo-letter">C</span>
+                <span class="logo-letter">A</span>
+            </div>
             <div class="logo-sub">ОБМЕН КРИПТОВАЛЮТ</div>
         </div>
         <div class="stub-title">Реферальная программа</div>
@@ -286,7 +417,6 @@
             showPage('page-main');
         });
 
-        // На старте скрываем кнопку назад (мы на главном)
         tg.BackButton.hide();
     </script>
 
