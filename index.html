@@ -7,7 +7,7 @@
     <script src="https://telegram.org/js/telegram-web-app.js"></script>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600&family=Playfair+Display:wght@700;900&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Playfair+Display:wght@700;900&display=swap" rel="stylesheet">
     <style>
         * { margin: 0; padding: 0; box-sizing: border-box; }
         body {
@@ -53,7 +53,7 @@
         }
         .container.active { display: flex; }
 
-        /* Логотип MOSCA — буква O с движущимися полосами внутри */
+        /* Логотип MOSCA — буква O статичная, с небоскрёбами Москва-Сити внутри */
         .logo {
             margin-top: 8px;
             text-align: center;
@@ -82,37 +82,25 @@
             border: 1px solid rgba(255,255,255,0.5);
             border-radius: 50%;
         }
-        .logo-o-bars {
+        .logo-o-skyline {
             position: absolute;
-            inset: 0;
+            inset: 6px;
             display: flex;
-            align-items: center;
+            align-items: flex-end;
             justify-content: center;
+            gap: 1px;
             pointer-events: none;
         }
-        .logo-bar {
-            position: absolute;
-            left: 50%;
-            transform: translateX(-50%);
-            width: 2px;
+        .skyscraper {
             background: #fff;
-            border-radius: 1px;
-            animation: equalizer 1.6s ease-in-out infinite;
-        }
-        .logo-bar:nth-child(1) { top: 22%; height: 58%; animation-delay: 0s; }
-        .logo-bar:nth-child(2) { top: 16%; height: 70%; animation-delay: 0.15s; }
-        .logo-bar:nth-child(3) { top: 10%; height: 82%; animation-delay: 0.3s; }
-        .logo-bar:nth-child(4) { top: 22%; height: 58%; animation-delay: 0.45s; }
-        .logo-bar:nth-child(5) { top: 28%; height: 48%; animation-delay: 0.6s; }
-        @keyframes equalizer {
-            0%, 100% { transform: translateX(-50%) scaleY(1); opacity: 0.9; }
-            50% { transform: translateX(-50%) scaleY(0.4); opacity: 0.6; }
+            width: 3px;
+            border-radius: 1px 1px 0 0;
         }
         /* Заголовок под логотипом — жирный, как на референсе */
         .logo-sub {
             font-family: 'Manrope', sans-serif;
             font-size: 14px;
-            font-weight: 700;
+            font-weight: 800;
             letter-spacing: 2px;
             color: rgba(255,255,255,0.9);
             margin-top: 6px;
@@ -200,12 +188,17 @@
                 <span class="logo-letter">M</span>
                 <div class="logo-o">
                     <div class="logo-o-ring"></div>
-                    <div class="logo-o-bars">
-                        <div class="logo-bar"></div>
-                        <div class="logo-bar"></div>
-                        <div class="logo-bar"></div>
-                        <div class="logo-bar"></div>
-                        <div class="logo-bar"></div>
+                    <div class="logo-o-skyline">
+                        <div class="skyscraper" style="height: 40%;"></div>
+                        <div class="skyscraper" style="height: 55%;"></div>
+                        <div class="skyscraper" style="height: 30%;"></div>
+                        <div class="skyscraper" style="height: 65%;"></div>
+                        <div class="skyscraper" style="height: 45%;"></div>
+                        <div class="skyscraper" style="height: 75%;"></div>
+                        <div class="skyscraper" style="height: 35%;"></div>
+                        <div class="skyscraper" style="height: 50%;"></div>
+                        <div class="skyscraper" style="height: 60%;"></div>
+                        <div class="skyscraper" style="height: 40%;"></div>
                     </div>
                 </div>
                 <span class="logo-letter">S</span>
@@ -233,12 +226,17 @@
                 <span class="logo-letter">M</span>
                 <div class="logo-o">
                     <div class="logo-o-ring"></div>
-                    <div class="logo-o-bars">
-                        <div class="logo-bar"></div>
-                        <div class="logo-bar"></div>
-                        <div class="logo-bar"></div>
-                        <div class="logo-bar"></div>
-                        <div class="logo-bar"></div>
+                    <div class="logo-o-skyline">
+                        <div class="skyscraper" style="height: 40%;"></div>
+                        <div class="skyscraper" style="height: 55%;"></div>
+                        <div class="skyscraper" style="height: 30%;"></div>
+                        <div class="skyscraper" style="height: 65%;"></div>
+                        <div class="skyscraper" style="height: 45%;"></div>
+                        <div class="skyscraper" style="height: 75%;"></div>
+                        <div class="skyscraper" style="height: 35%;"></div>
+                        <div class="skyscraper" style="height: 50%;"></div>
+                        <div class="skyscraper" style="height: 60%;"></div>
+                        <div class="skyscraper" style="height: 40%;"></div>
                     </div>
                 </div>
                 <span class="logo-letter">S</span>
@@ -257,12 +255,17 @@
                 <span class="logo-letter">M</span>
                 <div class="logo-o">
                     <div class="logo-o-ring"></div>
-                    <div class="logo-o-bars">
-                        <div class="logo-bar"></div>
-                        <div class="logo-bar"></div>
-                        <div class="logo-bar"></div>
-                        <div class="logo-bar"></div>
-                        <div class="logo-bar"></div>
+                    <div class="logo-o-skyline">
+                        <div class="skyscraper" style="height: 40%;"></div>
+                        <div class="skyscraper" style="height: 55%;"></div>
+                        <div class="skyscraper" style="height: 30%;"></div>
+                        <div class="skyscraper" style="height: 65%;"></div>
+                        <div class="skyscraper" style="height: 45%;"></div>
+                        <div class="skyscraper" style="height: 75%;"></div>
+                        <div class="skyscraper" style="height: 35%;"></div>
+                        <div class="skyscraper" style="height: 50%;"></div>
+                        <div class="skyscraper" style="height: 60%;"></div>
+                        <div class="skyscraper" style="height: 40%;"></div>
                     </div>
                 </div>
                 <span class="logo-letter">S</span>
@@ -281,12 +284,17 @@
                 <span class="logo-letter">M</span>
                 <div class="logo-o">
                     <div class="logo-o-ring"></div>
-                    <div class="logo-o-bars">
-                        <div class="logo-bar"></div>
-                        <div class="logo-bar"></div>
-                        <div class="logo-bar"></div>
-                        <div class="logo-bar"></div>
-                        <div class="logo-bar"></div>
+                    <div class="logo-o-skyline">
+                        <div class="skyscraper" style="height: 40%;"></div>
+                        <div class="skyscraper" style="height: 55%;"></div>
+                        <div class="skyscraper" style="height: 30%;"></div>
+                        <div class="skyscraper" style="height: 65%;"></div>
+                        <div class="skyscraper" style="height: 45%;"></div>
+                        <div class="skyscraper" style="height: 75%;"></div>
+                        <div class="skyscraper" style="height: 35%;"></div>
+                        <div class="skyscraper" style="height: 50%;"></div>
+                        <div class="skyscraper" style="height: 60%;"></div>
+                        <div class="skyscraper" style="height: 40%;"></div>
                     </div>
                 </div>
                 <span class="logo-letter">S</span>
@@ -305,12 +313,17 @@
                 <span class="logo-letter">M</span>
                 <div class="logo-o">
                     <div class="logo-o-ring"></div>
-                    <div class="logo-o-bars">
-                        <div class="logo-bar"></div>
-                        <div class="logo-bar"></div>
-                        <div class="logo-bar"></div>
-                        <div class="logo-bar"></div>
-                        <div class="logo-bar"></div>
+                    <div class="logo-o-skyline">
+                        <div class="skyscraper" style="height: 40%;"></div>
+                        <div class="skyscraper" style="height: 55%;"></div>
+                        <div class="skyscraper" style="height: 30%;"></div>
+                        <div class="skyscraper" style="height: 65%;"></div>
+                        <div class="skyscraper" style="height: 45%;"></div>
+                        <div class="skyscraper" style="height: 75%;"></div>
+                        <div class="skyscraper" style="height: 35%;"></div>
+                        <div class="skyscraper" style="height: 50%;"></div>
+                        <div class="skyscraper" style="height: 60%;"></div>
+                        <div class="skyscraper" style="height: 40%;"></div>
                     </div>
                 </div>
                 <span class="logo-letter">S</span>
@@ -329,12 +342,17 @@
                 <span class="logo-letter">M</span>
                 <div class="logo-o">
                     <div class="logo-o-ring"></div>
-                    <div class="logo-o-bars">
-                        <div class="logo-bar"></div>
-                        <div class="logo-bar"></div>
-                        <div class="logo-bar"></div>
-                        <div class="logo-bar"></div>
-                        <div class="logo-bar"></div>
+                    <div class="logo-o-skyline">
+                        <div class="skyscraper" style="height: 40%;"></div>
+                        <div class="skyscraper" style="height: 55%;"></div>
+                        <div class="skyscraper" style="height: 30%;"></div>
+                        <div class="skyscraper" style="height: 65%;"></div>
+                        <div class="skyscraper" style="height: 45%;"></div>
+                        <div class="skyscraper" style="height: 75%;"></div>
+                        <div class="skyscraper" style="height: 35%;"></div>
+                        <div class="skyscraper" style="height: 50%;"></div>
+                        <div class="skyscraper" style="height: 60%;"></div>
+                        <div class="skyscraper" style="height: 40%;"></div>
                     </div>
                 </div>
                 <span class="logo-letter">S</span>
@@ -353,12 +371,17 @@
                 <span class="logo-letter">M</span>
                 <div class="logo-o">
                     <div class="logo-o-ring"></div>
-                    <div class="logo-o-bars">
-                        <div class="logo-bar"></div>
-                        <div class="logo-bar"></div>
-                        <div class="logo-bar"></div>
-                        <div class="logo-bar"></div>
-                        <div class="logo-bar"></div>
+                    <div class="logo-o-skyline">
+                        <div class="skyscraper" style="height: 40%;"></div>
+                        <div class="skyscraper" style="height: 55%;"></div>
+                        <div class="skyscraper" style="height: 30%;"></div>
+                        <div class="skyscraper" style="height: 65%;"></div>
+                        <div class="skyscraper" style="height: 45%;"></div>
+                        <div class="skyscraper" style="height: 75%;"></div>
+                        <div class="skyscraper" style="height: 35%;"></div>
+                        <div class="skyscraper" style="height: 50%;"></div>
+                        <div class="skyscraper" style="height: 60%;"></div>
+                        <div class="skyscraper" style="height: 40%;"></div>
                     </div>
                 </div>
                 <span class="logo-letter">S</span>
@@ -377,12 +400,17 @@
                 <span class="logo-letter">M</span>
                 <div class="logo-o">
                     <div class="logo-o-ring"></div>
-                    <div class="logo-o-bars">
-                        <div class="logo-bar"></div>
-                        <div class="logo-bar"></div>
-                        <div class="logo-bar"></div>
-                        <div class="logo-bar"></div>
-                        <div class="logo-bar"></div>
+                    <div class="logo-o-skyline">
+                        <div class="skyscraper" style="height: 40%;"></div>
+                        <div class="skyscraper" style="height: 55%;"></div>
+                        <div class="skyscraper" style="height: 30%;"></div>
+                        <div class="skyscraper" style="height: 65%;"></div>
+                        <div class="skyscraper" style="height: 45%;"></div>
+                        <div class="skyscraper" style="height: 75%;"></div>
+                        <div class="skyscraper" style="height: 35%;"></div>
+                        <div class="skyscraper" style="height: 50%;"></div>
+                        <div class="skyscraper" style="height: 60%;"></div>
+                        <div class="skyscraper" style="height: 40%;"></div>
                     </div>
                 </div>
                 <span class="logo-letter">S</span>
