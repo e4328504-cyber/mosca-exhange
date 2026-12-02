@@ -14,6 +14,7 @@
             min-height: 100vh;
             overflow-x: hidden;
         }
+        /* Видео на весь экран */
         .bg-video {
             position: fixed;
             top: 0; left: 0;
@@ -21,10 +22,11 @@
             object-fit: cover;
             z-index: -1;
         }
+        /* Тёмно-зелёное затемнение поверх видео */
         .bg-overlay {
             position: fixed;
             top: 0; left: 0; width: 100%; height: 100%;
-            background: rgba(0, 30, 0, 0.2);
+            background: rgba(0, 20, 0, 0.75);
             z-index: -1;
         }
         .container {
@@ -37,66 +39,89 @@
             gap: 14px;
         }
         .container.active { display: flex; }
+        /* Логотип MOSCA с O-индикатором */
         .logo {
             margin-top: 30px;
             text-align: center;
         }
         .logo-text {
-            font-size: 72px;
+            font-size: 64px;
             font-weight: 900;
-            letter-spacing: -2px;
+            letter-spacing: -1px;
             color: #fff;
-            line-height: 0.85;
+            line-height: 0.9;
         }
         .logo-text .o {
             display: inline-block;
             width: 1.1em;
             height: 1.1em;
-            background: #fff;
+            background: #0a1a0a;
             border-radius: 50%;
             vertical-align: middle;
             margin: 0 6px;
             position: relative;
             overflow: hidden;
+            border: 2px solid rgba(255,255,255,0.2);
         }
         .logo-text .o::before {
             content: "";
             position: absolute;
             top: 0; left: 0; width: 100%; height: 100%;
             background: repeating-linear-gradient(
-                0deg,
-                #0b1a0b 0%,
-                #0b1a0b 40%,
-                #fff 40%,
-                #fff 60%,
-                #0b1a0b 60%,
-                #0b1a0b 100%
+                90deg,
+                #0a1a0b 0%,
+                #0a1a0b 22%,
+                #fff 22%,
+                #fff 28%,
+                #0a1a0b 28%,
+                #0a1a0b 36%,
+                #fff 36%,
+                #fff 42%,
+                #0a1a0b 42%,
+                #0a1a0b 50%,
+                #fff 50%,
+                #fff 56%,
+                #0a1a0b 56%,
+                #0a1a0b 64%,
+                #fff 64%,
+                #fff 70%,
+                #0a1a0b 70%,
+                #0a1a0b 78%,
+                #fff 78%,
+                #fff 84%,
+                #0a1a0b 84%,
+                #0a1a0b 92%,
+                #fff 92%,
+                #fff 98%,
+                #0a1a0b 98%,
+                #0a1a0b 100%
             );
-            background-size: 100% 200%;
-            animation: equalizer 1.2s ease-in-out infinite;
+            background-size: 200% 100%;
+            animation: equalizer 1.5s ease-in-out infinite;
         }
         @keyframes equalizer {
             0%, 100% { background-position: 0 0; }
-            50% { background-position: 0 100%; }
+            50% { background-position: 100% 0; }
         }
         .logo-sub {
-            font-size: 18px;
+            font-size: 17px;
             font-weight: 600;
             letter-spacing: 2px;
             color: rgba(255,255,255,0.9);
             margin-top: 10px;
         }
+        /* Кнопки */
         .btn-wide {
             width: 100%;
-            height: 64px;
-            border-radius: 16px;
-            border: 1px solid rgba(255,255,255,0.15);
-            background: rgba(255,255,255,0.04);
+            height: 60px;
+            border-radius: 14px;
+            border: 1px solid rgba(255,255,255,0.12);
+            background: rgba(255,255,255,0.03);
             color: #fff;
-            font-size: 20px;
-            font-weight: 700;
+            font-size: 19px;
+            font-weight: 600;
             cursor: pointer;
-            backdrop-filter: blur(10px);
+            backdrop-filter: blur(8px);
             transition: all 0.2s;
             display: flex;
             align-items: center;
@@ -104,36 +129,36 @@
             margin-bottom: 10px;
         }
         .btn-wide:active {
-            background: rgba(34, 197, 94, 0.15);
-            border-color: rgba(34, 197, 94, 0.5);
-            transform: scale(0.97);
+            background: rgba(255,255,255,0.08);
+            border-color: rgba(255,255,255,0.25);
+            transform: scale(0.98);
         }
         .btn-row {
             width: 100%;
             display: flex;
-            gap: 12px;
+            gap: 10px;
             margin-bottom: 10px;
         }
         .btn-half {
             flex: 1;
-            height: 64px;
-            border-radius: 16px;
-            border: 1px solid rgba(255,255,255,0.15);
-            background: rgba(255,255,255,0.04);
+            height: 60px;
+            border-radius: 14px;
+            border: 1px solid rgba(255,255,255,0.12);
+            background: rgba(255,255,255,0.03);
             color: #fff;
-            font-size: 18px;
-            font-weight: 700;
+            font-size: 17px;
+            font-weight: 600;
             cursor: pointer;
-            backdrop-filter: blur(10px);
+            backdrop-filter: blur(8px);
             transition: all 0.2s;
             display: flex;
             align-items: center;
             justify-content: center;
         }
         .btn-half:active {
-            background: rgba(34, 197, 94, 0.15);
-            border-color: rgba(34, 197, 94, 0.5);
-            transform: scale(0.97);
+            background: rgba(255,255,255,0.08);
+            border-color: rgba(255,255,255,0.25);
+            transform: scale(0.98);
         }
         tg-main-button { display: none; }
     </style>
@@ -165,49 +190,49 @@
 
     <div class="container" id="page-exchange">
         <div style="width:100%; text-align:center; margin-bottom:20px;">
-            <h2 style="font-size:24px;">ОБМЕН</h2>
+            <h2 style="font-size:22px;">ОБМЕН</h2>
         </div>
         <button class="btn-wide" onclick="showPage('page-main')">Перейти на главный экран</button>
     </div>
 
     <div class="container" id="page-rates">
         <div style="width:100%; text-align:center; margin-bottom:24px;">
-            <h2 style="font-size:24px;">Курс USDT</h2>
+            <h2 style="font-size:22px;">Курс USDT</h2>
         </div>
         <button class="btn-wide" onclick="showPage('page-main')">Перейти на главный экран</button>
     </div>
 
     <div class="container" id="page-orders">
         <div style="width:100%; text-align:center; margin-bottom:24px;">
-            <h2 style="font-size:24px;">Все заявки</h2>
+            <h2 style="font-size:22px;">Все заявки</h2>
         </div>
         <button class="btn-wide" onclick="showPage('page-main')">Перейти на главный экран</button>
     </div>
 
     <div class="container" id="page-support">
         <div style="width:100%; text-align:center; margin-bottom:24px;">
-            <h2 style="font-size:24px;">Поддержка</h2>
+            <h2 style="font-size:22px;">Поддержка</h2>
         </div>
         <button class="btn-wide" onclick="showPage('page-main')">Перейти на главный экран</button>
     </div>
 
     <div class="container" id="page-about">
         <div style="width:100%; text-align:center; margin-bottom:24px;">
-            <h2 style="font-size:24px;">О нас</h2>
+            <h2 style="font-size:22px;">О нас</h2>
         </div>
         <button class="btn-wide" onclick="showPage('page-main')">Перейти на главный экран</button>
     </div>
 
     <div class="container" id="page-aml">
         <div style="width:100%; text-align:center; margin-bottom:24px;">
-            <h2 style="font-size:24px;">AML проверка</h2>
+            <h2 style="font-size:22px;">AML проверка</h2>
         </div>
         <button class="btn-wide" onclick="showPage('page-main')">Перейти на главный экран</button>
     </div>
 
     <div class="container" id="page-referral">
         <div style="width:100%; text-align:center; margin-bottom:24px;">
-            <h2 style="font-size:24px;">Реферальная программа</h2>
+            <h2 style="font-size:22px;">Реферальная программа</h2>
         </div>
         <button class="btn-wide" onclick="showPage('page-main')">Перейти на главный экран</button>
     </div>
@@ -234,4 +259,4 @@
     </script>
 
 </body>
-    </html>
+        </html>й
