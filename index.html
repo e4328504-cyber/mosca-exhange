@@ -14,7 +14,6 @@
             min-height: 100vh;
             overflow-x: hidden;
         }
-        /* Движущийся задний фон как на фото */
         .bg {
             position: fixed;
             top: 0; left: 0; width: 100%; height: 100%;
@@ -39,7 +38,6 @@
             0%, 100% { opacity: 0.3; transform: scale(1); }
             50% { opacity: 0.7; transform: scale(1.15); }
         }
-
         .container {
             max-width: 500px;
             margin: 0 auto;
@@ -50,8 +48,6 @@
             gap: 14px;
         }
         .container.active { display: flex; }
-
-        /* Логотип MOSCA с O-индикатором как на фото */
         .logo {
             margin-top: 30px;
             text-align: center;
@@ -101,8 +97,6 @@
             color: rgba(255,255,255,0.9);
             margin-top: 10px;
         }
-
-        /* Кнопки как на фото */
         .btn-wide {
             width: 100%;
             height: 64px;
@@ -152,135 +146,13 @@
             border-color: rgba(34, 197, 94, 0.5);
             transform: scale(0.97);
         }
-
-        /* Внутренние страницы */
-        .back-bar {
-            width: 100%;
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            margin-bottom: 20px;
-        }
-        .back-btn {
-            width: 100%;
-            height: 48px;
-            border-radius: 12px;
-            border: 1px solid rgba(255,255,255,0.15);
-            background: rgba(255,255,255,0.03);
-            color: #fff;
-            font-size: 15px;
-            font-weight: 600;
-            cursor: pointer;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-        }
-        .tab-row {
-            width: 100%;
-            display: flex;
-            gap: 12px;
-            margin-bottom: 24px;
-        }
-        .tab-btn {
-            flex: 1;
-            height: 56px;
-            border-radius: 12px;
-            border: 1px solid rgba(255,255,255,0.15);
-            background: rgba(255,255,255,0.03);
-            color: rgba(255,255,255,0.7);
-            font-size: 16px;
-            font-weight: 600;
-            cursor: pointer;
-        }
-        .tab-btn.active {
-            background: rgba(34, 197, 94, 0.15);
-            border-color: rgba(34, 197, 94, 0.5);
-            color: #fff;
-        }
-        .input-group {
-            width: 100%;
-            margin-bottom: 16px;
-        }
-        .input-group label {
-            display: block;
-            margin-bottom: 8px;
-            font-size: 16px;
-            color: rgba(255,255,255,0.9);
-        }
-        .input-group input {
-            width: 100%;
-            padding: 16px;
-            border-radius: 12px;
-            border: 1px solid rgba(255,255,255,0.2);
-            background: rgba(255,255,255,0.05);
-            color: #fff;
-            font-size: 16px;
-            box-sizing: border-box;
-        }
-        .checkbox-group {
-            display: flex;
-            align-items: center;
-            gap: 10px;
-            margin-bottom: 20px;
-            font-size: 14px;
-            color: rgba(255,255,255,0.7);
-        }
-
-        /* Заявка создана */
-        .success-card {
-            width: 100%;
-            text-align: center;
-            padding: 24px 16px;
-        }
-        .success-check {
-            width: 72px;
-            height: 72px;
-            border-radius: 50%;
-            border: 3px solid #22c55e;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            margin: 0 auto 20px;
-            font-size: 32px;
-            color: #22c55e;
-        }
-        .success-card h2 {
-            font-size: 28px;
-            margin-bottom: 12px;
-        }
-        .success-card p {
-            font-size: 16px;
-            color: rgba(255,255,255,0.9);
-            margin-bottom: 8px;
-        }
-        .success-card .order-number {
-            font-size: 18px;
-            font-weight: 700;
-            color: #22c55e;
-            margin-bottom: 24px;
-        }
-        .success-card .note {
-            font-size: 13px;
-            color: rgba(255,255,255,0.6);
-            line-height: 1.5;
-            margin-bottom: 16px;
-        }
-        .success-card .warning {
-            color: #fbbf24;
-            font-size: 13px;
-            margin-top: 16px;
-        }
-
         tg-main-button { display: none; }
-        .center { text-align: center; }
-        .muted { color: rgba(255,255,255,0.6); font-size: 13px; }
     </style>
 </head>
 <body>
 
     <div class="bg"></div>
 
-    <!-- Главная страница - как на фото 2,3,4 -->
     <div class="container active" id="page-main">
         <div class="logo">
             <div class="logo-text">M<span class="o"></span>SCA</div>
@@ -299,150 +171,51 @@
         <button class="btn-wide" onclick="openReferral()">Реферальная программа</button>
     </div>
 
-    <!-- Страница обмена -->
     <div class="container" id="page-exchange">
-        <div class="back-bar">
-            <button class="back-btn" onclick="showPage('page-main')">← Назад</button>
-            <h2 style="font-size:20px;">ОБМЕН</h2>
-            <div style="width:64px;"></div>
+        <div style="width:100%; text-align:center; margin-bottom:20px;">
+            <h2 style="font-size:24px;">ОБМЕН</h2>
         </div>
-        <div class="tab-row">
-            <button class="tab-btn active" onclick="setTab('buy', this)">КУПИТЬ USDT</button>
-            <button class="tab-btn" onclick="setTab('sell', this)">ПРОДАТЬ USDT</button>
-        </div>
-        <div id="exchange-form">
-            <div class="input-group">
-                <label>Введите сумму в рублях</label>
-                <input type="number" id="amountInput" placeholder="0">
-            </div>
-            <div class="input-group">
-                <label>Фамилия *</label>
-                <input type="text" id="lastName" placeholder="Фамилия">
-            </div>
-            <div class="input-group">
-                <label>Имя *</label>
-                <input type="text" id="firstName" placeholder="Имя">
-            </div>
-            <div class="input-group">
-                <label>Отчество *</label>
-                <input type="text" id="middleName" placeholder="Отчество">
-            </div>
-            <div class="input-group">
-                <label>Адрес кошелька TRC-20 (34 символа) *</label>
-                <input type="text" id="walletAddress" placeholder="T...">
-            </div>
-            <div class="checkbox-group">
-                <input type="checkbox" id="terms">
-                <label for="terms">Я прочитал правила и принимаю условия сервиса</label>
-            </div>
-            <button class="btn-wide" onclick="submitOrder()" style="background:rgba(34,197,94,0.15); border-color:rgba(34,197,94,0.5);">Оставить заявку</button>
-            <button class="btn-wide" onclick="showPage('page-main')">Перейти на главный экран</button>
-        </div>
-    </div>
-
-    <!-- Заявка создана -->
-    <div class="container success-card" id="page-success">
-        <div class="success-check">✓</div>
-        <h2>ЗАЯВКА СОЗДАНА</h2>
-        <div class="order-number" id="orderNumber">Номер заявки: —</div>
-        <p id="orderWallet">Адрес кошелька: —</p>
-        <div class="note">Ваш кошелек для перевода указан выше. Необходимо перевести на него USDT (TRC-20)</div>
-        <div class="note">Минимальная сумма 300 USDT, платежи меньше этой суммы обработаны не будут.</div>
-        <div class="note">Максимальная сумма 100 000 USDT, платежи больше этой суммы обработаны не будут.</div>
-        <div class="warning">Если в течение 20 минут вы не прислали сообщение в боте в заселение, напишите в поддержку.<br>Время жизни кошелька 30 минут. Спустя 30 минут кошелек будет недействителен.</div>
-        <button class="btn-wide" onclick="copyWallet()" style="margin-bottom:12px;">Копировать адрес кошелька</button>
         <button class="btn-wide" onclick="showPage('page-main')">Перейти на главный экран</button>
     </div>
 
-    <!-- Курс -->
     <div class="container" id="page-rates">
-        <div class="back-bar">
-            <button class="back-btn" onclick="showPage('page-main')">← Назад</button>
-            <h2 style="font-size:20px;">Курс USDT</h2>
-            <div style="width:64px;"></div>
+        <div style="width:100%; text-align:center; margin-bottom:24px;">
+            <h2 style="font-size:24px;">Курс USDT</h2>
         </div>
-        <div style="width:100%; padding:24px; background:rgba(255,255,255,0.03); border-radius:16px; border:1px solid rgba(255,255,255,0.1); margin-bottom:20px;">
-            <div style="font-size:15px; color:rgba(255,255,255,0.6); margin-bottom:6px;">Покупка</div>
-            <div style="font-size:36px; font-weight:800; color:#22c55e;" id="rateBuy">88.2 RUB</div>
-        </div>
-        <div style="width:100%; padding:24px; background:rgba(255,255,255,0.03); border-radius:16px; border:1px solid rgba(255,255,255,0.1); margin-bottom:20px;">
-            <div style="font-size:15px; color:rgba(255,255,255,0.6); margin-bottom:6px;">Продажа</div>
-            <div style="font-size:36px; font-weight:800;" id="rateSell">86.1 RUB</div>
-        </div>
-        <div class="muted center">Курс обновляется автоматически. Комиссий нет.</div>
         <button class="btn-wide" onclick="showPage('page-main')">Перейти на главный экран</button>
     </div>
 
-    <!-- Все заявки -->
     <div class="container" id="page-orders">
-        <div class="back-bar">
-            <button class="back-btn" onclick="showPage('page-main')">← Назад</button>
-            <h2 style="font-size:20px;">Все заявки</h2>
-            <div style="width:64px;"></div>
-        </div>
-        <div id="ordersList" style="width:100%; text-align:center; color:rgba(255,255,255,0.6); margin-top:40px;">
-            У вас пока нет заявок
+        <div style="width:100%; text-align:center; margin-bottom:24px;">
+            <h2 style="font-size:24px;">Все заявки</h2>
         </div>
         <button class="btn-wide" onclick="showPage('page-main')">Перейти на главный экран</button>
     </div>
 
-    <!-- Поддержка -->
     <div class="container" id="page-support">
-        <div class="back-bar">
-            <button class="back-btn" onclick="showPage('page-main')">← Назад</button>
-            <h2 style="font-size:20px;">Поддержка</h2>
-            <div style="width:64px;"></div>
-        </div>
-        <div style="width:100%; text-align:center;">
-            <div style="font-size:18px; font-weight:600; margin-bottom:12px;">Поддержка 24/7:</div>
-            <div style="font-size:16px; color:#22c55e; margin-bottom:8px;">@Mosca67_Support</div>
-            <div style="font-size:16px; margin-bottom:20px;">@Mosca67_bot</div>
-            <button class="btn-wide" onclick="tg.openLink('https://t.me/Mosca67_Support')">Написать в поддержку</button>
+        <div style="width:100%; text-align:center; margin-bottom:24px;">
+            <h2 style="font-size:24px;">Поддержка</h2>
         </div>
         <button class="btn-wide" onclick="showPage('page-main')">Перейти на главный экран</button>
     </div>
 
-    <!-- О нас -->
     <div class="container" id="page-about">
-        <div class="back-bar">
-            <button class="back-btn" onclick="showPage('page-main')">← Назад</button>
-            <h2 style="font-size:20px;">О нас</h2>
-            <div style="width:64px;"></div>
-        </div>
-        <div style="width:100%; text-align:center; line-height:1.6;">
-            <div style="font-size:16px; margin-bottom:12px;">Опыт более 3 лет.</div>
-            <div style="font-size:16px; margin-bottom:12px;">Работаем 24/7. Без выходных и праздников.</div>
-            <div style="font-size:16px; margin-bottom:12px;">Только наличные рубли.</div>
-            <div style="font-size:16px; margin-bottom:12px;">Самый низкий курс на покупку USDT и лучший курс покупки USDT в Москве.</div>
-            <div style="font-size:16px;">Отсутствие каких либо комиссии на покупку и продажу USDT.</div>
+        <div style="width:100%; text-align:center; margin-bottom:24px;">
+            <h2 style="font-size:24px;">О нас</h2>
         </div>
         <button class="btn-wide" onclick="showPage('page-main')">Перейти на главный экран</button>
     </div>
 
-    <!-- AML -->
     <div class="container" id="page-aml">
-        <div class="back-bar">
-            <button class="back-btn" onclick="showPage('page-main')">← Назад</button>
-            <h2 style="font-size:20px;">AML проверка</h2>
-            <div style="width:64px;"></div>
-        </div>
-        <div style="width:100%; text-align:center;">
-            <div style="font-size:16px; margin-bottom:16px;">Пришлите адрес кошелька USDT TRC-20 для проверки.</div>
-            <input type="text" id="amlAddress" style="width:100%; padding:14px; border-radius:10px; border:1px solid rgba(255,255,255,0.2); background:rgba(255,255,255,0.05); color:#fff; font-size:16px;" placeholder="T...">
-            <button class="btn-wide" onclick="checkAML()" style="margin-top:16px;">Проверить кошелек</button>
+        <div style="width:100%; text-align:center; margin-bottom:24px;">
+            <h2 style="font-size:24px;">AML проверка</h2>
         </div>
         <button class="btn-wide" onclick="showPage('page-main')">Перейти на главный экран</button>
     </div>
 
-    <!-- Реферальная программа -->
     <div class="container" id="page-referral">
-        <div class="back-bar">
-            <button class="back-btn" onclick="showPage('page-main')">← Назад</button>
-            <h2 style="font-size:20px;">Реферальная программа</h2>
-            <div style="width:64px;"></div>
-        </div>
-        <div style="width:100%; text-align:center;">
-            <div style="font-size:16px; margin-bottom:16px;">Реферальная программа скоро будет доступна.</div>
+        <div style="width:100%; text-align:center; margin-bottom:24px;">
+            <h2 style="font-size:24px;">Реферальная программа</h2>
         </div>
         <button class="btn-wide" onclick="showPage('page-main')">Перейти на главный экран</button>
     </div>
@@ -454,119 +227,19 @@
         tg.setHeaderColor('#0b1a0b');
         tg.setBackgroundColor('#0b1a0b');
 
-        let currentTab = 'buy';
-        let orderCounter = 765;
-
         function showPage(id) {
             document.querySelectorAll('.container').forEach(c => c.classList.remove('active'));
             document.getElementById(id).classList.add('active');
             tg.MainButton.hide();
         }
-
         function openExchange() { showPage('page-exchange'); }
-        function openRates() { showPage('page-rates'); updateRates(); }
-        function openOrders() { showPage('page-orders'); renderOrders(); }
+        function openRates() { showPage('page-rates'); }
+        function openOrders() { showPage('page-orders'); }
         function openSupport() { showPage('page-support'); }
         function openAbout() { showPage('page-about'); }
         function openAML() { showPage('page-aml'); }
         function openReferral() { showPage('page-referral'); }
-
-        function setTab(tab, btn) {
-            currentTab = tab;
-            document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
-            btn.classList.add('active');
-        }
-
-        function updateRates() {
-            const buy = (88 + Math.random()).toFixed(1);
-            const sell = (86 + Math.random()).toFixed(1);
-            document.getElementById('rateBuy').textContent = buy + ' RUB';
-            document.getElementById('rateSell').textContent = sell + ' RUB';
-            setTimeout(updateRates, 60000);
-        }
-
-        function renderOrders() {
-            const orders = JSON.parse(localStorage.getItem('mosca_orders') || '[]');
-            const list = document.getElementById('ordersList');
-            if (orders.length === 0) {
-                list.innerHTML = 'У вас пока нет заявок';
-            } else {
-                list.innerHTML = orders.map(o => `
-                    <div style="background:rgba(255,255,255,0.03); border:1px solid rgba(255,255,255,0.1); border-radius:12px; padding:16px; margin-bottom:12px;">
-                        <div style="font-size:14px; color:rgba(255,255,255,0.6);">Заявка #${o.id}</div>
-                        <div style="font-size:16px; font-weight:600; margin-top:4px;">${o.type === 'buy' ? 'Покупка' : 'Продажа'} USDT</div>
-                        <div style="font-size:14px; margin-top:4px;">Сумма: ${o.amount} RUB</div>
-                        <div style="font-size:14px; color:rgba(255,255,255,0.6); margin-top:4px;">Статус: В обработке</div>
-                    </div>
-                `).join('');
-            }
-        }
-
-        function submitOrder() {
-            const amount = document.getElementById('amountInput').value;
-            const lastName = document.getElementById('lastName').value;
-            const firstName = document.getElementById('firstName').value;
-            const middleName = document.getElementById('middleName').value;
-            const wallet = document.getElementById('walletAddress').value;
-            const terms = document.getElementById('terms').checked;
-
-            if (!amount || amount <= 0) {
-                tg.showAlert('Введите сумму');
-                return;
-            }
-            if (!lastName || !firstName || !middleName) {
-                tg.showAlert('Заполните все поля ФИО');
-                return;
-            }
-            if (!wallet || wallet.length < 34) {
-                tg.showAlert('Введите адрес кошелька TRC-20 (34 символа)');
-                return;
-            }
-            if (!terms) {
-                tg.showAlert('Примите условия сервиса');
-                return;
-            }
-
-            const orderId = ++orderCounter;
-            const order = {
-                id: orderId,
-                type: currentTab,
-                amount: amount,
-                wallet: wallet,
-                fio: lastName + ' ' + firstName + ' ' + middleName,
-                date: new Date().toISOString()
-            };
-
-            const orders = JSON.parse(localStorage.getItem('mosca_orders') || '[]');
-            orders.push(order);
-            localStorage.setItem('mosca_orders', JSON.stringify(orders));
-
-            document.getElementById('orderNumber').textContent = 'Номер заявки на продажу: ' + orderId;
-            document.getElementById('orderWallet').textContent = 'Адрес кошелька: ' + wallet;
-            showPage('page-success');
-
-            tg.showAlert('Ваша заявка в обработке');
-        }
-
-        function copyWallet() {
-            const wallet = document.getElementById('walletAddress').value;
-            if (!wallet) return;
-            navigator.clipboard.writeText(wallet).then(() => {
-                tg.showAlert('Адрес скопирован');
-            });
-        }
-
-        function checkAML() {
-            const addr = document.getElementById('amlAddress').value;
-            if (!addr) {
-                tg.showAlert('Введите адрес кошелька');
-                return;
-            }
-            tg.showAlert('Кошелек ' + addr + '\nПроверка пройдена. Рисков не обнаружено.');
-        }
-
-        updateRates();
     </script>
 
 </body>
-</html>
+    </html>
