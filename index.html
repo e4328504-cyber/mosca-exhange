@@ -53,7 +53,7 @@
         }
         .container.active { display: flex; }
 
-        /* Логотип MOSCA — белый, по второму скриншоту */
+        /* Логотип MOSCA — только на главном экране */
         .logo {
             margin-top: 10px;
             text-align: center;
@@ -107,7 +107,7 @@
             text-transform: uppercase;
         }
 
-        /* Кнопки главного экрана — приподняты выше */
+        /* Кнопки главного экрана */
         .btn-wide {
             width: 100%;
             height: 52px;
@@ -159,9 +159,31 @@
             border-color: rgba(255,255,255,0.3);
             transform: scale(0.98);
         }
+        /* Кнопка с обводкой для внутренних разделов */
+        .btn-outline {
+            width: 100%;
+            height: 52px;
+            border-radius: 12px;
+            border: 1px solid rgba(255,255,255,0.3);
+            background: rgba(255,255,255,0.02);
+            color: #fff;
+            font-family: 'Manrope', sans-serif;
+            font-size: 16px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.2s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 12px;
+        }
+        .btn-outline:active {
+            background: rgba(255,255,255,0.06);
+            border-color: rgba(255,255,255,0.5);
+        }
         tg-main-button { display: none; }
 
-        /* Контент внутренних разделов */
+        /* Контент внутренних разделов — без логотипа */
         .section-content {
             width: 100%;
             display: flex;
@@ -172,10 +194,11 @@
         }
         .section-title {
             font-family: 'Manrope', sans-serif;
-            font-size: 24px;
+            font-size: 28px;
             font-weight: 800;
             color: #fff;
             text-align: center;
+            line-height: 1.1;
         }
         .section-text {
             font-family: 'Manrope', sans-serif;
@@ -405,30 +428,7 @@
     </div>
 
     <div class="container" id="page-about">
-        <div class="logo" onclick="showPage('page-main')">
-            <div class="logo-word">
-                <span class="logo-letter">M</span>
-                <div class="logo-o">
-                    <div class="logo-o-ring"></div>
-                    <div class="logo-o-skyline">
-                        <div class="skyscraper" style="height: 30%;"></div>
-                        <div class="skyscraper" style="height: 45%;"></div>
-                        <div class="skyscraper" style="height: 20%;"></div>
-                        <div class="skyscraper" style="height: 55%;"></div>
-                        <div class="skyscraper" style="height: 35%;"></div>
-                        <div class="skyscraper" style="height: 65%;"></div>
-                        <div class="skyscraper" style="height: 25%;"></div>
-                        <div class="skyscraper" style="height: 40%;"></div>
-                        <div class="skyscraper" style="height: 50%;"></div>
-                        <div class="skyscraper" style="height: 30%;"></div>
-                    </div>
-                </div>
-                <span class="logo-letter">S</span>
-                <span class="logo-letter">C</span>
-                <span class="logo-letter">A</span>
-            </div>
-            <div class="logo-sub">ОБМЕН КРИПТОВАЛЮТ</div>
-        </div>
+        <!-- Логотип убран из раздела, как на этапном фото -->
         <div class="section-content">
             <h1 class="section-title">О НАС</h1>
             <div class="section-text">
@@ -445,30 +445,7 @@
     </div>
 
     <div class="container" id="page-aml">
-        <div class="logo" onclick="showPage('page-main')">
-            <div class="logo-word">
-                <span class="logo-letter">M</span>
-                <div class="logo-o">
-                    <div class="logo-o-ring"></div>
-                    <div class="logo-o-skyline">
-                        <div class="skyscraper" style="height: 30%;"></div>
-                        <div class="skyscraper" style="height: 45%;"></div>
-                        <div class="skyscraper" style="height: 20%;"></div>
-                        <div class="skyscraper" style="height: 55%;"></div>
-                        <div class="skyscraper" style="height: 35%;"></div>
-                        <div class="skyscraper" style="height: 65%;"></div>
-                        <div class="skyscraper" style="height: 25%;"></div>
-                        <div class="skyscraper" style="height: 40%;"></div>
-                        <div class="skyscraper" style="height: 50%;"></div>
-                        <div class="skyscraper" style="height: 30%;"></div>
-                    </div>
-                </div>
-                <span class="logo-letter">S</span>
-                <span class="logo-letter">C</span>
-                <span class="logo-letter">A</span>
-            </div>
-            <div class="logo-sub">ОБМЕН КРИПТОВАЛЮТ</div>
-        </div>
+        <!-- Логотип убран из раздела, как на этапном фото -->
         <div class="section-content">
             <h1 class="section-title">AML ПРОВЕРКА</h1>
             <div class="section-subtitle">Введите кошелек для проверки</div>
@@ -476,35 +453,12 @@
             <div class="aml-checks" id="aml-checks">Осталось проверок: undefined</div>
             <button class="btn-wide" onclick="checkAML()">Проверить кошелёк</button>
             <div class="aml-result" id="aml-result">Проверено</div>
-            <button class="btn-wide" onclick="showPage('page-main')">Перейти на главный экран</button>
+            <button class="btn-outline" onclick="showPage('page-main')">Перейти на главный экран</button>
         </div>
     </div>
 
     <div class="container" id="page-referral">
-        <div class="logo" onclick="showPage('page-main')">
-            <div class="logo-word">
-                <span class="logo-letter">M</span>
-                <div class="logo-o">
-                    <div class="logo-o-ring"></div>
-                    <div class="logo-o-skyline">
-                        <div class="skyscraper" style="height: 30%;"></div>
-                        <div class="skyscraper" style="height: 45%;"></div>
-                        <div class="skyscraper" style="height: 20%;"></div>
-                        <div class="skyscraper" style="height: 55%;"></div>
-                        <div class="skyscraper" style="height: 35%;"></div>
-                        <div class="skyscraper" style="height: 65%;"></div>
-                        <div class="skyscraper" style="height: 25%;"></div>
-                        <div class="skyscraper" style="height: 40%;"></div>
-                        <div class="skyscraper" style="height: 50%;"></div>
-                        <div class="skyscraper" style="height: 30%;"></div>
-                    </div>
-                </div>
-                <span class="logo-letter">S</span>
-                <span class="logo-letter">C</span>
-                <span class="logo-letter">A</span>
-            </div>
-            <div class="logo-sub">ОБМЕН КРИПТОВАЛЮТ</div>
-        </div>
+        <!-- Логотип убран из раздела, как на этапном фото -->
         <div class="section-content">
             <h1 class="section-title">РЕФЕРАЛЬНАЯ ПРОГРАММА</h1>
             <div class="section-text">
