@@ -56,6 +56,8 @@
         .container.aml-page { align-items: flex-start; }
         .container.aml-page .section-content {
             gap: 0;
+            margin-top: 0;
+            width: 100%;
         }
 
         /* Логотип MOSCA — только на главном экране */
@@ -228,29 +230,21 @@
         /* === AML Проверка — строго по второму скриншоту === */
         .aml-title {
             font-family: 'Manrope', sans-serif;
-            font-size: 32px;
+            font-size: 28px;
             font-weight: 800;
             color: #fff;
             text-align: left;
             line-height: 1.05;
-            margin-bottom: 12px;
+            margin: 0 0 12px 0;
             letter-spacing: -0.5px;
         }
         .aml-subtitle {
             font-family: 'Manrope', sans-serif;
-            font-size: 18px;
-            font-weight: 700;
+            font-size: 16px;
+            font-weight: 500;
             color: rgba(255,255,255,0.9);
             text-align: left;
-            margin-bottom: 24px;
-        }
-        .aml-input-label {
-            font-family: 'Manrope', sans-serif;
-            font-size: 16px;
-            font-weight: 400;
-            color: rgba(255,255,255,0.6);
-            text-align: left;
-            margin-bottom: 8px;
+            margin: 0 0 16px 0;
         }
         .aml-input {
             width: 100%;
@@ -262,11 +256,14 @@
             color: #fff;
             font-family: 'Manrope', sans-serif;
             font-size: 16px;
-            font-weight: 500;
+            font-weight: 400;
             padding: 0 0 4px 0;
             outline: none;
             text-align: left;
-            margin-bottom: 4px;
+            margin: 0 0 4px 0;
+        }
+        .aml-input::placeholder {
+            color: rgba(255,255,255,0.5);
         }
         .aml-checks {
             font-family: 'Manrope', sans-serif;
@@ -292,11 +289,11 @@
         }
         .aml-btn-check {
             width: 100%;
-            height: 52px;
+            height: 44px;
             border-radius: 12px;
-            border: 1px solid rgba(255,255,255,0.15);
-            background: rgba(255,255,255,0.02);
-            color: rgba(255,255,255,0.3);
+            border: 1px solid rgba(0, 100, 0, 0.35);
+            background: transparent;
+            color: rgba(255,255,255,0.35);
             font-family: 'Manrope', sans-serif;
             font-size: 16px;
             font-weight: 500;
@@ -310,9 +307,9 @@
         }
         .aml-btn-back {
             width: 100%;
-            height: 52px;
+            height: 44px;
             border-radius: 12px;
-            border: 1px solid rgba(255,255,255,0.3);
+            border: 1px solid rgba(0, 100, 0, 0.35);
             background: transparent;
             color: #fff;
             font-family: 'Manrope', sans-serif;
@@ -322,7 +319,7 @@
             display: flex;
             align-items: center;
             justify-content: center;
-            margin-bottom: 12px;
+            margin-bottom: 0;
             transition: all 0.2s;
         }
         .aml-btn-back:active {
@@ -532,8 +529,7 @@
         <div class="section-content">
             <h1 class="aml-title">AML ПРОВЕРКА</h1>
             <div class="aml-subtitle">Введите кошелек для проверки</div>
-            <div class="aml-input-label">Адрес кошелька TRC-20 (34 символа)*</div>
-            <input type="text" id="aml-input" class="aml-input" maxlength="34">
+            <input type="text" id="aml-input" placeholder="Адрес кошелька TRC-20 (34 символа)*" class="aml-input" maxlength="34">
             <div class="aml-checks">Осталось проверок: undefined</div>
             <div class="aml-info-icon">i</div>
             <button class="aml-btn-check" id="aml-btn" disabled>Проверить кошелёк</button>
