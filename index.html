@@ -183,7 +183,51 @@
             background: rgba(255,255,255,0.06);
             border-color: rgba(255,255,255,0.7);
         }
-        /* Отключённая кнопка */
+        /* Кнопки AML — одинакового размера, как на втором фото */
+        .aml-btn-check {
+            width: 90%;
+            max-width: 340px;
+            height: 52px;
+            border-radius: 12px;
+            border: 1px solid rgba(255,255,255,0.1);
+            background: rgba(255,255,255,0.05);
+            color: rgba(255,255,255,0.3);
+            font-family: 'Manrope', sans-serif;
+            font-size: 16px;
+            font-weight: 500;
+            cursor: not-allowed;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 12px;
+            align-self: center;
+            pointer-events: none;
+            opacity: 0.6;
+        }
+        .aml-btn-back {
+            width: 90%;
+            max-width: 340px;
+            height: 52px;
+            border-radius: 16px;
+            border: 1px solid rgba(255,255,255,0.4);
+            background: rgba(255,255,255,0.02);
+            color: #fff;
+            font-family: 'Manrope', sans-serif;
+            font-size: 16px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.2s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 12px;
+            align-self: center;
+        }
+        .aml-btn-back:active {
+            background: rgba(255,255,255,0.06);
+            border-color: rgba(255,255,255,0.7);
+        }
+        /* Отключённая кнопка для остальных разделов */
         .btn-disabled {
             opacity: 0.6;
             pointer-events: none;
@@ -266,6 +310,7 @@
             font-weight: 800;
             flex-shrink: 0;
             margin-top: 4px;
+            align-self: flex-start;
         }
         .aml-error {
             font-family: 'Manrope', sans-serif;
@@ -474,9 +519,9 @@
             <input type="text" id="aml-input" placeholder="Адрес кошелька TRC-20 (34 символа)*" class="aml-input" maxlength="34">
             <div class="aml-checks">Осталось проверок: undefined</div>
             <div class="aml-info-icon">i</div>
-            <button class="btn-wide btn-disabled" id="aml-btn" disabled>Проверить кошелёк</button>
+            <button class="aml-btn-check" id="aml-btn" disabled>Проверить кошелёк</button>
             <div class="aml-error" id="aml-error">⛔️ AML-проверка кошельков временно недоступна — технические работы.</div>
-            <button class="btn-outline" onclick="showPage('page-main')">Перейти на главный экран</button>
+            <button class="aml-btn-back" onclick="showPage('page-main')">Перейти на главный экран</button>
         </div>
     </div>
 
@@ -523,11 +568,9 @@
         amlInput.addEventListener('input', () => {
             if (amlInput.value.length >= 34) {
                 amlError.style.display = 'block';
-                amlBtn.classList.add('btn-disabled');
                 amlBtn.disabled = true;
             } else {
                 amlError.style.display = 'none';
-                amlBtn.classList.remove('btn-disabled');
                 amlBtn.disabled = false;
             }
         });
