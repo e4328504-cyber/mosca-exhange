@@ -1,4 +1,3 @@
-```html
 <!DOCTYPE html>
 <html lang="ru">
 <head>
@@ -8,7 +7,7 @@
 <script src="https://telegram.org/js/telegram-web-app.js"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800;900&family=Bodoni+Moda:opsz,wght@6..96,400;6..96,500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
 body{font-family:'Manrope',-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;color:#fff;min-height:100vh;overflow-x:hidden;-webkit-tap-highlight-color:transparent;background:#000}
@@ -19,22 +18,11 @@ body{font-family:'Manrope',-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,He
 .container.aml-page{align-items:flex-start}
 .container.aml-page .section-content{gap:0;margin-top:0;width:100%}
 
-/* Логотип MOSCA — шрифт с засечками и оригинальная композиция O */
+/* Логотип MOSCA — исходное изображение */
 .logo{margin:0 0 26px;text-align:center;cursor:pointer;width:100%}
-.logo-word{display:inline-flex;align-items:center;justify-content:center;white-space:nowrap;line-height:1}
-.mosca-letter{
-  font-family:'Bodoni Moda','Bodoni MT','Didot',serif;
-  font-size:64px;
-  font-weight:400;
-  color:#fff;
-  line-height:.9;
-  letter-spacing:-2.5px;
-}
-.mosca-o{width:52px;height:52px;flex:0 0 52px;display:flex;align-items:center;justify-content:center;margin:0 2px}
-.mosca-o-svg{width:100%;height:100%;display:block}
-.logo-sub{font-family:'Manrope',sans-serif;font-size:15px;font-weight:800;letter-spacing:1.7px;color:#fff;margin-top:6px;text-transform:uppercase;text-align:center;white-space:nowrap}
+.mosca-logo-image{display:block;width:260px;max-width:100%;height:auto;object-fit:contain;margin:0 auto}
 
-/* Главное меню — кнопки без изменений */
+/* Главное меню */
 .btn-wide,.btn-half,.btn-outline,.support-chat-btn,.btn-back-main,.aml-btn-check,.aml-btn-back,.exchange-create,.success-back{
 display:flex;align-items:center;justify-content:center;color:#fff;font-family:'Manrope',sans-serif;font-size:16px;font-weight:500;cursor:pointer;transition:all .2s
 }
@@ -51,7 +39,7 @@ display:flex;align-items:center;justify-content:center;color:#fff;font-family:'M
 #page-main .main-ref{margin-bottom:0}
 tg-main-button{display:none}
 
-/* Общие внутренние разделы */
+/* Внутренние разделы */
 .section-content{width:100%;display:flex;flex-direction:column;align-items:flex-start;gap:16px;margin-top:20px}
 .section-title{font-size:30px;font-weight:800;color:#fff;text-align:left;line-height:1.05}
 .section-text{font-size:14px;color:rgba(255,255,255,.9);text-align:left;line-height:1.4}
@@ -126,40 +114,22 @@ tg-main-button{display:none}
 .success-back{width:100%;max-width:340px;height:52px;border-radius:12px;border:1px solid rgba(255,255,255,.15);background:rgba(255,255,255,.03);margin-top:32px}
 
 @media(max-width:380px){
-  .mosca-letter{font-size:58px;letter-spacing:-2.3px}
-  .mosca-o{width:48px;height:48px;flex-basis:48px}
-  .logo-sub{font-size:13px;letter-spacing:1.5px}
+  .mosca-logo-image{width:230px}
 }
 </style>
 </head>
 <body>
-<!-- Видеофон оставлен без изменений -->
+
+<!-- Видеофон -->
 <video class="bg-video" autoplay muted loop playsinline webkit-playsinline preload="auto">
   <source src="./mosca_background_clean%20(1)~2.mp4" type="video/mp4">
 </video>
 <div class="bg-overlay"></div>
 
+<!-- Главная страница -->
 <div class="container active" id="page-main">
   <div class="logo" onclick="showPage('page-main')">
-    <div class="logo-word">
-      <span class="mosca-letter">M</span>
-      <div class="mosca-o">
-        <svg viewBox="0 0 52 52" class="mosca-o-svg" aria-label="Фирменная буква O">
-          <defs><clipPath id="moscaCircle1"><circle cx="26" cy="26" r="24"/></clipPath></defs>
-          <circle cx="26" cy="26" r="24" fill="#fff"/>
-          <g fill="#29483f" clip-path="url(#moscaCircle1)">
-            <rect x="14" y="32" width="2.8" height="15"/>
-            <rect x="18" y="24" width="2.8" height="23"/>
-            <rect x="22" y="13" width="2.8" height="34"/>
-            <rect x="26" y="20" width="2.8" height="27"/>
-            <rect x="30" y="27" width="2.8" height="20"/>
-            <rect x="34" y="34" width="2.8" height="13"/>
-          </g>
-        </svg>
-      </div>
-      <span class="mosca-letter">S</span><span class="mosca-letter">C</span><span class="mosca-letter">A</span>
-    </div>
-    <div class="logo-sub">ОБМЕН КРИПТОВАЛЮТ</div>
+    <img class="mosca-logo-image" src="https://mining-bitcoin.ru/wp-content/uploads/2025/01/mosca-786974.jpeg" alt="MOSCA — обмен криптовалют">
   </div>
   <button class="btn-wide main-buy" onclick="showPage('page-exchange')">Купить / Продать USDT</button>
   <div class="btn-row main-row1">
@@ -174,156 +144,290 @@ tg-main-button{display:none}
   <button class="btn-wide main-ref" onclick="showPage('page-referral')">Реферальная программа</button>
 </div>
 
+<!-- Страница обмена -->
 <div class="container" id="page-exchange">
   <div class="logo" onclick="showPage('page-main')">
-    <div class="logo-word">
-      <span class="mosca-letter">M</span>
-      <div class="mosca-o">
-        <svg viewBox="0 0 52 52" class="mosca-o-svg" aria-label="Фирменная буква O">
-          <defs><clipPath id="moscaCircle2"><circle cx="26" cy="26" r="24"/></clipPath></defs>
-          <circle cx="26" cy="26" r="24" fill="#fff"/>
-          <g fill="#29483f" clip-path="url(#moscaCircle2)">
-            <rect x="14" y="32" width="2.8" height="15"/>
-            <rect x="18" y="24" width="2.8" height="23"/>
-            <rect x="22" y="13" width="2.8" height="34"/>
-            <rect x="26" y="20" width="2.8" height="27"/>
-            <rect x="30" y="27" width="2.8" height="20"/>
-            <rect x="34" y="34" width="2.8" height="13"/>
-          </g>
-        </svg>
-      </div>
-      <span class="mosca-letter">S</span><span class="mosca-letter">C</span><span class="mosca-letter">A</span>
-    </div>
-    <div class="logo-sub">ОБМЕН КРИПТОВАЛЮТ</div>
+    <img class="mosca-logo-image" src="https://mining-bitcoin.ru/wp-content/uploads/2025/01/mosca-786974.jpeg" alt="MOSCA — обмен криптовалют">
   </div>
   <div class="exchange-header">
     <h1 class="exchange-title">ОБМЕН</h1>
-    <div class="exchange-tabs"><button class="exchange-tab active" id="tab-buy" onclick="switchTab('buy')">КУПИТЬ USDT</button><button class="exchange-tab" id="tab-sell" onclick="switchTab('sell')">ПРОДАТЬ USDT</button></div>
-    <div class="exchange-sum"><div class="exchange-sum-label">Введите сумму в рублях</div><input type="text" id="exchange-sum" class="exchange-sum-input" placeholder="0" maxlength="12"></div>
+    <div class="exchange-tabs">
+      <button class="exchange-tab active" id="tab-buy" onclick="switchTab('buy')">КУПИТЬ USDT</button>
+      <button class="exchange-tab" id="tab-sell" onclick="switchTab('sell')">ПРОДАТЬ USDT</button>
+    </div>
+    <div class="exchange-sum">
+      <div class="exchange-sum-label">Введите сумму в рублях</div>
+      <input type="text" id="exchange-sum" class="exchange-sum-input" placeholder="0" maxlength="12">
+    </div>
     <div class="exchange-data">
       <div class="exchange-data-label">Данные:</div>
-      <div class="exchange-field"><div class="exchange-field-label">Фамилия <span class="exchange-required">*</span></div><input type="text" id="exchange-lname" class="exchange-field-input" placeholder="Иванов"></div>
-      <div class="exchange-field"><div class="exchange-field-label">Имя <span class="exchange-required">*</span></div><input type="text" id="exchange-fname" class="exchange-field-input" placeholder="Иван"></div>
-      <div class="exchange-field"><div class="exchange-field-label">Отчество <span class="exchange-required">*</span></div><input type="text" id="exchange-pname" class="exchange-field-input" placeholder="Иванович"></div>
-      <div class="exchange-field"><div class="exchange-field-label">Адрес кошелька TRC-20 (34 символа) <span class="exchange-required">*</span></div><input type="text" id="exchange-wallet" class="exchange-field-input" placeholder="T…" maxlength="34"></div>
+      <div class="exchange-field">
+        <div class="exchange-field-label">Фамилия <span class="exchange-required">*</span></div>
+        <input type="text" id="exchange-lname" class="exchange-field-input" placeholder="Иванов">
+      </div>
+      <div class="exchange-field">
+        <div class="exchange-field-label">Имя <span class="exchange-required">*</span></div>
+        <input type="text" id="exchange-fname" class="exchange-field-input" placeholder="Иван">
+      </div>
+      <div class="exchange-field">
+        <div class="exchange-field-label">Отчество <span class="exchange-required">*</span></div>
+        <input type="text" id="exchange-pname" class="exchange-field-input" placeholder="Иванович">
+      </div>
+      <div class="exchange-field">
+        <div class="exchange-field-label">Адрес кошелька TRC-20 (34 символа) <span class="exchange-required">*</span></div>
+        <input type="text" id="exchange-wallet" class="exchange-field-input" placeholder="T…" maxlength="34">
+      </div>
     </div>
-    <label class="exchange-agree" id="exchange-agree" onclick="toggleAgree()"><div class="exchange-checkbox" id="exchange-checkbox"></div><div class="exchange-agree-text">Я прочитал <span>правила</span> и принимаю условия сервиса</div></label>
+    <label class="exchange-agree" id="exchange-agree" onclick="toggleAgree()">
+      <div class="exchange-checkbox" id="exchange-checkbox"></div>
+      <div class="exchange-agree-text">Я прочитал <span>правила</span> и принимаю условия сервиса</div>
+    </label>
     <button class="exchange-create" id="exchange-create" onclick="createApplication()">Создать заявку</button>
   </div>
 </div>
 
+<!-- Успешное создание заявки -->
 <div class="container" id="page-success">
-  <div class="success-content"><div class="success-badge"><div class="success-check">✓</div></div><div class="success-title">ЗАЯВКА СОЗДАНА</div><div class="success-number" id="success-number">Номер заявки на покупку 7249.</div><div class="success-text" id="success-text"></div><button class="success-back" onclick="showPage('page-main')">Перейти на главный экран</button></div>
+  <div class="success-content">
+    <div class="success-badge"><div class="success-check">✓</div></div>
+    <div class="success-title">ЗАЯВКА СОЗДАНА</div>
+    <div class="success-number" id="success-number">Номер заявки на покупку 7249.</div>
+    <div class="success-text" id="success-text"></div>
+    <button class="success-back" onclick="showPage('page-main')">Перейти на главный экран</button>
+  </div>
 </div>
 
+<!-- Курсы -->
 <div class="container" id="page-rates">
-  <div class="rates-content"><h1 class="rates-title">КУРС USDT</h1><div class="rates-row"><div class="rates-item"><div class="rates-label">Покупка</div><div class="rates-value" id="rates-buy">87.45 RUB</div></div></div><div class="rates-row"><div class="rates-item"><div class="rates-label">Продажа</div><div class="rates-value" id="rates-sell">86.7 RUB</div></div></div><div class="rates-warning"><span class="rates-warning-icon">⚠️</span><span>Данный курс является биржевым и меняется каждую минуту.</span></div><div class="rates-note">Мы не берем никаких дополнительных комиссий с Вас.</div><button class="btn-back-main" onclick="showPage('page-main')">Перейти на главный экран</button></div>
+  <div class="rates-content">
+    <h1 class="rates-title">КУРС USDT</h1>
+    <div class="rates-row">
+      <div class="rates-item">
+        <div class="rates-label">Покупка</div>
+        <div class="rates-value" id="rates-buy">87.45 RUB</div>
+      </div>
+    </div>
+    <div class="rates-row">
+      <div class="rates-item">
+        <div class="rates-label">Продажа</div>
+        <div class="rates-value" id="rates-sell">86.7 RUB</div>
+      </div>
+    </div>
+    <div class="rates-warning">
+      <span class="rates-warning-icon">⚠️</span>
+      <span>Данный курс является биржевым и меняется каждую минуту.</span>
+    </div>
+    <div class="rates-note">Мы не берем никаких дополнительных комиссий с Вас.</div>
+    <button class="btn-back-main" onclick="showPage('page-main')">Перейти на главный экран</button>
+  </div>
 </div>
 
+<!-- Все заявки -->
 <div class="container" id="page-orders">
   <div class="logo" onclick="showPage('page-main')">
-    <div class="logo-word">
-      <span class="mosca-letter">M</span>
-      <div class="mosca-o">
-        <svg viewBox="0 0 52 52" class="mosca-o-svg" aria-label="Фирменная буква O">
-          <defs><clipPath id="moscaCircle3"><circle cx="26" cy="26" r="24"/></clipPath></defs>
-          <circle cx="26" cy="26" r="24" fill="#fff"/>
-          <g fill="#29483f" clip-path="url(#moscaCircle3)">
-            <rect x="14" y="32" width="2.8" height="15"/>
-            <rect x="18" y="24" width="2.8" height="23"/>
-            <rect x="22" y="13" width="2.8" height="34"/>
-            <rect x="26" y="20" width="2.8" height="27"/>
-            <rect x="30" y="27" width="2.8" height="20"/>
-            <rect x="34" y="34" width="2.8" height="13"/>
-          </g>
-        </svg>
-      </div>
-      <span class="mosca-letter">S</span><span class="mosca-letter">C</span><span class="mosca-letter">A</span>
-    </div>
-    <div class="logo-sub">ОБМЕН КРИПТОВАЛЮТ</div>
+    <img class="mosca-logo-image" src="https://mining-bitcoin.ru/wp-content/uploads/2025/01/mosca-786974.jpeg" alt="MOSCA — обмен криптовалют">
   </div>
-  <div class="stub-title">Все заявки</div><div class="stub-text">Раздел в разработке</div>
+  <div class="stub-title">Все заявки</div>
+  <div class="stub-text">Раздел в разработке</div>
 </div>
 
+<!-- Поддержка -->
 <div class="container" id="page-support">
-  <div class="section-content"><h1 class="support-title">ПОДДЕРЖКА</h1><div class="support-text"><p>Наши операторы на связи 24/7. Готовы ответить на любые вопросы.</p><p>Для получения пропуска в наш офис и покупки USDT, вам нужно создать заявку через бота.</p><p>Для связи с нами напишите — <span class="support-link">@Mosca67_Support</span></p></div><button class="support-chat-btn">Чат</button><button class="btn-back-main" onclick="showPage('page-main')">Перейти на главный экран</button></div>
+  <div class="section-content">
+    <h1 class="support-title">ПОДДЕРЖКА</h1>
+    <div class="support-text">
+      <p>Наши операторы на связи 24/7. Готовы ответить на любые вопросы.</p>
+      <p>Для получения пропуска в наш офис и покупки USDT, вам нужно создать заявку через бота.</p>
+      <p>Для связи с нами напишите — <span class="support-link">@Mosca67_Support</span></p>
+    </div>
+    <button class="support-chat-btn">Чат</button>
+    <button class="btn-back-main" onclick="showPage('page-main')">Перейти на главный экран</button>
+  </div>
 </div>
 
+<!-- О нас -->
 <div class="container" id="page-about">
-  <div class="section-content"><h1 class="section-title">О НАС</h1><div class="section-text"><p>Занимаемся обменом криптовалют более 3х лет.</p><p>Работаем 24/7. При первом визите необходимо иметь паспорт.</p><p>Работаем только за наличные рубли.</p><p>Мы работаем стол в стол, т.е. не храним ваши средства у себя.</p><p>У нас вы можете купить USDT без комиссии по самому лучшему курсу в Москве.</p><p>Наш адрес:<br>г. Москва, Пресненская набережная 12, Башня Федерация. Восток, этаж 11</p><p>Для получения пропуска к нам в офис и покупки USDT, вам нужно создать заявку через бота.</p><p>Гостевой пропуск выдается на ресепшене:<br>На минус первом этаже с 8.00 до 19.00<br>На первом этаже с 19.00 до 8.00.</p></div><button class="btn-back-main" onclick="showPage('page-main')">Перейти на главный экран</button></div>
+  <div class="section-content">
+    <h1 class="section-title">О НАС</h1>
+    <div class="section-text">
+      <p>Занимаемся обменом криптовалют более 3х лет.</p>
+      <p>Работаем 24/7. При первом визите необходимо иметь паспорт.</p>
+      <p>Работаем только за наличные рубли.</p>
+      <p>Мы работаем стол в стол, т.е. не храним ваши средства у себя.</p>
+      <p>У нас вы можете купить USDT без комиссии по самому лучшему курсу в Москве.</p>
+      <p>Наш адрес:<br>г. Москва, Пресненская набережная 12, Башня Федерация. Восток, этаж 11</p>
+      <p>Для получения пропуска к нам в офис и покупки USDT, вам нужно создать заявку через бота.</p>
+      <p>Гостевой пропуск выдается на ресепшене:<br>На минус первом этаже с 8.00 до 19.00<br>На первом этаже с 19.00 до 8.00.</p>
+    </div>
+    <button class="btn-back-main" onclick="showPage('page-main')">Перейти на главный экран</button>
+  </div>
 </div>
 
+<!-- AML -->
 <div class="container aml-page" id="page-aml">
-  <div class="section-content"><h1 class="aml-title">AML ПРОВЕРКА</h1><div class="aml-subtitle">Введите кошелек для проверки</div><input type="text" id="aml-input" placeholder="Адрес кошелька TRC-20 (34 символа)*" class="aml-input" maxlength="34"><div class="aml-checks">Осталось проверок: undefined</div><div class="aml-info-icon">i</div><button class="aml-btn-check" id="aml-btn" disabled>Проверить кошелёк</button><div class="aml-error" id="aml-error">⛔️ AML-проверка кошельков временно недоступна — технические работы.</div><button class="aml-btn-back" onclick="showPage('page-main')">Перейти на главный экран</button></div>
+  <div class="section-content">
+    <h1 class="aml-title">AML ПРОВЕРКА</h1>
+    <div class="aml-subtitle">Введите кошелек для проверки</div>
+    <input type="text" id="aml-input" placeholder="Адрес кошелька TRC-20 (34 символа)*" class="aml-input" maxlength="34">
+    <div class="aml-checks">Осталось проверок: undefined</div>
+    <div class="aml-info-icon">i</div>
+    <button class="aml-btn-check" id="aml-btn" disabled>Проверить кошелёк</button>
+    <div class="aml-error" id="aml-error">⛔️ AML-проверка кошельков временно недоступна — технические работы.</div>
+    <button class="aml-btn-back" onclick="showPage('page-main')">Перейти на главный экран</button>
+  </div>
 </div>
 
+<!-- Реферальная программа -->
 <div class="container" id="page-referral">
-  <div class="section-content"><h1 class="section-title">РЕФЕРАЛЬНАЯ<br>ПРОГРАММА</h1><div class="section-text">Реферальная программа находится в разработке и скоро будет доступна.</div><button class="btn-outline" onclick="showPage('page-main')">Перейти на главный экран</button></div>
+  <div class="section-content">
+    <h1 class="section-title">РЕФЕРАЛЬНАЯ<br>ПРОГРАММА</h1>
+    <div class="section-text">Реферальная программа находится в разработке и скоро будет доступна.</div>
+    <button class="btn-outline" onclick="showPage('page-main')">Перейти на главный экран</button>
+  </div>
 </div>
 
 <script>
 const tg=window.Telegram&&window.Telegram.WebApp;
-if(tg){tg.expand();tg.ready();tg.setHeaderColor('#ffffff');tg.setBackgroundColor('#000000')}
+
+if(tg){
+  tg.expand();
+  tg.ready();
+  tg.setHeaderColor('#ffffff');
+  tg.setBackgroundColor('#000000');
+}
+
 function showPage(id){
   document.querySelectorAll('.container').forEach(c=>c.classList.remove('active'));
   document.getElementById(id).classList.add('active');
-  if(tg){tg.MainButton.hide();if(id==='page-main')tg.BackButton.hide();else tg.BackButton.show()}
+
+  if(tg){
+    tg.MainButton.hide();
+    if(id==='page-main')tg.BackButton.hide();
+    else tg.BackButton.show();
+  }
 }
-if(tg){tg.BackButton.onClick(()=>showPage('page-main'));tg.BackButton.hide()}
+
+if(tg){
+  tg.BackButton.onClick(()=>showPage('page-main'));
+  tg.BackButton.hide();
+}
 
 let agreeChecked=false;
+
 const checkboxEl=document.getElementById('exchange-checkbox');
 const createBtn=document.getElementById('exchange-create');
-function toggleAgree(){agreeChecked=!agreeChecked;checkboxEl.classList.toggle('checked',agreeChecked);validateForm()}
-function switchTab(mode){
-  const buyBtn=document.getElementById('tab-buy'),sellBtn=document.getElementById('tab-sell');
-  if(mode==='buy'){buyBtn.classList.add('active');sellBtn.classList.remove('active')}
-  else{sellBtn.classList.add('active');buyBtn.classList.remove('active')}
+
+function toggleAgree(){
+  agreeChecked=!agreeChecked;
+  checkboxEl.classList.toggle('checked',agreeChecked);
+  validateForm();
 }
+
+function switchTab(mode){
+  const buyBtn=document.getElementById('tab-buy');
+  const sellBtn=document.getElementById('tab-sell');
+
+  if(mode==='buy'){
+    buyBtn.classList.add('active');
+    sellBtn.classList.remove('active');
+  }else{
+    sellBtn.classList.add('active');
+    buyBtn.classList.remove('active');
+  }
+}
+
 function validateForm(){
   const sum=document.getElementById('exchange-sum').value.trim();
   const lname=document.getElementById('exchange-lname').value.trim();
   const fname=document.getElementById('exchange-fname').value.trim();
   const pname=document.getElementById('exchange-pname').value.trim();
   const wallet=document.getElementById('exchange-wallet').value.trim();
-  createBtn.classList.toggle('active',!!(sum&&lname&&fname&&pname&&wallet&&agreeChecked));
+
+  createBtn.classList.toggle(
+    'active',
+    !!(sum&&lname&&fname&&pname&&wallet&&agreeChecked)
+  );
 }
-['exchange-sum','exchange-lname','exchange-fname','exchange-pname','exchange-wallet'].forEach(id=>document.getElementById(id).addEventListener('input',validateForm));
+
+[
+  'exchange-sum',
+  'exchange-lname',
+  'exchange-fname',
+  'exchange-pname',
+  'exchange-wallet'
+].forEach(id=>{
+  document.getElementById(id).addEventListener('input',validateForm);
+});
+
 function createApplication(){
   const lname=document.getElementById('exchange-lname').value.trim();
   const fname=document.getElementById('exchange-fname').value.trim();
   const pname=document.getElementById('exchange-pname').value.trim();
   const wallet=document.getElementById('exchange-wallet').value.trim();
   const sum=document.getElementById('exchange-sum').value.trim();
+
   if(!lname||!fname||!pname||!wallet||!sum||!agreeChecked)return;
+
   const orderNumber=Math.floor(Math.random()*8760)+1239;
   const fio=fname+' '+lname+(pname?' '+pname:'');
-  document.getElementById('success-number').textContent='Номер заявки на покупку '+orderNumber+'.';
-  document.getElementById('success-text').innerHTML='<b>Пропуск на имя</b> '+escapeHtml(fio)+' заказан.<br><br>Наш адрес: Москва, Пресненская набережная 12, Башня Федерация Восток, этаж 11<br><br>Гостевой пропуск выдается на ресепшене<br><br>Для получения гостевого пропуска при себе необходимо иметь документ удостоверяющий личность (паспорт, водительское удостоверение).';
+
+  document.getElementById('success-number').textContent=
+    'Номер заявки на покупку '+orderNumber+'.';
+
+  document.getElementById('success-text').innerHTML=
+    '<b>Пропуск на имя</b> '+escapeHtml(fio)+
+    ' заказан.<br><br>Наш адрес: Москва, Пресненская набережная 12, Башня Федерация Восток, этаж 11'+
+    '<br><br>Гостевой пропуск выдается на ресепшене'+
+    '<br><br>Для получения гостевого пропуска при себе необходимо иметь документ удостоверяющий личность (паспорт, водительское удостоверение).';
+
   showPage('page-success');
 }
+
 function escapeHtml(text){
   if(!text)return '';
-  return text.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#039;');
+
+  return text
+    .replace(/&/g,'&amp;')
+    .replace(/</g,'&lt;')
+    .replace(/>/g,'&gt;')
+    .replace(/"/g,'&quot;')
+    .replace(/'/g,'&#039;');
 }
-const amlInput=document.getElementById('aml-input'),amlBtn=document.getElementById('aml-btn'),amlError=document.getElementById('aml-error');
+
+const amlInput=document.getElementById('aml-input');
+const amlBtn=document.getElementById('aml-btn');
+const amlError=document.getElementById('aml-error');
+
 amlInput.addEventListener('input',()=>{
-  if(amlInput.value.length>=34){amlError.style.display='block';amlBtn.disabled=true}
-  else{amlError.style.display='none';amlBtn.disabled=false}
+  if(amlInput.value.length>=34){
+    amlError.style.display='block';
+    amlBtn.disabled=true;
+  }else{
+    amlError.style.display='none';
+    amlBtn.disabled=false;
+  }
 });
+
 async function loadRates(){
   try{
-    const resp=await fetch('https://raw.githubusercontent.com/e4328504-cyber/mosca-exhange/main/rates.json',{cache:'no-store'});
+    const resp=await fetch(
+      'https://raw.githubusercontent.com/e4328504-cyber/mosca-exhange/main/rates.json',
+      {cache:'no-store'}
+    );
+
     if(resp.ok){
       const data=await resp.json();
-      const buyEl=document.getElementById('rates-buy'),sellEl=document.getElementById('rates-sell');
+
+      const buyEl=document.getElementById('rates-buy');
+      const sellEl=document.getElementById('rates-sell');
+
       if(data.buy)buyEl.textContent=data.buy+' RUB';
       if(data.sell)sellEl.textContent=data.sell+' RUB';
     }
   }catch(e){}
 }
+
 loadRates();
 </script>
 </body>
 </html>
-```
