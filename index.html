@@ -1,3 +1,4 @@
+```html
 <!DOCTYPE html>
 <html lang="ru">
 <head>
@@ -7,7 +8,7 @@
 <script src="https://telegram.org/js/telegram-web-app.js"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800;900&family=Bodoni+Moda:opsz,wght@6..96,400;6..96,500&display=swap" rel="stylesheet">
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
 body{font-family:'Manrope',-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;color:#fff;min-height:100vh;overflow-x:hidden;-webkit-tap-highlight-color:transparent;background:#000}
@@ -18,11 +19,18 @@ body{font-family:'Manrope',-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,He
 .container.aml-page{align-items:flex-start}
 .container.aml-page .section-content{gap:0;margin-top:0;width:100%}
 
-/* Логотип MOSCA — обычный шрифт и силуэт Москва-Сити в букве O */
+/* Логотип MOSCA — шрифт с засечками и оригинальная композиция O */
 .logo{margin:0 0 26px;text-align:center;cursor:pointer;width:100%}
 .logo-word{display:inline-flex;align-items:center;justify-content:center;white-space:nowrap;line-height:1}
-.mosca-letter{font-family:'Manrope',Arial,sans-serif;font-size:52px;font-weight:700;color:#fff;line-height:1;letter-spacing:-2px}
-.mosca-o{width:52px;height:52px;flex:0 0 52px;display:flex;align-items:center;justify-content:center;margin:0 1px}
+.mosca-letter{
+  font-family:'Bodoni Moda','Bodoni MT','Didot',serif;
+  font-size:64px;
+  font-weight:400;
+  color:#fff;
+  line-height:.9;
+  letter-spacing:-2.5px;
+}
+.mosca-o{width:52px;height:52px;flex:0 0 52px;display:flex;align-items:center;justify-content:center;margin:0 2px}
 .mosca-o-svg{width:100%;height:100%;display:block}
 .logo-sub{font-family:'Manrope',sans-serif;font-size:15px;font-weight:800;letter-spacing:1.7px;color:#fff;margin-top:6px;text-transform:uppercase;text-align:center;white-space:nowrap}
 
@@ -116,7 +124,12 @@ tg-main-button{display:none}
 .success-text{font-size:15px;color:rgba(255,255,255,.85);line-height:1.55;width:100%;padding:0 24px}
 .success-text b{color:#fff;font-weight:700}
 .success-back{width:100%;max-width:340px;height:52px;border-radius:12px;border:1px solid rgba(255,255,255,.15);background:rgba(255,255,255,.03);margin-top:32px}
-@media(max-width:380px){.mosca-letter{font-size:48px}.mosca-o{width:48px;height:48px;flex-basis:48px}.logo-sub{font-size:13px;letter-spacing:1.5px}}
+
+@media(max-width:380px){
+  .mosca-letter{font-size:58px;letter-spacing:-2.3px}
+  .mosca-o{width:48px;height:48px;flex-basis:48px}
+  .logo-sub{font-size:13px;letter-spacing:1.5px}
+}
 </style>
 </head>
 <body>
@@ -131,20 +144,16 @@ tg-main-button{display:none}
     <div class="logo-word">
       <span class="mosca-letter">M</span>
       <div class="mosca-o">
-        <svg viewBox="0 0 52 52" class="mosca-o-svg" aria-label="Буква O с силуэтом Москва-Сити">
+        <svg viewBox="0 0 52 52" class="mosca-o-svg" aria-label="Фирменная буква O">
+          <defs><clipPath id="moscaCircle1"><circle cx="26" cy="26" r="24"/></clipPath></defs>
           <circle cx="26" cy="26" r="24" fill="#fff"/>
-          <g fill="#000">
-            <path d="M7.5 43V34H12V43H7.5Z"/>
-            <path d="M12.5 43V27H17V43H12.5Z"/>
-            <path d="M17.5 43V19L20 16L22.5 19V43H17.5Z"/>
-            <path d="M22.5 43V12L25 7L27.5 12V43H22.5Z"/>
-            <path d="M28 43V23L30.5 19L33 23V43H28Z"/>
-            <path d="M33.5 43V15L36 11L38.5 15V43H33.5Z"/>
-            <path d="M39 43V29H44V43H39Z"/>
-            <path d="M8 43H44V45H8Z"/>
-          </g>
-          <g stroke="#fff" stroke-width=".65" opacity=".8">
-            <path d="M24 15V40M26 15V40M35 17V40M37 17V40"/>
+          <g fill="#29483f" clip-path="url(#moscaCircle1)">
+            <rect x="14" y="32" width="2.8" height="15"/>
+            <rect x="18" y="24" width="2.8" height="23"/>
+            <rect x="22" y="13" width="2.8" height="34"/>
+            <rect x="26" y="20" width="2.8" height="27"/>
+            <rect x="30" y="27" width="2.8" height="20"/>
+            <rect x="34" y="34" width="2.8" height="13"/>
           </g>
         </svg>
       </div>
@@ -170,20 +179,16 @@ tg-main-button{display:none}
     <div class="logo-word">
       <span class="mosca-letter">M</span>
       <div class="mosca-o">
-        <svg viewBox="0 0 52 52" class="mosca-o-svg" aria-label="Буква O с силуэтом Москва-Сити">
+        <svg viewBox="0 0 52 52" class="mosca-o-svg" aria-label="Фирменная буква O">
+          <defs><clipPath id="moscaCircle2"><circle cx="26" cy="26" r="24"/></clipPath></defs>
           <circle cx="26" cy="26" r="24" fill="#fff"/>
-          <g fill="#000">
-            <path d="M7.5 43V34H12V43H7.5Z"/>
-            <path d="M12.5 43V27H17V43H12.5Z"/>
-            <path d="M17.5 43V19L20 16L22.5 19V43H17.5Z"/>
-            <path d="M22.5 43V12L25 7L27.5 12V43H22.5Z"/>
-            <path d="M28 43V23L30.5 19L33 23V43H28Z"/>
-            <path d="M33.5 43V15L36 11L38.5 15V43H33.5Z"/>
-            <path d="M39 43V29H44V43H39Z"/>
-            <path d="M8 43H44V45H8Z"/>
-          </g>
-          <g stroke="#fff" stroke-width=".65" opacity=".8">
-            <path d="M24 15V40M26 15V40M35 17V40M37 17V40"/>
+          <g fill="#29483f" clip-path="url(#moscaCircle2)">
+            <rect x="14" y="32" width="2.8" height="15"/>
+            <rect x="18" y="24" width="2.8" height="23"/>
+            <rect x="22" y="13" width="2.8" height="34"/>
+            <rect x="26" y="20" width="2.8" height="27"/>
+            <rect x="30" y="27" width="2.8" height="20"/>
+            <rect x="34" y="34" width="2.8" height="13"/>
           </g>
         </svg>
       </div>
@@ -220,20 +225,16 @@ tg-main-button{display:none}
     <div class="logo-word">
       <span class="mosca-letter">M</span>
       <div class="mosca-o">
-        <svg viewBox="0 0 52 52" class="mosca-o-svg" aria-label="Буква O с силуэтом Москва-Сити">
+        <svg viewBox="0 0 52 52" class="mosca-o-svg" aria-label="Фирменная буква O">
+          <defs><clipPath id="moscaCircle3"><circle cx="26" cy="26" r="24"/></clipPath></defs>
           <circle cx="26" cy="26" r="24" fill="#fff"/>
-          <g fill="#000">
-            <path d="M7.5 43V34H12V43H7.5Z"/>
-            <path d="M12.5 43V27H17V43H12.5Z"/>
-            <path d="M17.5 43V19L20 16L22.5 19V43H17.5Z"/>
-            <path d="M22.5 43V12L25 7L27.5 12V43H22.5Z"/>
-            <path d="M28 43V23L30.5 19L33 23V43H28Z"/>
-            <path d="M33.5 43V15L36 11L38.5 15V43H33.5Z"/>
-            <path d="M39 43V29H44V43H39Z"/>
-            <path d="M8 43H44V45H8Z"/>
-          </g>
-          <g stroke="#fff" stroke-width=".65" opacity=".8">
-            <path d="M24 15V40M26 15V40M35 17V40M37 17V40"/>
+          <g fill="#29483f" clip-path="url(#moscaCircle3)">
+            <rect x="14" y="32" width="2.8" height="15"/>
+            <rect x="18" y="24" width="2.8" height="23"/>
+            <rect x="22" y="13" width="2.8" height="34"/>
+            <rect x="26" y="20" width="2.8" height="27"/>
+            <rect x="30" y="27" width="2.8" height="20"/>
+            <rect x="34" y="34" width="2.8" height="13"/>
           </g>
         </svg>
       </div>
@@ -325,3 +326,4 @@ loadRates();
 </script>
 </body>
 </html>
+```
