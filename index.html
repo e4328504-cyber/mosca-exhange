@@ -334,6 +334,34 @@
             line-height: 1.4;
         }
 
+        /* === Страница О НАС — кнопка внизу как на втором скриншоте === */
+        #page-about .section-text p {
+            margin: 0 0 16px 0;
+            line-height: 1.6;
+        }
+        #page-about .btn-back-main {
+            width: 100%;
+            height: 56px;
+            border-radius: 16px;
+            border: 1px solid rgba(255,255,255,0.15);
+            background: rgba(255,255,255,0.04);
+            color: #fff;
+            font-family: 'Manrope', sans-serif;
+            font-size: 16px;
+            font-weight: 500;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-top: 32px;
+            transition: all 0.2s;
+        }
+        #page-about .btn-back-main:active {
+            background: rgba(255,255,255,0.08);
+            border-color: rgba(255,255,255,0.3);
+            transform: scale(0.98);
+        }
+
         .stub-title {
             font-size: 20px;
             font-weight: 600;
@@ -522,6 +550,7 @@
                 <p>Для получения пропуска к нам в офис и покупки USDT, вам нужно создать заявку через бота.</p>
                 <p>Гостевой пропуск выдается на ресепшене:<br>На минус первом этаже с 8.00 до 19.00<br>На первом этаже с 19.00 до 8.00.</p>
             </div>
+            <button class="btn-back-main" onclick="showPage('page-main')">Перейти на главный экран</button>
         </div>
     </div>
 
