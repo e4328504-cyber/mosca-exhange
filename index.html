@@ -52,6 +52,8 @@
             z-index: 10;
         }
         .container.active { display: flex; }
+        /* AML страница — контент прижат к левому краю, не по центру */
+        .container.aml-page { align-items: flex-start; }
 
         /* Логотип MOSCA — только на главном экране */
         .logo {
@@ -183,15 +185,14 @@
             background: rgba(255,255,255,0.06);
             border-color: rgba(255,255,255,0.7);
         }
-        /* Кнопки AML — одинакового размера, как на втором фото */
+        /* Кнопки AML — одинаковой ширины, как на втором фото */
         .aml-btn-check {
-            width: 90%;
-            max-width: 340px;
+            width: 100%;
             height: 52px;
             border-radius: 12px;
-            border: 1px solid rgba(255,255,255,0.1);
+            border: 1px solid rgba(255,255,255,0.15);
             background: rgba(255,255,255,0.05);
-            color: rgba(255,255,255,0.3);
+            color: rgba(255,255,255,0.4);
             font-family: 'Manrope', sans-serif;
             font-size: 16px;
             font-weight: 500;
@@ -200,40 +201,28 @@
             align-items: center;
             justify-content: center;
             margin-bottom: 12px;
-            align-self: center;
             pointer-events: none;
             opacity: 0.6;
         }
         .aml-btn-back {
-            width: 90%;
-            max-width: 340px;
+            width: 100%;
             height: 52px;
-            border-radius: 16px;
-            border: 1px solid rgba(255,255,255,0.4);
-            background: rgba(255,255,255,0.02);
+            border-radius: 12px;
+            border: 1px solid rgba(255,255,255,0.3);
+            background: transparent;
             color: #fff;
             font-family: 'Manrope', sans-serif;
             font-size: 16px;
             font-weight: 500;
             cursor: pointer;
-            transition: all 0.2s;
             display: flex;
             align-items: center;
             justify-content: center;
             margin-bottom: 12px;
-            align-self: center;
+            transition: all 0.2s;
         }
         .aml-btn-back:active {
-            background: rgba(255,255,255,0.06);
-            border-color: rgba(255,255,255,0.7);
-        }
-        /* Отключённая кнопка для остальных разделов */
-        .btn-disabled {
-            opacity: 0.6;
-            pointer-events: none;
             background: rgba(255,255,255,0.05);
-            border-color: rgba(255,255,255,0.1);
-            color: rgba(255,255,255,0.3);
         }
         tg-main-button { display: none; }
 
@@ -275,27 +264,30 @@
             text-align: left;
         }
 
-        /* AML Проверка — точно как на втором фото */
+        /* AML Проверка — только линия снизу у поля ввода, как на втором фото */
         .aml-input {
             width: 100%;
-            height: 52px;
-            background: rgba(255,255,255,0.05);
-            border: 1px solid rgba(255,255,255,0.2);
-            border-radius: 12px;
+            height: 48px;
+            background: transparent;
+            border: none;
+            border-bottom: 1px solid rgba(255,255,255,0.3);
+            border-radius: 0;
             color: #fff;
             font-family: 'Manrope', sans-serif;
             font-size: 15px;
-            padding: 0 16px;
+            padding: 0 0 6px 0;
             outline: none;
+            text-align: left;
         }
         .aml-input::placeholder {
-            color: rgba(255,255,255,0.4);
+            color: rgba(255,255,255,0.5);
         }
         .aml-checks {
             font-family: 'Manrope', sans-serif;
             font-size: 14px;
             color: rgba(255,255,255,0.5);
-            margin-top: 8px;
+            margin-top: 16px;
+            margin-bottom: 4px;
         }
         .aml-info-icon {
             width: 20px;
@@ -308,9 +300,7 @@
             justify-content: center;
             font-size: 13px;
             font-weight: 800;
-            flex-shrink: 0;
-            margin-top: 4px;
-            align-self: flex-start;
+            margin-bottom: 16px;
         }
         .aml-error {
             font-family: 'Manrope', sans-serif;
@@ -512,7 +502,7 @@
         </div>
     </div>
 
-    <div class="container" id="page-aml">
+    <div class="container aml-page" id="page-aml">
         <div class="section-content">
             <h1 class="section-title">AML ПРОВЕРКА</h1>
             <div class="section-subtitle">Введите кошелек для проверки</div>
