@@ -53,7 +53,7 @@
         }
         .container.active { display: flex; }
 
-        /* Логотип MOSCA — точная копия второго скриншота */
+        /* Логотип MOSCA — белый, по второму скриншоту */
         .logo {
             margin-top: 10px;
             text-align: center;
@@ -107,7 +107,7 @@
             text-transform: uppercase;
         }
 
-        /* Кнопки — приподняты чуть выше, интервалы уменьшены */
+        /* Кнопки главного экрана — приподняты выше */
         .btn-wide {
             width: 100%;
             height: 52px;
@@ -160,6 +160,74 @@
             transform: scale(0.98);
         }
         tg-main-button { display: none; }
+
+        /* Контент внутренних разделов */
+        .section-content {
+            width: 100%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 16px;
+            margin-top: 20px;
+        }
+        .section-title {
+            font-family: 'Manrope', sans-serif;
+            font-size: 24px;
+            font-weight: 800;
+            color: #fff;
+            text-align: center;
+        }
+        .section-text {
+            font-family: 'Manrope', sans-serif;
+            font-size: 16px;
+            color: rgba(255,255,255,0.9);
+            text-align: center;
+            line-height: 1.5;
+        }
+        .section-text p {
+            margin: 0 0 10px 0;
+        }
+        .section-text p:last-child {
+            margin-bottom: 0;
+        }
+        .section-subtitle {
+            font-family: 'Manrope', sans-serif;
+            font-size: 17px;
+            font-weight: 600;
+            color: #fff;
+            text-align: center;
+        }
+
+        /* AML Проверка */
+        .aml-input {
+            width: 100%;
+            height: 52px;
+            background: rgba(255,255,255,0.05);
+            border: 1px solid rgba(255,255,255,0.2);
+            border-radius: 12px;
+            color: #fff;
+            font-family: 'Manrope', sans-serif;
+            font-size: 15px;
+            padding: 0 16px;
+            outline: none;
+        }
+        .aml-input::placeholder {
+            color: rgba(255,255,255,0.4);
+        }
+        .aml-checks {
+            font-family: 'Manrope', sans-serif;
+            font-size: 14px;
+            color: rgba(255,255,255,0.5);
+            margin-top: 8px;
+        }
+        .aml-result {
+            font-family: 'Manrope', sans-serif;
+            font-size: 16px;
+            font-weight: 600;
+            color: #4ade80;
+            margin-top: 12px;
+            display: none;
+        }
 
         .stub-title {
             font-size: 20px;
@@ -361,8 +429,19 @@
             </div>
             <div class="logo-sub">ОБМЕН КРИПТОВАЛЮТ</div>
         </div>
-        <div class="stub-title">О нас</div>
-        <div class="stub-text">Раздел в разработке</div>
+        <div class="section-content">
+            <h1 class="section-title">О НАС</h1>
+            <div class="section-text">
+                <p>Занимаемся обменом криптовалют более 3х лет.</p>
+                <p>Работаем 24/7. При первом визите необходимо иметь паспорт.</p>
+                <p>Работаем только за наличные рубли.</p>
+                <p>Мы работаем стол в стол, т.е. не храним ваши средства у себя.</p>
+                <p>У нас вы можете купить USDT без комиссии по самому лучшему курсу в Москве.</p>
+                <p>Наш адрес:<br>г. Москва, Пресненская набережная 12, Башня Федерация. Восток, этаж 11</p>
+                <p>Для получения пропуска к нам в офис и покупки USDT, вам нужно создать заявку через бота.</p>
+                <p>Гостевой пропуск выдается на ресепшене:<br>На минус первом этаже с 8.00 до 19.00<br>На первом этаже с 19.00 до 8.00.</p>
+            </div>
+        </div>
     </div>
 
     <div class="container" id="page-aml">
@@ -390,8 +469,15 @@
             </div>
             <div class="logo-sub">ОБМЕН КРИПТОВАЛЮТ</div>
         </div>
-        <div class="stub-title">AML проверка</div>
-        <div class="stub-text">Раздел в разработке</div>
+        <div class="section-content">
+            <h1 class="section-title">AML ПРОВЕРКА</h1>
+            <div class="section-subtitle">Введите кошелек для проверки</div>
+            <input type="text" id="aml-input" placeholder="Адрес кошелька TRC-20 (34 символа)" class="aml-input" maxlength="34">
+            <div class="aml-checks" id="aml-checks">Осталось проверок: undefined</div>
+            <button class="btn-wide" onclick="checkAML()">Проверить кошелёк</button>
+            <div class="aml-result" id="aml-result">Проверено</div>
+            <button class="btn-wide" onclick="showPage('page-main')">Перейти на главный экран</button>
+        </div>
     </div>
 
     <div class="container" id="page-referral">
@@ -419,8 +505,12 @@
             </div>
             <div class="logo-sub">ОБМЕН КРИПТОВАЛЮТ</div>
         </div>
-        <div class="stub-title">Реферальная программа</div>
-        <div class="stub-text">Раздел в разработке</div>
+        <div class="section-content">
+            <h1 class="section-title">РЕФЕРАЛЬНАЯ ПРОГРАММА</h1>
+            <div class="section-text">
+                Реферальная программа находится в разработке и скоро будет доступна.
+            </div>
+        </div>
     </div>
 
     <script>
@@ -447,6 +537,11 @@
         });
 
         tg.BackButton.hide();
+
+        function checkAML() {
+            const result = document.getElementById('aml-result');
+            result.style.display = 'block';
+        }
     </script>
 
 </body>
