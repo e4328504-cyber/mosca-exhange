@@ -183,6 +183,14 @@
             background: rgba(255,255,255,0.06);
             border-color: rgba(255,255,255,0.7);
         }
+        /* Отключённая кнопка */
+        .btn-disabled {
+            opacity: 0.5;
+            pointer-events: none;
+            background: rgba(255,255,255,0.03);
+            border-color: rgba(255,255,255,0.1);
+            color: rgba(255,255,255,0.3);
+        }
         tg-main-button { display: none; }
 
         /* Контент внутренних разделов — текст по левому краю, как на втором фото */
@@ -244,6 +252,22 @@
             font-size: 14px;
             color: rgba(255,255,255,0.5);
             margin-top: 8px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .aml-info-icon {
+            width: 20px;
+            height: 20px;
+            background: #ffcc00;
+            color: #000;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 13px;
+            font-weight: 800;
+            flex-shrink: 0;
         }
         .aml-result {
             font-family: 'Manrope', sans-serif;
@@ -252,6 +276,14 @@
             color: #4ade80;
             margin-top: 12px;
             display: none;
+        }
+        .aml-error {
+            font-family: 'Manrope', sans-serif;
+            font-size: 14px;
+            color: #ff4444;
+            margin-top: 12px;
+            display: none;
+            line-height: 1.4;
         }
 
         .stub-title {
@@ -449,10 +481,13 @@
         <div class="section-content">
             <h1 class="section-title">AML ПРОВЕРКА</h1>
             <div class="section-subtitle">Введите кошелек для проверки</div>
-            <input type="text" id="aml-input" placeholder="Адрес кошелька TRC-20 (34 символа)" class="aml-input" maxlength="34">
-            <div class="aml-checks" id="aml-checks">Осталось проверок: undefined</div>
-            <button class="btn-wide" onclick="checkAML()">Проверить кошелёк</button>
-            <div class="aml-result" id="aml-result">Проверено</div>
+            <input type="text" id="aml-input" placeholder="Адрес кошелька TRC-20 (34 символа)*" class="aml-input" maxlength="34">
+            <div class="aml-checks" id="aml-checks">
+                Осталось проверок: undefined
+                <span class="aml-info-icon">i</span>
+            </div>
+            <button class="btn-wide btn-disabled" id="aml-btn" disabled>Проверить кошелёк</button>
+            <div class="aml-error" id="aml-error">⛔️ AML-проверка кошельков временно недоступна — технические работы.</div>
             <button class="btn-outline" onclick="showPage('page-main')">Перейти на главный экран</button>
         </div>
     </div>
@@ -496,6 +531,23 @@
             const result = document.getElementById('aml-result');
             result.style.display = 'block';
         }
+
+        /* AML: при вводе 34 символа показываем ошибку технических работ */
+        const amlInput = document.getElementById('aml-input');
+        const amlBtn = document.getElementById('aml-btn');
+        const amlError = document.getElementById('aml-error');
+
+        amlInput.addEventListener('input', () => {
+            if (amlInput.value.length >= 34) {
+                amlError.style.display = 'block';
+                amlBtn.classList.add('btn-disabled');
+                amlBtn.disabled = true;
+            } else {
+                amlError.style.display = 'none';
+                amlBtn.classList.remove('btn-disabled');
+                amlBtn.disabled = false;
+            }
+        });
     </script>
 
 </body>
