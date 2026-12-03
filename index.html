@@ -59,28 +59,28 @@
             width: 100%;
         }
 
-        /* === Логотип MOSCA (переработан по второму скриншоту) === */
+        /* === Логотип MOSCA (компактный, по первому скриншоту) === */
         .logo {
-            margin-top: 30px;
+            margin-top: 24px;
             text-align: center;
             cursor: pointer;
         }
         .logo-word {
             display: inline-flex;
             align-items: center;
-            gap: -4px;
+            gap: -2px;
         }
         .mosca-letter {
             font-family: 'Playfair Display', serif;
-            font-size: 56px;
+            font-size: 34px;
             font-weight: 900;
             color: #fff;
             line-height: 1;
-            letter-spacing: -1px;
+            letter-spacing: -0.5px;
         }
         .mosca-o {
-            width: 56px;
-            height: 56px;
+            width: 34px;
+            height: 34px;
             display: flex;
             align-items: center;
             justify-content: center;
@@ -92,11 +92,11 @@
         }
         .logo-sub {
             font-family: 'Manrope', sans-serif;
-            font-size: 14px;
+            font-size: 13px;
             font-weight: 800;
             letter-spacing: 2px;
             color: #fff;
-            margin-top: 12px;
+            margin-top: 8px;
             text-transform: uppercase;
             text-align: center;
         }
@@ -772,18 +772,18 @@
             <div class="logo-word">
                 <span class="mosca-letter">M</span>
                 <div class="mosca-o">
-                    <svg viewBox="0 0 56 56" class="mosca-o-svg">
-                        <circle cx="28" cy="28" r="26" fill="#fff"/>
+                    <svg viewBox="0 0 34 34" class="mosca-o-svg">
+                        <circle cx="17" cy="17" r="15" fill="#fff"/>
                         <g fill="#000">
-                            <rect x="12" y="30" width="2" height="12" rx="1"/>
-                            <rect x="16" y="26" width="2" height="16" rx="1"/>
-                            <rect x="20" y="34" width="2" height="8" rx="1"/>
-                            <rect x="24" y="20" width="2" height="22" rx="1"/>
-                            <rect x="28" y="28" width="2" height="14" rx="1"/>
-                            <rect x="32" y="22" width="2" height="20" rx="1"/>
-                            <rect x="36" y="32" width="2" height="10" rx="1"/>
-                            <rect x="40" y="18" width="2" height="24" rx="1"/>
-                            <rect x="44" y="36" width="2" height="6" rx="1"/>
+                            <rect x="7" y="18" width="1.2" height="7" rx="0.5"/>
+                            <rect x="10" y="16" width="1.2" height="9" rx="0.5"/>
+                            <rect x="13" y="20" width="1.2" height="5" rx="0.5"/>
+                            <rect x="16" y="12" width="1.2" height="13" rx="0.5"/>
+                            <rect x="19" y="18" width="1.2" height="8" rx="0.5"/>
+                            <rect x="22" y="14" width="1.2" height="12" rx="0.5"/>
+                            <rect x="25" y="20" width="1.2" height="6" rx="0.5"/>
+                            <rect x="28" y="11" width="1.2" height="14" rx="0.5"/>
+                            <rect x="31" y="22" width="1.2" height="4" rx="0.5"/>
                         </g>
                     </svg>
                 </div>
@@ -793,17 +793,17 @@
             </div>
             <div class="logo-sub">ОБМЕН КРИПТОВАЛЮТ</div>
         </div>
-        <button class="btn-wide" onclick="showPage('page-exchange')">Купить / Продать USDT</button>
-        <div class="btn-row">
+        <button class="btn-wide main-buy" onclick="showPage('page-exchange')">Купить / Продать USDT</button>
+        <div class="btn-row main-row1">
             <button class="btn-half" onclick="showPage('page-rates')">Курс</button>
             <button class="btn-half" onclick="showPage('page-orders')">Все заявки</button>
         </div>
-        <div class="btn-row">
+        <div class="btn-row main-row2">
             <button class="btn-half" onclick="showPage('page-support')">Поддержка</button>
             <button class="btn-half" onclick="showPage('page-about')">О нас</button>
         </div>
-        <button class="btn-wide" onclick="showPage('page-aml')">AML проверка</button>
-        <button class="btn-wide" onclick="showPage('page-referral')">Реферальная программа</button>
+        <button class="btn-wide main-aml" onclick="showPage('page-aml')">AML проверка</button>
+        <button class="btn-wide main-ref" onclick="showPage('page-referral')">Реферальная программа</button>
     </div>
 
     <div class="container" id="page-exchange">
@@ -811,18 +811,18 @@
             <div class="logo-word">
                 <span class="mosca-letter">M</span>
                 <div class="mosca-o">
-                    <svg viewBox="0 0 56 56" class="mosca-o-svg">
-                        <circle cx="28" cy="28" r="26" fill="#fff"/>
+                    <svg viewBox="0 0 34 34" class="mosca-o-svg">
+                        <circle cx="17" cy="17" r="15" fill="#fff"/>
                         <g fill="#000">
-                            <rect x="12" y="30" width="2" height="12" rx="1"/>
-                            <rect x="16" y="26" width="2" height="16" rx="1"/>
-                            <rect x="20" y="34" width="2" height="8" rx="1"/>
-                            <rect x="24" y="20" width="2" height="22" rx="1"/>
-                            <rect x="28" y="28" width="2" height="14" rx="1"/>
-                            <rect x="32" y="22" width="2" height="20" rx="1"/>
-                            <rect x="36" y="32" width="2" height="10" rx="1"/>
-                            <rect x="40" y="18" width="2" height="24" rx="1"/>
-                            <rect x="44" y="36" width="2" height="6" rx="1"/>
+                            <rect x="7" y="18" width="1.2" height="7" rx="0.5"/>
+                            <rect x="10" y="16" width="1.2" height="9" rx="0.5"/>
+                            <rect x="13" y="20" width="1.2" height="5" rx="0.5"/>
+                            <rect x="16" y="12" width="1.2" height="13" rx="0.5"/>
+                            <rect x="19" y="18" width="1.2" height="8" rx="0.5"/>
+                            <rect x="22" y="14" width="1.2" height="12" rx="0.5"/>
+                            <rect x="25" y="20" width="1.2" height="6" rx="0.5"/>
+                            <rect x="28" y="11" width="1.2" height="14" rx="0.5"/>
+                            <rect x="31" y="22" width="1.2" height="4" rx="0.5"/>
                         </g>
                     </svg>
                 </div>
@@ -914,18 +914,18 @@
             <div class="logo-word">
                 <span class="mosca-letter">M</span>
                 <div class="mosca-o">
-                    <svg viewBox="0 0 56 56" class="mosca-o-svg">
-                        <circle cx="28" cy="28" r="26" fill="#fff"/>
+                    <svg viewBox="0 0 34 34" class="mosca-o-svg">
+                        <circle cx="17" cy="17" r="15" fill="#fff"/>
                         <g fill="#000">
-                            <rect x="12" y="30" width="2" height="12" rx="1"/>
-                            <rect x="16" y="26" width="2" height="16" rx="1"/>
-                            <rect x="20" y="34" width="2" height="8" rx="1"/>
-                            <rect x="24" y="20" width="2" height="22" rx="1"/>
-                            <rect x="28" y="28" width="2" height="14" rx="1"/>
-                            <rect x="32" y="22" width="2" height="20" rx="1"/>
-                            <rect x="36" y="32" width="2" height="10" rx="1"/>
-                            <rect x="40" y="18" width="2" height="24" rx="1"/>
-                            <rect x="44" y="36" width="2" height="6" rx="1"/>
+                            <rect x="7" y="18" width="1.2" height="7" rx="0.5"/>
+                            <rect x="10" y="16" width="1.2" height="9" rx="0.5"/>
+                            <rect x="13" y="20" width="1.2" height="5" rx="0.5"/>
+                            <rect x="16" y="12" width="1.2" height="13" rx="0.5"/>
+                            <rect x="19" y="18" width="1.2" height="8" rx="0.5"/>
+                            <rect x="22" y="14" width="1.2" height="12" rx="0.5"/>
+                            <rect x="25" y="20" width="1.2" height="6" rx="0.5"/>
+                            <rect x="28" y="11" width="1.2" height="14" rx="0.5"/>
+                            <rect x="31" y="22" width="1.2" height="4" rx="0.5"/>
                         </g>
                     </svg>
                 </div>
@@ -1121,6 +1121,15 @@
         }
         loadRates();
     </script>
+
+    <style>
+        /* Вертикальные интервалы главного экрана по первому скриншоту */
+        #page-main .main-buy { margin-bottom: 34px; }
+        #page-main .main-row1 { margin-bottom: 8px; }
+        #page-main .main-row2 { margin-bottom: 34px; }
+        #page-main .main-aml { margin-bottom: 8px; }
+        #page-main .main-ref { margin-bottom: 0; }
+    </style>
 
 </body>
 </html>
