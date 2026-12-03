@@ -24,11 +24,11 @@ body{font-family:'Manrope',-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,He
 .mosca-wordmark{display:flex;align-items:center;justify-content:center;gap:0;margin:0 auto;width:max-content;max-width:100%;font-family:'Playfair Display',Georgia,serif;font-size:64px;font-weight:900;line-height:1;letter-spacing:-2px;color:#fff;white-space:nowrap}
 .mosca-letter{display:block}
 .mosca-o{display:block;width:64px;height:64px;flex:0 0 64px;margin:0 10px}
-.mosca-caption{margin-top:16px;font:800 16px 'Manrope',sans-serif;letter-spacing:3px;text-align:center;color:#fff;text-transform:uppercase}
+.mosca-caption{margin-top:16px;font:900 22px 'Manrope',sans-serif;letter-spacing:7px;text-align:center;color:#fff;text-transform:uppercase}
 @media(max-width:380px){
   .mosca-wordmark{font-size:56px}
   .mosca-o{width:56px;height:56px;flex-basis:56px}
-  .mosca-caption{font-size:14px;letter-spacing:2.5px}
+  .mosca-caption{font-size:18px;letter-spacing:5px}
 }
 
 /* Главное меню — кнопки без изменений (высота 48 px) */
@@ -139,16 +139,18 @@ tg-main-button{display:none}
       <svg class="mosca-o" viewBox="0 0 64 64" role="img" aria-label="O">
         <!-- Белая заполненная окружность O -->
         <circle cx="32" cy="32" r="26" fill="#fff"/>
-        <!-- Чёрные свечи внутри O: 2 по бокам, 3 посередине, средняя выше -->
-        <rect x="16" y="46" width="3" height="10" rx="0.5" fill="#000"/>
-        <rect x="22" y="36" width="3" height="18" rx="0.5" fill="#000"/>
-        <rect x="28" y="28" width="3" height="26" rx="0.5" fill="#000"/>
-        <rect x="34" y="16" width="3" height="38" rx="0.5" fill="#000"/>
-        <rect x="40" y="28" width="3" height="26" rx="0.5" fill="#000"/>
-        <!-- Тонкие линии вниз от средних свечей -->
-        <line x1="29.5" y1="54" x2="29.5" y2="60" stroke="#000" stroke-width="1"/>
-        <line x1="35.5" y1="54" x2="35.5" y2="60" stroke="#000" stroke-width="1"/>
-        <line x1="41.5" y1="54" x2="41.5" y2="60" stroke="#000" stroke-width="1"/>
+        <!-- 7 чёрных свечей внутри O -->
+        <rect x="14" y="40" width="3" height="14" rx="0.5" fill="#000"/>
+        <rect x="20" y="40" width="3" height="14" rx="0.5" fill="#000"/>
+        <rect x="26" y="32" width="3" height="22" rx="0.5" fill="#000"/>
+        <rect x="32" y="24" width="3" height="30" rx="0.5" fill="#000"/>
+        <rect x="38" y="32" width="3" height="22" rx="0.5" fill="#000"/>
+        <rect x="44" y="40" width="3" height="14" rx="0.5" fill="#000"/>
+        <rect x="50" y="40" width="3" height="14" rx="0.5" fill="#000"/>
+        <!-- Тонкие линии вниз от средних свечей (3, 4, 5) -->
+        <line x1="27.5" y1="54" x2="27.5" y2="60" stroke="#000" stroke-width="1"/>
+        <line x1="33.5" y1="54" x2="33.5" y2="60" stroke="#000" stroke-width="1"/>
+        <line x1="39.5" y1="54" x2="39.5" y2="60" stroke="#000" stroke-width="1"/>
       </svg>
       <span class="mosca-letter">SCA</span>
     </div>
@@ -178,14 +180,16 @@ tg-main-button{display:none}
       <span class="mosca-letter">M</span>
       <svg class="mosca-o" viewBox="0 0 64 64" role="img" aria-label="O">
         <circle cx="32" cy="32" r="26" fill="#fff"/>
-        <rect x="16" y="46" width="3" height="10" rx="0.5" fill="#000"/>
-        <rect x="22" y="36" width="3" height="18" rx="0.5" fill="#000"/>
-        <rect x="28" y="28" width="3" height="26" rx="0.5" fill="#000"/>
-        <rect x="34" y="16" width="3" height="38" rx="0.5" fill="#000"/>
-        <rect x="40" y="28" width="3" height="26" rx="0.5" fill="#000"/>
-        <line x1="29.5" y1="54" x2="29.5" y2="60" stroke="#000" stroke-width="1"/>
-        <line x1="35.5" y1="54" x2="35.5" y2="60" stroke="#000" stroke-width="1"/>
-        <line x1="41.5" y1="54" x2="41.5" y2="60" stroke="#000" stroke-width="1"/>
+        <rect x="14" y="40" width="3" height="14" rx="0.5" fill="#000"/>
+        <rect x="20" y="40" width="3" height="14" rx="0.5" fill="#000"/>
+        <rect x="26" y="32" width="3" height="22" rx="0.5" fill="#000"/>
+        <rect x="32" y="24" width="3" height="30" rx="0.5" fill="#000"/>
+        <rect x="38" y="32" width="3" height="22" rx="0.5" fill="#000"/>
+        <rect x="44" y="40" width="3" height="14" rx="0.5" fill="#000"/>
+        <rect x="50" y="40" width="3" height="14" rx="0.5" fill="#000"/>
+        <line x1="27.5" y1="54" x2="27.5" y2="60" stroke="#000" stroke-width="1"/>
+        <line x1="33.5" y1="54" x2="33.5" y2="60" stroke="#000" stroke-width="1"/>
+        <line x1="39.5" y1="54" x2="39.5" y2="60" stroke="#000" stroke-width="1"/>
       </svg>
       <span class="mosca-letter">SCA</span>
     </div>
@@ -285,14 +289,16 @@ tg-main-button{display:none}
       <span class="mosca-letter">M</span>
       <svg class="mosca-o" viewBox="0 0 64 64" role="img" aria-label="O">
         <circle cx="32" cy="32" r="26" fill="#fff"/>
-        <rect x="16" y="46" width="3" height="10" rx="0.5" fill="#000"/>
-        <rect x="22" y="36" width="3" height="18" rx="0.5" fill="#000"/>
-        <rect x="28" y="28" width="3" height="26" rx="0.5" fill="#000"/>
-        <rect x="34" y="16" width="3" height="38" rx="0.5" fill="#000"/>
-        <rect x="40" y="28" width="3" height="26" rx="0.5" fill="#000"/>
-        <line x1="29.5" y1="54" x2="29.5" y2="60" stroke="#000" stroke-width="1"/>
-        <line x1="35.5" y1="54" x2="35.5" y2="60" stroke="#000" stroke-width="1"/>
-        <line x1="41.5" y1="54" x2="41.5" y2="60" stroke="#000" stroke-width="1"/>
+        <rect x="14" y="40" width="3" height="14" rx="0.5" fill="#000"/>
+        <rect x="20" y="40" width="3" height="14" rx="0.5" fill="#000"/>
+        <rect x="26" y="32" width="3" height="22" rx="0.5" fill="#000"/>
+        <rect x="32" y="24" width="3" height="30" rx="0.5" fill="#000"/>
+        <rect x="38" y="32" width="3" height="22" rx="0.5" fill="#000"/>
+        <rect x="44" y="40" width="3" height="14" rx="0.5" fill="#000"/>
+        <rect x="50" y="40" width="3" height="14" rx="0.5" fill="#000"/>
+        <line x1="27.5" y1="54" x2="27.5" y2="60" stroke="#000" stroke-width="1"/>
+        <line x1="33.5" y1="54" x2="33.5" y2="60" stroke="#000" stroke-width="1"/>
+        <line x1="39.5" y1="54" x2="39.5" y2="60" stroke="#000" stroke-width="1"/>
       </svg>
       <span class="mosca-letter">SCA</span>
     </div>
