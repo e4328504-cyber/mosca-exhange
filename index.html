@@ -52,7 +52,6 @@
             z-index: 10;
         }
         .container.active { display: flex; }
-        /* AML страница — всё прижато к левому краю */
         .container.aml-page { align-items: flex-start; }
         .container.aml-page .section-content {
             gap: 0;
@@ -166,7 +165,6 @@
             border-color: rgba(255,255,255,0.3);
             transform: scale(0.98);
         }
-        /* Кнопка с обводкой для внутренних разделов */
         .btn-outline {
             width: 100%;
             height: 52px;
@@ -227,7 +225,7 @@
             text-align: left;
         }
 
-        /* === Курс USDT — по второму скриншоту === */
+        /* === Курс USDT === */
         .rates-content {
             width: 100%;
             display: flex;
@@ -284,9 +282,7 @@
         }
 
         /* === Поддержка === */
-        #page-support .section-content {
-            margin-top: 0;
-        }
+        #page-support .section-content { margin-top: 0; }
         .support-title {
             font-family: 'Manrope', sans-serif;
             font-size: 28px;
@@ -303,12 +299,8 @@
             text-align: left;
             line-height: 1.5;
         }
-        .support-text p {
-            margin: 0 0 16px 0;
-        }
-        .support-text p:last-child {
-            margin-bottom: 0;
-        }
+        .support-text p { margin: 0 0 16px 0; }
+        .support-text p:last-child { margin-bottom: 0; }
         .support-link {
             color: #fff;
             text-decoration: underline;
@@ -504,6 +496,280 @@
             text-align: center;
             margin-top: 10px;
         }
+
+        /* ================= ОБМЕН (фото 2 и 3) ================= */
+        .exchange-header {
+            width: 100%;
+            margin-top: 8px;
+        }
+        .exchange-title {
+            font-family: 'Manrope', sans-serif;
+            font-size: 32px;
+            font-weight: 800;
+            color: #fff;
+            line-height: 1.05;
+            margin-bottom: 16px;
+        }
+        .exchange-tabs {
+            width: 100%;
+            display: flex;
+            gap: 8px;
+            margin-bottom: 24px;
+        }
+        .exchange-tab {
+            flex: 1;
+            height: 52px;
+            border-radius: 12px;
+            border: 1px solid rgba(255,255,255,0.15);
+            background: rgba(255,255,255,0.03);
+            color: rgba(255,255,255,0.7);
+            font-family: 'Manrope', sans-serif;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.2s;
+        }
+        .exchange-tab.active {
+            background: #0a2e1a;
+            border-color: #1a3d28;
+            color: #fff;
+        }
+        .exchange-tab:active {
+            transform: scale(0.98);
+        }
+        .exchange-sum {
+            width: 100%;
+            margin-bottom: 24px;
+        }
+        .exchange-sum-label {
+            font-family: 'Manrope', sans-serif;
+            font-size: 16px;
+            font-weight: 400;
+            color: rgba(255,255,255,0.9);
+            margin-bottom: 10px;
+        }
+        .exchange-sum-input {
+            width: 100%;
+            height: 44px;
+            background: transparent;
+            border: none;
+            border-bottom: 1px solid rgba(255,255,255,0.3);
+            border-radius: 0;
+            color: #fff;
+            font-family: 'Manrope', sans-serif;
+            font-size: 18px;
+            font-weight: 500;
+            padding: 0 0 4px 0;
+            outline: none;
+            text-align: left;
+        }
+        .exchange-sum-input::placeholder {
+            color: rgba(255,255,255,0.4);
+        }
+        .exchange-data {
+            width: 100%;
+            margin-bottom: 24px;
+        }
+        .exchange-data-label {
+            font-family: 'Manrope', sans-serif;
+            font-size: 16px;
+            font-weight: 500;
+            color: rgba(255,255,255,0.9);
+            margin-bottom: 12px;
+        }
+        .exchange-field {
+            width: 100%;
+            margin-bottom: 16px;
+        }
+        .exchange-field-label {
+            font-family: 'Manrope', sans-serif;
+            font-size: 16px;
+            font-weight: 400;
+            color: rgba(255,255,255,0.9);
+            margin-bottom: 8px;
+        }
+        .exchange-field-input {
+            width: 100%;
+            height: 44px;
+            background: transparent;
+            border: none;
+            border-bottom: 1px solid rgba(255,255,255,0.3);
+            border-radius: 0;
+            color: #fff;
+            font-family: 'Manrope', sans-serif;
+            font-size: 16px;
+            font-weight: 400;
+            padding: 0 0 4px 0;
+            outline: none;
+            text-align: left;
+        }
+        .exchange-field-input::placeholder {
+            color: rgba(255,255,255,0.4);
+        }
+        .exchange-required {
+            color: rgba(255,255,255,0.6);
+            font-size: 16px;
+        }
+        .exchange-agree {
+            width: 100%;
+            display: flex;
+            align-items: flex-start;
+            gap: 10px;
+            margin-bottom: 24px;
+            cursor: pointer;
+        }
+        .exchange-checkbox {
+            width: 20px;
+            height: 20px;
+            border: 1px solid rgba(255,255,255,0.3);
+            border-radius: 4px;
+            background: transparent;
+            flex-shrink: 0;
+            margin-top: 2px;
+            position: relative;
+            transition: all 0.2s;
+        }
+        .exchange-checkbox.checked {
+            background: #0a2e1a;
+            border-color: #1a3d28;
+        }
+        .exchange-checkbox.checked::after {
+            content: '✓';
+            position: absolute;
+            left: 50%;
+            top: 50%;
+            transform: translate(-50%, -50%);
+            font-size: 14px;
+            font-weight: 800;
+            color: #fff;
+        }
+        .exchange-agree-text {
+            font-family: 'Manrope', sans-serif;
+            font-size: 14px;
+            color: rgba(255,255,255,0.9);
+            line-height: 1.4;
+        }
+        .exchange-agree-text span {
+            color: #fff;
+            text-decoration: underline;
+            text-decoration-color: rgba(255,255,255,0.5);
+            text-underline-offset: 3px;
+            cursor: pointer;
+        }
+        .exchange-create {
+            width: 100%;
+            height: 52px;
+            border-radius: 12px;
+            border: 1px solid rgba(255,255,255,0.15);
+            background: rgba(255,255,255,0.03);
+            color: rgba(255,255,255,0.4);
+            font-family: 'Manrope', sans-serif;
+            font-size: 16px;
+            font-weight: 500;
+            cursor: not-allowed;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.2s;
+            pointer-events: none;
+        }
+        .exchange-create.active {
+            background: #0a2e1a;
+            border-color: #1a3d28;
+            color: #fff;
+            cursor: pointer;
+            pointer-events: auto;
+        }
+        .exchange-create.active:active {
+            background: #0b3822;
+            transform: scale(0.98);
+        }
+        /* ================= УСПЕХ (фото 3) ================= */
+        .success-content {
+            width: 100%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            gap: 20px;
+            margin-top: 60px;
+        }
+        .success-badge {
+            width: 88px;
+            height: 88px;
+            border: 2px solid #00ff88;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .success-check {
+            font-size: 40px;
+            color: #00ff88;
+        }
+        .success-title {
+            font-family: 'Manrope', sans-serif;
+            font-size: 28px;
+            font-weight: 800;
+            color: #fff;
+            line-height: 1.1;
+        }
+        .success-number {
+            font-family: 'Manrope', sans-serif;
+            font-size: 17px;
+            font-weight: 600;
+            color: rgba(255,255,255,0.9);
+            margin: 6px 0 18px 0;
+        }
+        .success-text {
+            font-family: 'Manrope', sans-serif;
+            font-size: 15px;
+            color: rgba(255,255,255,0.85);
+            line-height: 1.55;
+            width: 100%;
+            padding: 0 24px;
+        }
+        .success-text b {
+            color: #fff;
+            font-weight: 700;
+        }
+        .success-back {
+            width: 100%;
+            max-width: 340px;
+            height: 52px;
+            border-radius: 12px;
+            border: 1px solid rgba(255,255,255,0.15);
+            background: rgba(255,255,255,0.03);
+            color: #fff;
+            font-family: 'Manrope', sans-serif;
+            font-size: 16px;
+            font-weight: 500;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-top: 32px;
+            transition: all 0.2s;
+        }
+        .success-back:active {
+            background: rgba(255,255,255,0.08);
+        }
+
+        .stub-title {
+            font-size: 20px;
+            font-weight: 600;
+            text-align: center;
+            margin-top: 50px;
+        }
+        .stub-text {
+            font-size: 14px;
+            color: rgba(255,255,255,0.6);
+            text-align: center;
+            margin-top: 10px;
+        }
     </style>
 </head>
 <body>
@@ -551,33 +817,110 @@
         <button class="btn-wide" onclick="showPage('page-referral')">Реферальная программа</button>
     </div>
 
+    <!-- ================= ОБМЕН — главное меню / форма покупки (фото 2) ================= -->
     <div class="container" id="page-exchange">
-        <div class="logo" onclick="showPage('page-main')">
-            <div class="logo-word">
-                <span class="logo-letter">M</span>
-                <div class="logo-o">
-                    <div class="logo-o-ring"></div>
-                    <div class="logo-o-skyline">
-                        <div class="skyscraper" style="height: 30%;"></div>
-                        <div class="skyscraper" style="height: 45%;"></div>
-                        <div class="skyscraper" style="height: 20%;"></div>
-                        <div class="skyscraper" style="height: 55%;"></div>
-                        <div class="skyscraper" style="height: 35%;"></div>
-                        <div class="skyscraper" style="height: 65%;"></div>
-                        <div class="skyscraper" style="height: 25%;"></div>
-                        <div class="skyscraper" style="height: 40%;"></div>
-                        <div class="skyscraper" style="height: 50%;"></div>
-                        <div class="skyscraper" style="height: 30%;"></div>
-                    </div>
-                </div>
-                <span class="logo-letter">S</span>
-                <span class="logo-letter">C</span>
-                <span class="logo-letter">A</span>
+        <div class="exchange-header">
+            <h1 class="exchange-title">ОБМЕН</h1>
+            <div class="exchange-tabs">
+                <button class="exchange-tab active" id="tab-buy" onclick="switchTab('buy')">КУПИТЬ USDT</button>
+                <button class="exchange-tab" id="tab-sell" onclick="switchTab('sell')">ПРОДАТЬ USDT</button>
             </div>
-            <div class="logo-sub">ОБМЕН КРИПТОВАЛЮТ</div>
+            <div class="exchange-sum">
+                <div class="exchange-sum-label">Введите сумму в рублях</div>
+                <input type="text" id="exchange-sum" class="exchange-sum-input" placeholder="0" maxlength="12">
+            </div>
+            <div class="exchange-data">
+                <div class="exchange-data-label">Данные:</div>
+                <div class="exchange-field">
+                    <div class="exchange-field-label">Фамилия <span class="exchange-required">*</span></div>
+                    <input type="text" id="exchange-lname" class="exchange-field-input" placeholder="Иванов">
+                </div>
+                <div class="exchange-field">
+                    <div class="exchange-field-label">Имя <span class="exchange-required">*</span></div>
+                    <input type="text" id="exchange-fname" class="exchange-field-input" placeholder="Иван">
+                </div>
+                <div class="exchange-field">
+                    <div class="exchange-field-label">Отчество <span class="exchange-required">*</span></div>
+                    <input type="text" id="exchange-pname" class="exchange-field-input" placeholder="Иванович">
+                </div>
+                <div class="exchange-field">
+                    <div class="exchange-field-label">Адрес кошелька TRC-20 (34 символа) <span class="exchange-required">*</span></div>
+                    <input type="text" id="exchange-wallet" class="exchange-field-input" placeholder="T…" maxlength="34">
+                </div>
+            </div>
+            <label class="exchange-agree" id="exchange-agree" onclick="toggleAgree()">
+                <div class="exchange-checkbox" id="exchange-checkbox"></div>
+                <div class="exchange-agree-text">
+                    Я прочитал <span>правила</span> и принимаю условия сервиса
+                </div>
+            </label>
+            <button class="exchange-create" id="exchange-create" onclick="createApplication()">Создать заявку</button>
         </div>
-        <div class="stub-title">Купить / Продать USDT</div>
-        <div class="stub-text">Раздел в разработке</div>
+    </div>
+
+    <!-- ================= ОБМЕН — заявка создана (фото 3) ================= -->
+    <div class="container" id="page-success">
+        <div class="success-content">
+            <div class="success-badge">
+                <div class="success-check">✓</div>
+            </div>
+            <div class="success-title">ЗАЯВКА СОЗДАНА</div>
+            <div class="success-number" id="success-number">Номер заявки на покупку 7249.</div>
+            <div class="success-text" id="success-text"></div>
+            <button class="success-back" onclick="showPage('page-main')">Перейти на главный экран</button>
+        </div>
+    </div>
+
+    <div class="container" id="page-exchange">
+        <div class="exchange-header">
+            <h1 class="exchange-title">ОБМЕН</h1>
+            <div class="exchange-tabs">
+                <button class="exchange-tab active" id="tab-buy" onclick="switchTab('buy')">КУПИТЬ USDT</button>
+                <button class="exchange-tab" id="tab-sell" onclick="switchTab('sell')">ПРОДАТЬ USDT</button>
+            </div>
+            <div class="exchange-sum">
+                <div class="exchange-sum-label">Введите сумму в рублях</div>
+                <input type="text" id="exchange-sum" class="exchange-sum-input" placeholder="0" maxlength="12">
+            </div>
+            <div class="exchange-data">
+                <div class="exchange-data-label">Данные:</div>
+                <div class="exchange-field">
+                    <div class="exchange-field-label">Фамилия <span class="exchange-required">*</span></div>
+                    <input type="text" id="exchange-lname" class="exchange-field-input" placeholder="Иванов">
+                </div>
+                <div class="exchange-field">
+                    <div class="exchange-field-label">Имя <span class="exchange-required">*</span></div>
+                    <input type="text" id="exchange-fname" class="exchange-field-input" placeholder="Иван">
+                </div>
+                <div class="exchange-field">
+                    <div class="exchange-field-label">Отчество <span class="exchange-required">*</span></div>
+                    <input type="text" id="exchange-pname" class="exchange-field-input" placeholder="Иванович">
+                </div>
+                <div class="exchange-field">
+                    <div class="exchange-field-label">Адрес кошелька TRC-20 (34 символа) <span class="exchange-required">*</span></div>
+                    <input type="text" id="exchange-wallet" class="exchange-field-input" placeholder="T…" maxlength="34">
+                </div>
+            </div>
+            <label class="exchange-agree" id="exchange-agree" onclick="toggleAgree()">
+                <div class="exchange-checkbox" id="exchange-checkbox"></div>
+                <div class="exchange-agree-text">
+                    Я прочитал <span>правила</span> и принимаю условия сервиса
+                </div>
+            </label>
+            <button class="exchange-create" id="exchange-create" onclick="createApplication()">Создать заявку</button>
+        </div>
+    </div>
+
+    <div class="container" id="page-success">
+        <div class="success-content">
+            <div class="success-badge">
+                <div class="success-check">✓</div>
+            </div>
+            <div class="success-title">ЗАЯВКА СОЗДАНА</div>
+            <div class="success-number" id="success-number">Номер заявки на покупку 7249.</div>
+            <div class="success-text" id="success-text"></div>
+            <button class="success-back" onclick="showPage('page-main')">Перейти на главный экран</button>
+        </div>
     </div>
 
     <div class="container" id="page-rates">
@@ -713,7 +1056,81 @@
 
         tg.BackButton.hide();
 
-        /* AML: при вводе 34 символа показываем ошибку технических работ */
+        /* ---------- ОБМЕН ---------- */
+        let agreeChecked = false;
+        const agreeEl = document.getElementById('exchange-agree');
+        const checkboxEl = document.getElementById('exchange-checkbox');
+        const createBtn = document.getElementById('exchange-create');
+
+        function toggleAgree() {
+            agreeChecked = !agreeChecked;
+            checkboxEl.classList.toggle('checked', agreeChecked);
+            validateForm();
+        }
+
+        function switchTab(mode) {
+            const buyBtn = document.getElementById('tab-buy');
+            const sellBtn = document.getElementById('tab-sell');
+            if (mode === 'buy') {
+                buyBtn.classList.add('active');
+                sellBtn.classList.remove('active');
+            } else {
+                sellBtn.classList.add('active');
+                buyBtn.classList.remove('active');
+            }
+        }
+
+        function validateForm() {
+            const sum = document.getElementById('exchange-sum').value.trim();
+            const lname = document.getElementById('exchange-lname').value.trim();
+            const fname = document.getElementById('exchange-fname').value.trim();
+            const pname = document.getElementById('exchange-pname').value.trim();
+            const wallet = document.getElementById('exchange-wallet').value.trim();
+
+            const filled = sum && lname && fname && pname && wallet && agreeChecked;
+            createBtn.classList.toggle('active', filled);
+        }
+
+        document.getElementById('exchange-sum').addEventListener('input', validateForm);
+        document.getElementById('exchange-lname').addEventListener('input', validateForm);
+        document.getElementById('exchange-fname').addEventListener('input', validateForm);
+        document.getElementById('exchange-pname').addEventListener('input', validateForm);
+        document.getElementById('exchange-wallet').addEventListener('input', validateForm);
+
+        function createApplication() {
+            const lname = document.getElementById('exchange-lname').value.trim();
+            const fname = document.getElementById('exchange-fname').value.trim();
+            const pname = document.getElementById('exchange-pname').value.trim();
+            const wallet = document.getElementById('exchange-wallet').value.trim();
+            const sum = document.getElementById('exchange-sum').value.trim();
+
+            if (!lname || !fname || !pname || !wallet || !sum || !agreeChecked) return;
+
+            const orderNumber = Math.floor(Math.random() * 8760) + 1239;
+            const fio = fname + ' ' + lname + (pname ? ' ' + pname : '');
+
+            document.getElementById('success-number').textContent = 'Номер заявки на покупку ' + orderNumber + '.';
+            document.getElementById('success-text').innerHTML =
+                '<b>Пропуск на имя</b> ' + escapeHtml(fio) + ' заказан.<br><br>' +
+                'Наш адрес: Москва, Пресненская набережная 12, Башня Федерация Восток, этаж 11<br><br>' +
+                'Гостевой пропуск выдается на ресепшене<br><br>' +
+                'Для получения гостевого пропуска при себе необходимо иметь документ ' +
+                'удостоверяющий личность (паспорт, водительское удостоверение).';
+
+            showPage('page-success');
+        }
+
+        function escapeHtml(text) {
+            if (!text) return '';
+            return text
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;')
+                .replace(/"/g, '&quot;')
+                .replace(/'/g, '&#039;');
+        }
+
+        /* ---------- AML ---------- */
         const amlInput = document.getElementById('aml-input');
         const amlBtn = document.getElementById('aml-btn');
         const amlError = document.getElementById('aml-error');
@@ -728,7 +1145,7 @@
             }
         });
 
-        /* Курс: загружает актуальные значения из rates.json на GitHub */
+        /* ---------- КУРС ---------- */
         async function loadRates() {
             try {
                 const resp = await fetch('https://raw.githubusercontent.com/e4328504-cyber/mosca-exhange/main/rates.json', { cache: 'no-store' });
@@ -739,9 +1156,7 @@
                     if (data.buy) buyEl.textContent = data.buy + ' RUB';
                     if (data.sell) sellEl.textContent = data.sell + ' RUB';
                 }
-            } catch (e) {
-                // оставить значения по умолчанию
-            }
+            } catch (e) {}
         }
         loadRates();
     </script>
