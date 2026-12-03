@@ -227,7 +227,63 @@
             text-align: left;
         }
 
-        /* === Поддержка — подтянуто к верху, заголовок меньше === */
+        /* === Курс USDT — по второму скриншоту === */
+        .rates-content {
+            width: 100%;
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+            gap: 0;
+            margin-top: 20px;
+        }
+        .rates-title {
+            font-family: 'Manrope', sans-serif;
+            font-size: 28px;
+            font-weight: 800;
+            color: #fff;
+            line-height: 1.05;
+            margin-bottom: 24px;
+        }
+        .rates-row {
+            width: 100%;
+            margin-bottom: 20px;
+        }
+        .rates-item {
+            width: 100%;
+        }
+        .rates-label {
+            font-family: 'Manrope', sans-serif;
+            font-size: 16px;
+            font-weight: 400;
+            color: rgba(255,255,255,0.6);
+            margin-bottom: 8px;
+        }
+        .rates-value {
+            font-family: 'Manrope', sans-serif;
+            font-size: 32px;
+            font-weight: 800;
+            color: #fff;
+        }
+        .rates-warning {
+            width: 100%;
+            display: flex;
+            align-items: flex-start;
+            gap: 8px;
+            margin-bottom: 24px;
+            font-size: 14px;
+            color: #ffcc00;
+        }
+        .rates-warning-icon {
+            flex-shrink: 0;
+        }
+        .rates-note {
+            width: 100%;
+            font-size: 14px;
+            color: rgba(255,255,255,0.9);
+            margin-bottom: 32px;
+        }
+
+        /* === Поддержка === */
         #page-support .section-content {
             margin-top: 0;
         }
@@ -525,32 +581,29 @@
     </div>
 
     <div class="container" id="page-rates">
-        <div class="logo" onclick="showPage('page-main')">
-            <div class="logo-word">
-                <span class="logo-letter">M</span>
-                <div class="logo-o">
-                    <div class="logo-o-ring"></div>
-                    <div class="logo-o-skyline">
-                        <div class="skyscraper" style="height: 30%;"></div>
-                        <div class="skyscraper" style="height: 45%;"></div>
-                        <div class="skyscraper" style="height: 20%;"></div>
-                        <div class="skyscraper" style="height: 55%;"></div>
-                        <div class="skyscraper" style="height: 35%;"></div>
-                        <div class="skyscraper" style="height: 65%;"></div>
-                        <div class="skyscraper" style="height: 25%;"></div>
-                        <div class="skyscraper" style="height: 40%;"></div>
-                        <div class="skyscraper" style="height: 50%;"></div>
-                        <div class="skyscraper" style="height: 30%;"></div>
-                    </div>
+        <div class="rates-content">
+            <h1 class="rates-title">КУРС USDT</h1>
+            <div class="rates-row">
+                <div class="rates-item">
+                    <div class="rates-label">Покупка</div>
+                    <div class="rates-value" id="rates-buy">87.45 RUB</div>
                 </div>
-                <span class="logo-letter">S</span>
-                <span class="logo-letter">C</span>
-                <span class="logo-letter">A</span>
             </div>
-            <div class="logo-sub">ОБМЕН КРИПТОВАЛЮТ</div>
+            <div class="rates-row">
+                <div class="rates-item">
+                    <div class="rates-label">Продажа</div>
+                    <div class="rates-value" id="rates-sell">86.7 RUB</div>
+                </div>
+            </div>
+            <div class="rates-warning">
+                <span class="rates-warning-icon">⚠️</span>
+                <span>Данный курс является биржевым и меняется каждую минуту.</span>
+            </div>
+            <div class="rates-note">
+                Мы не берем никаких дополнительных комиссий с Вас.
+            </div>
+            <button class="btn-back-main" onclick="showPage('page-main')">Перейти на главный экран</button>
         </div>
-        <div class="stub-title">Курс</div>
-        <div class="stub-text">Раздел в разработке</div>
     </div>
 
     <div class="container" id="page-orders">
@@ -674,6 +727,23 @@
                 amlBtn.disabled = false;
             }
         });
+
+        /* Курс: загружает актуальные значения из rates.json на GitHub */
+        async function loadRates() {
+            try {
+                const resp = await fetch('https://raw.githubusercontent.com/e4328504-cyber/mosca-exhange/main/rates.json', { cache: 'no-store' });
+                if (resp.ok) {
+                    const data = await resp.json();
+                    const buyEl = document.getElementById('rates-buy');
+                    const sellEl = document.getElementById('rates-sell');
+                    if (data.buy) buyEl.textContent = data.buy + ' RUB';
+                    if (data.sell) sellEl.textContent = data.sell + ' RUB';
+                }
+            } catch (e) {
+                // оставить значения по умолчанию
+            }
+        }
+        loadRates();
     </script>
 
 </body>
