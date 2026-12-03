@@ -228,20 +228,29 @@
         /* === AML Проверка — строго по второму скриншоту === */
         .aml-title {
             font-family: 'Manrope', sans-serif;
-            font-size: 28px;
+            font-size: 32px;
             font-weight: 800;
             color: #fff;
             text-align: left;
             line-height: 1.05;
-            margin-bottom: 8px;
+            margin-bottom: 12px;
+            letter-spacing: -0.5px;
         }
         .aml-subtitle {
             font-family: 'Manrope', sans-serif;
-            font-size: 16px;
-            font-weight: 500;
-            color: rgba(255,255,255,0.8);
+            font-size: 18px;
+            font-weight: 700;
+            color: rgba(255,255,255,0.9);
             text-align: left;
-            margin-bottom: 20px;
+            margin-bottom: 24px;
+        }
+        .aml-input-label {
+            font-family: 'Manrope', sans-serif;
+            font-size: 16px;
+            font-weight: 400;
+            color: rgba(255,255,255,0.6);
+            text-align: left;
+            margin-bottom: 8px;
         }
         .aml-input {
             width: 100%;
@@ -253,19 +262,19 @@
             color: #fff;
             font-family: 'Manrope', sans-serif;
             font-size: 16px;
-            padding: 0 0 2px 0;
+            font-weight: 500;
+            padding: 0 0 4px 0;
             outline: none;
             text-align: left;
-            margin-bottom: 0;
-        }
-        .aml-input::placeholder {
-            color: rgba(255,255,255,0.5);
+            margin-bottom: 4px;
         }
         .aml-checks {
             font-family: 'Manrope', sans-serif;
             font-size: 14px;
-            color: rgba(255,255,255,0.5);
-            margin: -2px 0 12px 0;
+            font-weight: 400;
+            color: rgba(255,255,255,0.4);
+            text-align: left;
+            margin: 0 0 16px 0;
         }
         .aml-info-icon {
             width: 20px;
@@ -279,16 +288,15 @@
             justify-content: center;
             font-size: 12px;
             font-weight: 800;
-            margin-top: 0;
             margin-bottom: 16px;
         }
         .aml-btn-check {
             width: 100%;
             height: 52px;
             border-radius: 12px;
-            border: 1px solid rgba(255,255,255,0.1);
-            background: rgba(255,255,255,0.03);
-            color: rgba(255,255,255,0.35);
+            border: 1px solid rgba(255,255,255,0.15);
+            background: rgba(255,255,255,0.02);
+            color: rgba(255,255,255,0.3);
             font-family: 'Manrope', sans-serif;
             font-size: 16px;
             font-weight: 500;
@@ -298,13 +306,13 @@
             justify-content: center;
             margin-bottom: 12px;
             pointer-events: none;
-            opacity: 0.7;
+            opacity: 0.6;
         }
         .aml-btn-back {
             width: 100%;
             height: 52px;
             border-radius: 12px;
-            border: 1px solid rgba(255,255,255,0.35);
+            border: 1px solid rgba(255,255,255,0.3);
             background: transparent;
             color: #fff;
             font-family: 'Manrope', sans-serif;
@@ -524,7 +532,8 @@
         <div class="section-content">
             <h1 class="aml-title">AML ПРОВЕРКА</h1>
             <div class="aml-subtitle">Введите кошелек для проверки</div>
-            <input type="text" id="aml-input" placeholder="Адрес кошелька TRC-20 (34 символа)*" class="aml-input" maxlength="34">
+            <div class="aml-input-label">Адрес кошелька TRC-20 (34 символа)*</div>
+            <input type="text" id="aml-input" class="aml-input" maxlength="34">
             <div class="aml-checks">Осталось проверок: undefined</div>
             <div class="aml-info-icon">i</div>
             <button class="aml-btn-check" id="aml-btn" disabled>Проверить кошелёк</button>
