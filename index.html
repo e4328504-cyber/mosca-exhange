@@ -775,7 +775,7 @@
 <body>
 
     <video class="bg-video" autoplay muted loop playsinline webkit-playsinline preload="auto">
-        <source src="./mosca-bg%20(1).mp4" type="video/mp4">
+        <source src="./mosca_background_clean%20(1)~2.mp4" type="video/mp4">
     </video>
     <div class="bg-overlay"></div>
 
@@ -815,60 +815,6 @@
         </div>
         <button class="btn-wide" onclick="showPage('page-aml')">AML проверка</button>
         <button class="btn-wide" onclick="showPage('page-referral')">Реферальная программа</button>
-    </div>
-
-    <!-- ================= ОБМЕН — главное меню / форма покупки (фото 2) ================= -->
-    <div class="container" id="page-exchange">
-        <div class="exchange-header">
-            <h1 class="exchange-title">ОБМЕН</h1>
-            <div class="exchange-tabs">
-                <button class="exchange-tab active" id="tab-buy" onclick="switchTab('buy')">КУПИТЬ USDT</button>
-                <button class="exchange-tab" id="tab-sell" onclick="switchTab('sell')">ПРОДАТЬ USDT</button>
-            </div>
-            <div class="exchange-sum">
-                <div class="exchange-sum-label">Введите сумму в рублях</div>
-                <input type="text" id="exchange-sum" class="exchange-sum-input" placeholder="0" maxlength="12">
-            </div>
-            <div class="exchange-data">
-                <div class="exchange-data-label">Данные:</div>
-                <div class="exchange-field">
-                    <div class="exchange-field-label">Фамилия <span class="exchange-required">*</span></div>
-                    <input type="text" id="exchange-lname" class="exchange-field-input" placeholder="Иванов">
-                </div>
-                <div class="exchange-field">
-                    <div class="exchange-field-label">Имя <span class="exchange-required">*</span></div>
-                    <input type="text" id="exchange-fname" class="exchange-field-input" placeholder="Иван">
-                </div>
-                <div class="exchange-field">
-                    <div class="exchange-field-label">Отчество <span class="exchange-required">*</span></div>
-                    <input type="text" id="exchange-pname" class="exchange-field-input" placeholder="Иванович">
-                </div>
-                <div class="exchange-field">
-                    <div class="exchange-field-label">Адрес кошелька TRC-20 (34 символа) <span class="exchange-required">*</span></div>
-                    <input type="text" id="exchange-wallet" class="exchange-field-input" placeholder="T…" maxlength="34">
-                </div>
-            </div>
-            <label class="exchange-agree" id="exchange-agree" onclick="toggleAgree()">
-                <div class="exchange-checkbox" id="exchange-checkbox"></div>
-                <div class="exchange-agree-text">
-                    Я прочитал <span>правила</span> и принимаю условия сервиса
-                </div>
-            </label>
-            <button class="exchange-create" id="exchange-create" onclick="createApplication()">Создать заявку</button>
-        </div>
-    </div>
-
-    <!-- ================= ОБМЕН — заявка создана (фото 3) ================= -->
-    <div class="container" id="page-success">
-        <div class="success-content">
-            <div class="success-badge">
-                <div class="success-check">✓</div>
-            </div>
-            <div class="success-title">ЗАЯВКА СОЗДАНА</div>
-            <div class="success-number" id="success-number">Номер заявки на покупку 7249.</div>
-            <div class="success-text" id="success-text"></div>
-            <button class="success-back" onclick="showPage('page-main')">Перейти на главный экран</button>
-        </div>
     </div>
 
     <div class="container" id="page-exchange">
