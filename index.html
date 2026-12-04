@@ -160,7 +160,7 @@ tg-main-button{display:none}
 
   <div class="btn-row main-row1">
     <button class="btn-half" onclick="showPage('page-rates')">Курс</button>
-    <button class="btn-half" onclick="showPage('page-orders')">Все заявки</button>
+    <button class="btn-half" onclick="showPage('page-orders')">Мои заявки</button>
   </div>
 
   <div class="btn-row main-row2">
@@ -259,23 +259,23 @@ tg-main-button{display:none}
     <div class="rates-row">
       <div class="rates-item">
         <div class="rates-label">Покупка</div>
-        <div class="rates-value" id="rates-buy">87.45 RUB</div>
+        <div class="rates-value" id="rates-buy">—</div>
       </div>
     </div>
 
     <div class="rates-row">
       <div class="rates-item">
         <div class="rates-label">Продажа</div>
-        <div class="rates-value" id="rates-sell">86.7 RUB</div>
+        <div class="rates-value" id="rates-sell">—</div>
       </div>
     </div>
 
     <div class="rates-warning">
       <span class="rates-warning-icon">⚠️</span>
-      <span>Данный курс является биржевым и меняется каждую минуту.</span>
+      <span>Курс уточняется у оператора и подтверждается перед обменом.</span>
     </div>
 
-    <div class="rates-note">Мы не берем никаких дополнительных комиссий с Вас.</div>
+    <div class="rates-note">Итоговые условия обмена оператор подтвердит до проведения операции.</div>
     <button class="btn-back-main" onclick="showPage('page-main')">Перейти на главный экран</button>
   </div>
 </div>
@@ -314,10 +314,10 @@ tg-main-button{display:none}
     <div class="support-text">
       <p>Наши операторы на связи 24/7. Готовы ответить на любые вопросы.</p>
       <p>Для получения пропуска в наш офис и покупки USDT, вам нужно создать заявку через бота.</p>
-      <p>Для связи с нами напишите — <span class="support-link">@Mosca67_Support</span></p>
+      <p>Для связи с нами напишите — <a class="support-link" href="https://t.me/Mosca67_Support" target="_blank" rel="noopener">@Mosca67_Support</a></p>
     </div>
 
-    <button class="support-chat-btn">Чат</button>
+    <a class="support-chat-btn" href="https://t.me/Mosca67_Support" target="_blank" rel="noopener" style="text-decoration:none">Открыть чат поддержки</a>
     <button class="btn-back-main" onclick="showPage('page-main')">Перейти на главный экран</button>
   </div>
 </div>
@@ -350,11 +350,11 @@ tg-main-button{display:none}
 
     <input type="text" id="aml-input" placeholder="Адрес кошелька TRC-20 (34 символа)*" class="aml-input" maxlength="34">
 
-    <div class="aml-checks">Осталось проверок: undefined</div>
+    <div class="aml-checks">Проверка будет доступна после подключения AML-провайдера.</div>
     <div class="aml-info-icon">i</div>
 
     <button class="aml-btn-check" id="aml-btn" disabled>Проверить кошелёк</button>
-    <div class="aml-error" id="aml-error">⛔️ AML-проверка кошельков временно недоступна — технические работы.</div>
+    <div class="aml-error" id="aml-error" style="display:block">⛔️ Автоматическая AML-проверка пока не подключена. Не используйте этот раздел как результат проверки.</div>
 
     <button class="aml-btn-back" onclick="showPage('page-main')">Перейти на главный экран</button>
   </div>
@@ -364,7 +364,7 @@ tg-main-button{display:none}
 <div class="container" id="page-referral">
   <div class="section-content">
     <h1 class="section-title">РЕФЕРАЛЬНАЯ<br>ПРОГРАММА</h1>
-    <div class="section-text">Реферальная программа находится в разработке и скоро будет доступна.</div>
+    <div class="section-text">Реферальные начисления пока не подключены. Раздел станет доступен после настройки правил программы и учёта вознаграждений.</div>
     <button class="btn-outline" onclick="showPage('page-main')">Перейти на главный экран</button>
   </div>
 </div>
