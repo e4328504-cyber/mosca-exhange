@@ -10,8 +10,6 @@ services:
     envVars:
       - key: BOT_TOKEN
         sync: false
-      - key: WEBAPP_URL
-        sync: false
       - key: SUPPORT_URL
         value: https://t.me/Mosca67_Support
       - key: ADMIN_KEY
