@@ -7,7 +7,7 @@
 <script src="https://telegram.org/js/telegram-web-app.js"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800;900&family=Bodoni+Moda:opsz,wght@6..96,400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800;900&family=Playfair+Display:wght@900&display=swap" rel="stylesheet">
 
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
@@ -19,19 +19,19 @@ body{font-family:'Manrope',-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,He
 .container.aml-page{align-items:flex-start}
 .container.aml-page .section-content{gap:0;margin-top:0;width:100%}
 
-/* Логотип MOSCA */
+/* Логотип MOSCA — строгий засечечный шрифт как на втором фото */
 .logo{margin:0 0 26px;text-align:center;cursor:pointer;width:100%;color:#fff}
-.mosca-wordmark{display:flex;align-items:center;justify-content:center;gap:0;margin:0 auto;width:max-content;max-width:100%;font-family:'Bodoni Moda',Didot,'Times New Roman',serif;font-size:60px;font-weight:400;line-height:.96;letter-spacing:0;color:#fff;white-space:nowrap}
+.mosca-wordmark{display:flex;align-items:center;justify-content:center;gap:0;margin:0 auto;width:max-content;max-width:100%;font-family:'Playfair Display',Georgia,serif;font-size:64px;font-weight:900;line-height:1;letter-spacing:-2px;color:#fff;white-space:nowrap}
 .mosca-letter{display:block}
 .mosca-o{display:block;width:40px;height:40px;flex:0 0 40px;margin:0 2px}
 .mosca-caption{margin-top:8px;font:800 15px/1.2 'Manrope',sans-serif;letter-spacing:2.1px;text-align:center;color:#fff;text-transform:uppercase;white-space:nowrap}
 @media(max-width:380px){
-  .mosca-wordmark{font-size:56px;letter-spacing:0}
-  .mosca-o{width:38px;height:38px;flex-basis:38px}
+  .mosca-wordmark{font-size:56px;letter-spacing:-1px}
+  .mosca-o{width:36px;height:36px;flex-basis:36px}
   .mosca-caption{font-size:13px;letter-spacing:1.8px}
 }
 
-/* Главное меню */
+/* Главное меню — кнопки без изменений (высота 48 px) */
 .btn-wide,.btn-half,.btn-outline,.support-chat-btn,.btn-back-main,.aml-btn-check,.aml-btn-back,.exchange-create,.success-back{
 display:flex;align-items:center;justify-content:center;color:#fff;font-family:'Manrope',sans-serif;font-size:16px;font-weight:500;cursor:pointer;transition:all .2s
 }
@@ -139,16 +139,16 @@ tg-main-button{display:none}
       <svg class="mosca-o" viewBox="0 0 80 80" role="img" aria-label="O">
         <circle cx="40" cy="40" r="39" fill="#fff"/>
         <g fill="#153d30">
-          <!-- 1 и 2: удлинены ниже -->
-          <rect x="13" y="49" width="5" height="20"/>
-          <rect x="21" y="49" width="5" height="20"/>
+          <!-- 1 и 2: толстые свечи, удлинены вниз -->
+          <rect x="14" y="50" width="6" height="28"/>
+          <rect x="26" y="50" width="6" height="28"/>
           <!-- 3, 4, 5: тонкие линии, чуть выше -->
-          <rect x="29.4" y="26" width="1.2" height="35"/>
-          <rect x="37.4" y="13" width="1.2" height="48"/>
-          <rect x="45.4" y="26" width="1.2" height="35"/>
-          <!-- 6 и 7: удлинены как 1 и 2 -->
-          <rect x="53" y="49" width="5" height="20"/>
-          <rect x="61" y="49" width="5" height="20"/>
+          <rect x="34" y="28" width="1.5" height="34"/>
+          <rect x="39" y="16" width="1.5" height="46"/>
+          <rect x="44.5" y="28" width="1.5" height="34"/>
+          <!-- 6 и 7: толстые свечи, удлинены вниз как 1 и 2 -->
+          <rect x="50" y="50" width="6" height="28"/>
+          <rect x="60" y="50" width="6" height="28"/>
         </g>
       </svg>
       <span class="mosca-letter">SCA</span>
@@ -180,13 +180,13 @@ tg-main-button{display:none}
       <svg class="mosca-o" viewBox="0 0 80 80" role="img" aria-label="O">
         <circle cx="40" cy="40" r="39" fill="#fff"/>
         <g fill="#153d30">
-          <rect x="13" y="49" width="5" height="20"/>
-          <rect x="21" y="49" width="5" height="20"/>
-          <rect x="29.4" y="26" width="1.2" height="35"/>
-          <rect x="37.4" y="13" width="1.2" height="48"/>
-          <rect x="45.4" y="26" width="1.2" height="35"/>
-          <rect x="53" y="49" width="5" height="20"/>
-          <rect x="61" y="49" width="5" height="20"/>
+          <rect x="14" y="50" width="6" height="28"/>
+          <rect x="26" y="50" width="6" height="28"/>
+          <rect x="34" y="28" width="1.5" height="34"/>
+          <rect x="39" y="16" width="1.5" height="46"/>
+          <rect x="44.5" y="28" width="1.5" height="34"/>
+          <rect x="50" y="50" width="6" height="28"/>
+          <rect x="60" y="50" width="6" height="28"/>
         </g>
       </svg>
       <span class="mosca-letter">SCA</span>
@@ -288,13 +288,13 @@ tg-main-button{display:none}
       <svg class="mosca-o" viewBox="0 0 80 80" role="img" aria-label="O">
         <circle cx="40" cy="40" r="39" fill="#fff"/>
         <g fill="#153d30">
-          <rect x="13" y="49" width="5" height="20"/>
-          <rect x="21" y="49" width="5" height="20"/>
-          <rect x="29.4" y="26" width="1.2" height="35"/>
-          <rect x="37.4" y="13" width="1.2" height="48"/>
-          <rect x="45.4" y="26" width="1.2" height="35"/>
-          <rect x="53" y="49" width="5" height="20"/>
-          <rect x="61" y="49" width="5" height="20"/>
+          <rect x="14" y="50" width="6" height="28"/>
+          <rect x="26" y="50" width="6" height="28"/>
+          <rect x="34" y="28" width="1.5" height="34"/>
+          <rect x="39" y="16" width="1.5" height="46"/>
+          <rect x="44.5" y="28" width="1.5" height="34"/>
+          <rect x="50" y="50" width="6" height="28"/>
+          <rect x="60" y="50" width="6" height="28"/>
         </g>
       </svg>
       <span class="mosca-letter">SCA</span>
