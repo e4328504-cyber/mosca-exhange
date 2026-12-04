@@ -8,7 +8,7 @@ services:
     startCommand: python app.py
     healthCheckPath: /api/health
     envVars:
-      - key: BOT_TOKEN
+      - key: 9238322166:AAGr9MUK0QkCxvnxC-GWmaxu3jtU_GZKHck
         sync: false
       - key: WEBAPP_URL
         sync: false
