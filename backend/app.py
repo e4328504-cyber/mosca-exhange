@@ -18,7 +18,7 @@ from aiogram.types import InlineKeyboardButton, InlineKeyboardMarkup, Message, W
 from dotenv import load_dotenv
 from fastapi import FastAPI, Header, HTTPException
 from fastapi.middleware.cors import CORSMiddleware
-from fastapi.staticfiles import StaticFiles
+from fastapi.responses import FileResponse
 from pydantic import BaseModel, Field
 from typing import Literal
 
@@ -264,10 +264,32 @@ def set_rates(payload: RateIn, x_admin_key: str = Header(default="")):
     return {"ok": True}
 
 
-# Serve the Mini App from the same HTTPS origin as the API. This avoids a separate
-# static-host configuration and keeps the browser API base at the relative /api path.
-if (ROOT / "index.html").is_file():
-    app.mount("/", StaticFiles(directory=str(ROOT), html=True), name="miniapp")
+# Serve only the public Mini App files. Never expose the repository/backend directory.
+@app.get("/", include_in_schema=False)
+def miniapp_index():
+    page = ROOT / "index.html"
+    if not page.is_file():
+        raise HTTPException(404, "Mini App files are missing")
+    return FileResponse(page, media_type="text/html")
+
+
+@app.get("/api.js", include_in_schema=False)
+def miniapp_api_script():
+    script = ROOT / "api.js"
+    if not script.is_file():
+        raise HTTPException(404, "Mini App API script is missing")
+    return FileResponse(script, media_type="application/javascript")
+
+
+@app.get("/{asset_name}", include_in_schema=False)
+def miniapp_asset(asset_name: str):
+    # Only serve a single filename from the public root, never subdirectories.
+    if Path(asset_name).name != asset_name or Path(asset_name).suffix.lower() not in {".mp4", ".png", ".jpg", ".jpeg", ".webp", ".svg", ".ico"}:
+        raise HTTPException(404, "Not found")
+    asset = ROOT / asset_name
+    if not asset.is_file():
+        raise HTTPException(404, "Not found")
+    return FileResponse(asset)
 
 
 if __name__ == "__main__":
