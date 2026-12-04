@@ -1,119 +1,275 @@
-import asyncio, hashlib, hmac, json, os, secrets, sqlite3, time
-from dotenv import load_dotenv
-load_dotenv()
-from urllib.parse import parse_qsl
+import asyncio
+import hashlib
+import hmac
+import json
+import logging
+import os
+import re
+import secrets
+import sqlite3
+import time
 from contextlib import asynccontextmanager
-from fastapi import FastAPI, Header, HTTPException
-from fastapi.middleware.cors import CORSMiddleware
-from pydantic import BaseModel, Field
+from pathlib import Path
+from urllib.parse import parse_qsl
+
 from aiogram import Bot, Dispatcher
 from aiogram.filters import CommandStart
-from aiogram.types import Message, InlineKeyboardMarkup, InlineKeyboardButton, WebAppInfo
+from aiogram.types import InlineKeyboardButton, InlineKeyboardMarkup, Message, WebAppInfo
+from dotenv import load_dotenv
+from fastapi import FastAPI, Header, HTTPException
+from fastapi.middleware.cors import CORSMiddleware
+from fastapi.staticfiles import StaticFiles
+from pydantic import BaseModel, Field
+from typing import Literal
 
-DB=os.getenv("DATABASE_PATH","mosca.sqlite3")
-BOT_TOKEN=os.getenv("BOT_TOKEN","")
-WEBAPP_URL=os.getenv("WEBAPP_URL","")
-SUPPORT_URL=os.getenv("SUPPORT_URL","https://t.me/Mosca67_Support")
-ADMIN_IDS={int(x) for x in os.getenv("ADMIN_IDS","").split(",") if x.strip().isdigit()}
-BOT=Bot(BOT_TOKEN) if BOT_TOKEN else None
-DP=Dispatcher()
+load_dotenv()
+logging.basicConfig(level=os.getenv("LOG_LEVEL", "INFO"))
+log = logging.getLogger("mosca")
+
+ROOT = Path(__file__).resolve().parent.parent
+DB = os.getenv("DATABASE_PATH", str(ROOT / "mosca.sqlite3"))
+BOT_TOKEN = os.getenv("BOT_TOKEN", "").strip()
+WEBAPP_URL = os.getenv("WEBAPP_URL", "").strip()
+SUPPORT_URL = os.getenv("SUPPORT_URL", "https://t.me/Mosca67_Support").strip()
+ADMIN_IDS = {int(x) for x in os.getenv("ADMIN_IDS", "").split(",") if x.strip().isdigit()}
+ADMIN_KEY = os.getenv("ADMIN_KEY", "").strip()
+BOT = Bot(BOT_TOKEN) if BOT_TOKEN else None
+DP = Dispatcher()
+
+TRON_RE = re.compile(r"^T[1-9A-HJ-NP-Za-km-z]{33}$")
+
 
 def db():
-    c=sqlite3.connect(DB); c.row_factory=sqlite3.Row
-    c.execute("""CREATE TABLE IF NOT EXISTS orders(id INTEGER PRIMARY KEY AUTOINCREMENT, tg_id INTEGER, username TEXT, side TEXT, amount REAL, full_name TEXT, wallet TEXT, status TEXT DEFAULT 'new', created_at INTEGER)""")
-    c.execute("""CREATE TABLE IF NOT EXISTS rates(id INTEGER PRIMARY KEY CHECK(id=1), buy TEXT NOT NULL, sell TEXT NOT NULL, updated_at INTEGER NOT NULL)""")
-    c.execute("INSERT OR IGNORE INTO rates VALUES(1,'—','—',?)",(int(time.time()),)); c.commit()
-    return c
+    Path(DB).parent.mkdir(parents=True, exist_ok=True)
+    conn = sqlite3.connect(DB, timeout=20)
+    conn.row_factory = sqlite3.Row
+    conn.execute("""CREATE TABLE IF NOT EXISTS orders (
+        id INTEGER PRIMARY KEY AUTOINCREMENT,
+        tg_id INTEGER NOT NULL,
+        username TEXT,
+        side TEXT NOT NULL,
+        amount REAL NOT NULL,
+        full_name TEXT NOT NULL,
+        wallet TEXT NOT NULL,
+        status TEXT NOT NULL DEFAULT 'new',
+        created_at INTEGER NOT NULL
+    )""")
+    conn.execute("""CREATE TABLE IF NOT EXISTS rates (
+        id INTEGER PRIMARY KEY CHECK(id=1),
+        buy TEXT NOT NULL,
+        sell TEXT NOT NULL,
+        updated_at INTEGER NOT NULL
+    )""")
+    conn.execute("INSERT OR IGNORE INTO rates VALUES(1, '—', '—', ?)", (int(time.time()),))
+    conn.commit()
+    return conn
+
 
 def validate_init_data(raw: str):
-    if not BOT_TOKEN: raise HTTPException(503,"Bot is not configured")
-    pairs=dict(parse_qsl(raw,keep_blank_values=True))
-    received=pairs.pop("hash",None)
-    if not received: raise HTTPException(401,"Missing Telegram signature")
-    data_check="
-".join(f"{k}={v}" for k,v in sorted(pairs.items()))
-    secret=hmac.new(b"WebAppData",BOT_TOKEN.encode(),hashlib.sha256).digest()
-    expected=hmac.new(secret,data_check.encode(),hashlib.sha256).hexdigest()
-    if not hmac.compare_digest(expected,received): raise HTTPException(401,"Invalid Telegram signature")
-    auth_date=int(pairs.get("auth_date","0"))
-    if abs(time.time()-auth_date)>86400: raise HTTPException(401,"Telegram session expired")
-    try: return json.loads(pairs["user"])
-    except Exception: raise HTTPException(401,"Invalid Telegram user")
+    if not BOT_TOKEN:
+        raise HTTPException(503, "Бот ещё не настроен")
+    pairs = dict(parse_qsl(raw, keep_blank_values=True))
+    received_hash = pairs.pop("hash", None)
+    if not received_hash:
+        raise HTTPException(401, "Нет подписи Telegram")
+    data_check = "\n".join(f"{key}={value}" for key, value in sorted(pairs.items()))
+    secret_key = hmac.new(b"WebAppData", BOT_TOKEN.encode(), hashlib.sha256).digest()
+    expected_hash = hmac.new(secret_key, data_check.encode(), hashlib.sha256).hexdigest()
+    if not hmac.compare_digest(expected_hash, received_hash):
+        raise HTTPException(401, "Неверная подпись Telegram")
+    try:
+        auth_date = int(pairs.get("auth_date", "0"))
+    except ValueError:
+        raise HTTPException(401, "Неверная дата авторизации")
+    if time.time() - auth_date > 86400 or auth_date > time.time() + 60:
+        raise HTTPException(401, "Сессия Telegram истекла")
+    try:
+        user = json.loads(pairs["user"])
+        if not isinstance(user.get("id"), int):
+            raise ValueError("missing user id")
+        return user
+    except (KeyError, ValueError, TypeError, json.JSONDecodeError):
+        raise HTTPException(401, "Не удалось прочитать пользователя Telegram")
 
-def current_user(init_data):
-    if not init_data: raise HTTPException(401,"Open this app inside Telegram")
+
+def current_user(init_data: str):
+    if not init_data:
+        raise HTTPException(401, "Откройте приложение через Telegram")
     return validate_init_data(init_data)
 
+
+def require_admin(key: str):
+    if not ADMIN_KEY or not secrets.compare_digest(key, ADMIN_KEY):
+        raise HTTPException(403, "Доступ запрещён")
+
+
 class OrderIn(BaseModel):
-    side:str
-    amount:float=Field(gt=0,le=100000000)
-    last_name:str=Field(min_length=1,max_length=80)
-    first_name:str=Field(min_length=1,max_length=80)
-    middle_name:str=Field(default="",max_length=80)
-    wallet:str=Field(min_length=20,max_length=80)
+    side: Literal["buy", "sell"]
+    amount: float = Field(gt=0, le=100000000)
+    last_name: str = Field(min_length=1, max_length=80)
+    first_name: str = Field(min_length=1, max_length=80)
+    middle_name: str = Field(default="", max_length=80)
+    wallet: str = Field(min_length=34, max_length=34)
+
 
 class RateIn(BaseModel):
-    buy:str
-    sell:str
+    buy: str = Field(min_length=1, max_length=32)
+    sell: str = Field(min_length=1, max_length=32)
+
+
+class OrderStatusIn(BaseModel):
+    status: Literal["new", "processing", "completed", "cancelled"]
+
 
 @DP.message(CommandStart())
-async def start(m:Message):
+async def start(message: Message):
     if not WEBAPP_URL:
-        await m.answer("MOSCA: Mini App пока не настроен. Обратитесь в поддержку.")
+        await message.answer("Приложение пока не настроено. Попробуйте позже или обратитесь в поддержку.")
         return
-    kb=InlineKeyboardMarkup(inline_keyboard=[[InlineKeyboardButton(text="Открыть MOSCA",web_app=WebAppInfo(url=WEBAPP_URL))],[InlineKeyboardButton(text="Поддержка",url=SUPPORT_URL)]])
-    await m.answer("Добро пожаловать! Выберите действие:",reply_markup=kb)
+    keyboard = InlineKeyboardMarkup(inline_keyboard=[
+        [InlineKeyboardButton(text="Открыть приложение", web_app=WebAppInfo(url=WEBAPP_URL))],
+        [InlineKeyboardButton(text="Поддержка", url=SUPPORT_URL)],
+    ])
+    await message.answer("Добро пожаловать! Выберите действие:", reply_markup=keyboard)
+
 
 @asynccontextmanager
-async def lifespan(app):
-    if BOT:
-        task=asyncio.create_task(DP.start_polling(BOT))
-    else: task=None
-    yield
-    if task:
-        await DP.stop_polling(); task.cancel(); await BOT.session.close()
+async def lifespan(app: FastAPI):
+    conn = db()
+    conn.close()
+    polling_task = None
+    if BOT and WEBAPP_URL:
+        polling_task = asyncio.create_task(DP.start_polling(BOT, allowed_updates=DP.resolve_used_update_types()))
+        log.info("Telegram bot polling started")
+    elif not BOT:
+        log.warning("BOT_TOKEN is not configured; API starts without Telegram bot")
+    try:
+        yield
+    finally:
+        if polling_task:
+            await DP.stop_polling()
+            try:
+                await polling_task
+            except asyncio.CancelledError:
+                pass
+            except Exception:
+                log.exception("Telegram polling stopped with an error")
+        if BOT:
+            await BOT.session.close()
 
-app=FastAPI(title="MOSCA Telegram Mini App API",lifespan=lifespan)
-app.add_middleware(CORSMiddleware,allow_origins=[x for x in [WEBAPP_URL] if x],allow_methods=["GET","POST"],allow_headers=["*"])
+
+app = FastAPI(title="MOSCA Exchange API", version="1.0.0", lifespan=lifespan)
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=[WEBAPP_URL] if WEBAPP_URL else [],
+    allow_credentials=False,
+    allow_methods=["GET", "POST", "PATCH", "OPTIONS"],
+    allow_headers=["Content-Type", "X-Telegram-Init-Data", "X-Admin-Key"],
+)
+
 
 @app.get("/api/health")
-def health(): return {"ok":True}
+def health():
+    return {"ok": True, "bot_configured": bool(BOT), "webapp_configured": bool(WEBAPP_URL)}
+
 
 @app.get("/api/rates")
-def rates():
-    c=db(); r=c.execute("SELECT buy,sell,updated_at FROM rates WHERE id=1").fetchone(); c.close()
-    return dict(r)
+def get_rates():
+    conn = db()
+    row = conn.execute("SELECT buy, sell, updated_at FROM rates WHERE id=1").fetchone()
+    conn.close()
+    return dict(row)
+
 
 @app.post("/api/orders")
-def create_order(payload:OrderIn, x_telegram_init_data:str=Header(default="")):
-    user=current_user(x_telegram_init_data)
-    if payload.side not in ("buy","sell"): raise HTTPException(422,"Invalid side")
-    if not payload.wallet.startswith("T"): raise HTTPException(422,"Expected TRON wallet address")
-    full_name=" ".join(x for x in [payload.last_name,payload.first_name,payload.middle_name] if x)
-    c=db(); cur=c.execute("INSERT INTO orders(tg_id,username,side,amount,full_name,wallet,created_at) VALUES(?,?,?,?,?,?,?)",(user["id"],user.get("username",""),payload.side,payload.amount,full_name,payload.wallet,int(time.time())))
-    oid=cur.lastrowid; c.commit(); c.close()
+async def create_order(payload: OrderIn, x_telegram_init_data: str = Header(default="")):
+    user = current_user(x_telegram_init_data)
+    if not TRON_RE.fullmatch(payload.wallet):
+        raise HTTPException(422, "Проверьте TRON TRC-20 адрес")
+    full_name = " ".join(part for part in (payload.last_name, payload.first_name, payload.middle_name) if part)
+    conn = db()
+    cursor = conn.execute(
+        """INSERT INTO orders(tg_id, username, side, amount, full_name, wallet, created_at)
+           VALUES(?, ?, ?, ?, ?, ?, ?)""",
+        (user["id"], user.get("username", ""), payload.side, payload.amount, full_name, payload.wallet, int(time.time())),
+    )
+    order_id = cursor.lastrowid
+    conn.commit()
+    conn.close()
+
+    message_text = (
+        f"Новая заявка №{order_id}\n"
+        f"Операция: {'Покупка' if payload.side == 'buy' else 'Продажа'} USDT\n"
+        f"Сумма: {payload.amount:g}\nФИО: {full_name}\n"
+        f"Кошелёк: {payload.wallet}\nTelegram ID: {user['id']}"
+    )
     if BOT:
-        asyncio.create_task(BOT.send_message(user["id"],f"Заявка №{oid} принята и передана оператору. Статус: новая."))
-    return {"id":oid,"status":"new","message":"Заявка принята и передана оператору. Обмен не считается исполненным до подтверждения оператора."}
+        for admin_id in ADMIN_IDS:
+            try:
+                await BOT.send_message(admin_id, message_text)
+            except Exception:
+                log.exception("Could not notify admin %s about order %s", admin_id, order_id)
+        try:
+            await BOT.send_message(user["id"], f"Заявка №{order_id} принята и передана оператору. Статус: новая.")
+        except Exception:
+            log.exception("Could not notify user about order %s", order_id)
+
+    return {
+        "id": order_id,
+        "status": "new",
+        "message": "Заявка принята и передана оператору. Обмен не считается исполненным до подтверждения оператора.",
+    }
+
 
 @app.get("/api/orders")
-def my_orders(x_telegram_init_data:str=Header(default="")):
-    user=current_user(x_telegram_init_data); c=db()
-    rows=c.execute("SELECT id,side,amount,status,created_at FROM orders WHERE tg_id=? ORDER BY id DESC LIMIT 50",(user["id"],)).fetchall(); c.close()
-    return [dict(r) for r in rows]
+def my_orders(x_telegram_init_data: str = Header(default="")):
+    user = current_user(x_telegram_init_data)
+    conn = db()
+    rows = conn.execute(
+        "SELECT id, side, amount, status, created_at FROM orders WHERE tg_id=? ORDER BY id DESC LIMIT 50",
+        (user["id"],),
+    ).fetchall()
+    conn.close()
+    return [dict(row) for row in rows]
+
 
 @app.get("/api/admin/orders")
-def admin_orders(x_admin_key:str=Header(default="")):
-    if not os.getenv("ADMIN_KEY") or not secrets.compare_digest(x_admin_key,os.getenv("ADMIN_KEY","")): raise HTTPException(403,"Forbidden")
-    c=db(); rows=c.execute("SELECT * FROM orders ORDER BY id DESC LIMIT 200").fetchall(); c.close()
-    return [dict(r) for r in rows]
+def admin_orders(x_admin_key: str = Header(default="")):
+    require_admin(x_admin_key)
+    conn = db()
+    rows = conn.execute("SELECT * FROM orders ORDER BY id DESC LIMIT 200").fetchall()
+    conn.close()
+    return [dict(row) for row in rows]
+
+
+@app.patch("/api/admin/orders/{order_id}")
+def update_order_status(order_id: int, payload: OrderStatusIn, x_admin_key: str = Header(default="")):
+    require_admin(x_admin_key)
+    conn = db()
+    cursor = conn.execute("UPDATE orders SET status=? WHERE id=?", (payload.status, order_id))
+    conn.commit()
+    conn.close()
+    if cursor.rowcount == 0:
+        raise HTTPException(404, "Заявка не найдена")
+    return {"ok": True, "id": order_id, "status": payload.status}
+
 
 @app.post("/api/admin/rates")
-def set_rates(payload:RateIn,x_admin_key:str=Header(default="")):
-    if not os.getenv("ADMIN_KEY") or not secrets.compare_digest(x_admin_key,os.getenv("ADMIN_KEY","")): raise HTTPException(403,"Forbidden")
-    c=db(); c.execute("UPDATE rates SET buy=?,sell=?,updated_at=? WHERE id=1",(payload.buy,payload.sell,int(time.time()))); c.commit(); c.close()
-    return {"ok":True}
+def set_rates(payload: RateIn, x_admin_key: str = Header(default="")):
+    require_admin(x_admin_key)
+    conn = db()
+    conn.execute("UPDATE rates SET buy=?, sell=?, updated_at=? WHERE id=1", (payload.buy, payload.sell, int(time.time())))
+    conn.commit()
+    conn.close()
+    return {"ok": True}
 
-if __name__=="__main__":
+
+# Serve the Mini App from the same HTTPS origin as the API. This avoids a separate
+# static-host configuration and keeps the browser API base at the relative /api path.
+if (ROOT / "index.html").is_file():
+    app.mount("/", StaticFiles(directory=str(ROOT), html=True), name="miniapp")
+
+
+if __name__ == "__main__":
     import uvicorn
-    uvicorn.run("app:app",host="0.0.0.0",port=int(os.getenv("PORT","8000")))
+    uvicorn.run("app:app", host="0.0.0.0", port=int(os.getenv("PORT", "8000")))
