@@ -1,1 +1,5 @@
-fastapi>=0.115,<1\nuvicorn[standard]>=0.30,<1\naiogram>=3.13,<4\npydantic>=2.8,<3\npython-dotenv>=1.0,<2\n
+fastapi>=0.115,<1
+uvicorn[standard]>=0.30,<1
+aiogram>=3.13,<4
+pydantic>=2.8,<3
+python-dotenv>=1.0,<2
