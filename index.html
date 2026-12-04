@@ -491,26 +491,6 @@ amlInput.addEventListener('input',()=>{
   }
 });
 
-async function loadRates(){
-  try{
-    const resp=await fetch(
-      'https://raw.githubusercontent.com/e4328504-cyber/mosca-exhange/main/rates.json',
-      {cache:'no-store'}
-    );
-
-    if(resp.ok){
-      const data=await resp.json();
-
-      const buyEl=document.getElementById('rates-buy');
-      const sellEl=document.getElementById('rates-sell');
-
-      if(data.buy)buyEl.textContent=data.buy+' RUB';
-      if(data.sell)sellEl.textContent=data.sell+' RUB';
-    }
-  }catch(e){}
-}
-
-loadRates();
 </script>
 
 <script src="./api.js"></script>
