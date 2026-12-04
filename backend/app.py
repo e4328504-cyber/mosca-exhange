@@ -151,7 +151,7 @@ async def rates_command(message: Message):
     row = conn.execute("SELECT buy, sell, updated_at FROM rates WHERE id=1").fetchone()
     conn.close()
     await message.answer(
-        f"Курс USDT\\nПокупка: {row['buy']} RUB\\nПродажа: {row['sell']} RUB\\n"
+        f"Курс USDT\nПокупка: {row['buy']} RUB\nПродажа: {row['sell']} RUB\n"
         "Итоговый курс подтверждает оператор перед обменом."
     )
 
@@ -172,7 +172,7 @@ async def orders_command(message: Message):
         f"{row['amount']:g} · статус: {row['status']}"
         for row in rows
     ]
-    await message.answer("Ваши последние заявки:\\n" + "\\n".join(lines))
+    await message.answer("Ваши последние заявки:\n" + "\n".join(lines))
 
 
 @DP.message(Command("support"))
@@ -183,7 +183,7 @@ async def support_command(message: Message):
 @DP.message(Command("about"))
 async def about_command(message: Message):
     await message.answer(
-        "MOSCA — сервис оформления заявок на обмен USDT.\\n"
+        "MOSCA — сервис оформления заявок на обмен USDT.\n"
         "Заявка передаётся оператору; бот не переводит средства и не исполняет обмен автоматически."
     )
 
