@@ -1,4 +1,6 @@
-import asyncio, hashlib, hmac, json, os, secrets, sqlite3, time\nfrom dotenv import load_dotenv\nload_dotenv()
+import asyncio, hashlib, hmac, json, os, secrets, sqlite3, time
+from dotenv import load_dotenv
+load_dotenv()
 from urllib.parse import parse_qsl
 from contextlib import asynccontextmanager
 from fastapi import FastAPI, Header, HTTPException
@@ -28,7 +30,8 @@ def validate_init_data(raw: str):
     pairs=dict(parse_qsl(raw,keep_blank_values=True))
     received=pairs.pop("hash",None)
     if not received: raise HTTPException(401,"Missing Telegram signature")
-    data_check="\n".join(f"{k}={v}" for k,v in sorted(pairs.items()))
+    data_check="
+".join(f"{k}={v}" for k,v in sorted(pairs.items()))
     secret=hmac.new(b"WebAppData",BOT_TOKEN.encode(),hashlib.sha256).digest()
     expected=hmac.new(secret,data_check.encode(),hashlib.sha256).hexdigest()
     if not hmac.compare_digest(expected,received): raise HTTPException(401,"Invalid Telegram signature")
