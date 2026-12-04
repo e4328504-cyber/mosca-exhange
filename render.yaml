@@ -1,0 +1,26 @@
+services:
+  - type: web
+    name: mosca-telegram-api
+    runtime: python
+    plan: starter
+    rootDir: backend
+    buildCommand: pip install -r requirements.txt
+    startCommand: python app.py
+    healthCheckPath: /api/health
+    envVars:
+      - key: BOT_TOKEN
+        sync: false
+      - key: WEBAPP_URL
+        sync: false
+      - key: SUPPORT_URL
+        value: https://t.me/Mosca67_Support
+      - key: ADMIN_KEY
+        generateValue: true
+      - key: DATABASE_PATH
+        value: /var/data/mosca.sqlite3
+      - key: PORT
+        value: "8000"
+    disk:
+      name: mosca-data
+      mountPath: /var/data
+      sizeGB: 1
