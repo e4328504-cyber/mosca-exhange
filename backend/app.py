@@ -1,4 +1,4 @@
-import asyncio, hashlib, hmac, json, os, secrets, sqlite3, time
+import asyncio, hashlib, hmac, json, os, secrets, sqlite3, time\nfrom dotenv import load_dotenv\nload_dotenv()
 from urllib.parse import parse_qsl
 from contextlib import asynccontextmanager
 from fastapi import FastAPI, Header, HTTPException
