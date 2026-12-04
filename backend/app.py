@@ -13,8 +13,8 @@ from pathlib import Path
 from urllib.parse import parse_qsl
 
 from aiogram import Bot, Dispatcher
-from aiogram.filters import CommandStart
-from aiogram.types import InlineKeyboardButton, InlineKeyboardMarkup, Message, WebAppInfo
+from aiogram.filters import Command, CommandStart
+from aiogram.types import BotCommand, InlineKeyboardButton, InlineKeyboardMarkup, Message, WebAppInfo
 from dotenv import load_dotenv
 from fastapi import FastAPI, Header, HTTPException
 from fastapi.middleware.cors import CORSMiddleware
@@ -133,15 +133,78 @@ async def start(message: Message):
     await message.answer("Добро пожаловать! Выберите действие:", reply_markup=keyboard)
 
 
+@DP.message(Command("help"))
+async def help_command(message: Message):
+    await message.answer(
+        "Команды MOSCA:\n"
+        "/start — открыть меню и приложение\n"
+        "/rates — актуальные курсы\n"
+        "/orders — мои заявки\n"
+        "/support — связь с поддержкой\n"
+        "/about — информация о сервисе"
+    )
+
+
+@DP.message(Command("rates"))
+async def rates_command(message: Message):
+    conn = db()
+    row = conn.execute("SELECT buy, sell, updated_at FROM rates WHERE id=1").fetchone()
+    conn.close()
+    await message.answer(
+        f"Курс USDT\\nПокупка: {row['buy']} RUB\\nПродажа: {row['sell']} RUB\\n"
+        "Итоговый курс подтверждает оператор перед обменом."
+    )
+
+
+@DP.message(Command("orders"))
+async def orders_command(message: Message):
+    conn = db()
+    rows = conn.execute(
+        "SELECT id, side, amount, status, created_at FROM orders WHERE tg_id=? ORDER BY id DESC LIMIT 10",
+        (message.from_user.id,)
+    ).fetchall()
+    conn.close()
+    if not rows:
+        await message.answer("У вас пока нет заявок.")
+        return
+    lines = [
+        f"№{row['id']} · {'Покупка' if row['side'] == 'buy' else 'Продажа'} · "
+        f"{row['amount']:g} · статус: {row['status']}"
+        for row in rows
+    ]
+    await message.answer("Ваши последние заявки:\\n" + "\\n".join(lines))
+
+
+@DP.message(Command("support"))
+async def support_command(message: Message):
+    await message.answer(f"Поддержка MOSCA: {SUPPORT_URL}")
+
+
+@DP.message(Command("about"))
+async def about_command(message: Message):
+    await message.answer(
+        "MOSCA — сервис оформления заявок на обмен USDT.\\n"
+        "Заявка передаётся оператору; бот не переводит средства и не исполняет обмен автоматически."
+    )
+
+
 @asynccontextmanager
 async def lifespan(app: FastAPI):
     conn = db()
     conn.close()
     polling_task = None
-    if BOT and WEBAPP_URL:
+    if BOT:
+        await BOT.set_my_commands([
+            BotCommand(command="start", description="Открыть меню"),
+            BotCommand(command="help", description="Список команд"),
+            BotCommand(command="rates", description="Курсы USDT"),
+            BotCommand(command="orders", description="Мои заявки"),
+            BotCommand(command="support", description="Поддержка"),
+            BotCommand(command="about", description="О сервисе"),
+        ])
         polling_task = asyncio.create_task(DP.start_polling(BOT, allowed_updates=DP.resolve_used_update_types()))
         log.info("Telegram bot polling started")
-    elif not BOT:
+    else:
         log.warning("BOT_TOKEN is not configured; API starts without Telegram bot")
     try:
         yield
