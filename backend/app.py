@@ -178,8 +178,9 @@ async def start(message: Message):
         [InlineKeyboardButton(text="Обмен", web_app=WebAppInfo(url=WEBAPP_URL))],
         [InlineKeyboardButton(text="📊 Курсы", callback_data="show_rates"),
          InlineKeyboardButton(text="🤖 О нас", callback_data="show_about")],
-        [InlineKeyboardButton(text="🛠 Связаться с нами", url="https://t.me/mosca67_supportbot")],
-        [InlineKeyboardButton(text="🔎 Как нас найти", url="https://teletype.in/@mssk/office")],
+        [InlineKeyboardButton(text="✅ AML проверка кошелька", callback_data="show_aml")],
+        [InlineKeyboardButton(text="🛠 Связаться с нами", callback_data="show_support")],
+        [InlineKeyboardButton(text="🔎 Как нас найти", callback_data="show_location")],
     ])
     await message.answer(
         "Добро пожаловать в Mosca\n\n"
@@ -220,6 +221,31 @@ async def about_callback(query: CallbackQuery):
         "Комиссия 3$ за вывод USDT в сети Tron.\n\n"
         "Наш адрес: Москва, Пресненская набережная 12, Башня Федерация. Восток, этаж 11\n\n"
         "Для получения пропуска к нам в офис и покупки USDT, вам нужно создать заявку через приложение"
+    )
+    await query.answer()
+
+
+@DP.callback_query(lambda query: query.data == "show_aml")
+async def aml_callback(query: CallbackQuery):
+    await query.message.answer("⛔️ AML-проверка кошельков временно недоступна — технические работы.")
+    await query.answer()
+
+
+@DP.callback_query(lambda query: query.data == "show_support")
+async def support_callback(query: CallbackQuery):
+    await query.message.answer(
+        "Наши операторы на связи 24/7 и готовы ответить на любые ваши вопросы.\n\n"
+        "Для связи с нами напишите  - @mosca670_supportbot\n\n"
+        "Для получения пропуска к нам в офис и покупки USDT, вам нужно создать заявку - нажмите на кнопку \"Обмен\""
+    )
+    await query.answer()
+
+
+@DP.callback_query(lambda query: query.data == "show_location")
+async def location_callback(query: CallbackQuery):
+    await query.message.answer(
+        "Инструкция, как пройти в наш офис, находится по ссылке ниже 👇\n"
+        "Инструкция (https://teletype.in/@mssk/office)"
     )
     await query.answer()
 
@@ -314,7 +340,7 @@ async def orders_command(message: Message):
 async def support_command(message: Message):
     await message.answer(
         "Наши операторы на связи 24/7 и готовы ответить на любые ваши вопросы.\n\n"
-        "Для связи с нами напишите  - @mosca67_supportbot\n\n"
+        "Для связи с нами напишите  - @mosca670_supportbot\n\n"
         "Для получения пропуска к нам в офис и покупки USDT, вам нужно создать заявку - нажмите на кнопку \"Обмен\""
     )
 
