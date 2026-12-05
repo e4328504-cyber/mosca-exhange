@@ -92,30 +92,30 @@ tg-main-button{display:none}
 .stub-title{font-size:20px;font-weight:600;text-align:center;margin-top:50px}
 .stub-text{font-size:14px;color:rgba(255,255,255,.6);text-align:center;margin-top:10px}
 
-/* Форма обмена — как на фото 3, 4 */
+/* Форма обмена — как на фото 2 */
 .exchange-header{width:100%;margin-top:8px;text-align:center}
-.exchange-title{font-size:32px;font-weight:800;line-height:1.05;text-align:center;margin-bottom:20px}
+.exchange-title{font-size:28px;font-weight:800;line-height:1.05;text-align:center;margin-bottom:24px}
 .exchange-tabs{width:100%;display:flex;gap:0;margin-bottom:24px;padding:0;border:1px solid rgba(255,255,255,.15);border-radius:12px;background:rgba(0,0,0,.2);overflow:hidden}
 .exchange-tab{flex:1;min-width:0;height:52px;border:0;background:transparent;color:#fff;font:600 16px 'Montserrat',sans-serif;cursor:pointer;white-space:nowrap}
 .exchange-tab.active{background:#174b3a;color:#fff}
 .exchange-tab:first-child{border-right:1px solid rgba(255,255,255,.15)}
 .exchange-tab:active{transform:scale(.98)}
 .exchange-sum{width:100%;margin-bottom:24px;text-align:center}
-.exchange-sum-label{font-size:16px;color:rgba(255,255,255,.9);text-align:center;margin-bottom:8px}
-.exchange-sum-input{display:block;margin:0 auto;width:220px;height:44px;background:transparent;border:0;border-bottom:1px solid rgba(255,255,255,.3);color:#fff;font:400 18px 'Montserrat',sans-serif;padding:0 0 4px;outline:none;text-align:center}
+.exchange-sum-label{font-size:16px;color:rgba(255,255,255,.7);text-align:center;margin-bottom:12px}
+.exchange-sum-input{display:block;margin:0 auto;width:200px;height:44px;background:transparent;border:0;border-bottom:1px solid rgba(255,255,255,.3);color:#fff;font:400 28px 'Montserrat',sans-serif;padding:0 0 4px;outline:none;text-align:center}
 .exchange-sum-input::placeholder{color:rgba(255,255,255,.4);text-align:center}
 .exchange-data{width:100%;margin-bottom:24px;text-align:left}
-.exchange-data-label{font-size:20px;font-weight:500;color:rgba(255,255,255,.9);margin-bottom:12px;text-align:left}
+.exchange-data-label{font-size:20px;font-weight:500;color:rgba(255,255,255,.9);margin-bottom:16px;text-align:left}
 .exchange-field{width:100%;margin-bottom:16px}
 .exchange-field-label{font-size:16px;color:rgba(255,255,255,.9);margin-bottom:8px;text-align:left}
 .exchange-required{color:rgba(255,255,255,.6);font-size:16px}
 .exchange-field-input{width:100%;height:44px;background:transparent;border:0;border-bottom:1px solid rgba(255,255,255,.3);color:#fff;font:400 16px 'Montserrat',sans-serif;padding:0 0 4px;outline:none}
 .exchange-field-input::placeholder{color:rgba(255,255,255,.4)}
 .exchange-agree{width:100%;display:flex;align-items:flex-start;gap:10px;margin-bottom:24px;cursor:pointer}
-.exchange-checkbox{width:20px;height:20px;border:1px solid rgba(255,255,255,.3);border-radius:4px;background:transparent;flex-shrink:0;margin-top:2px;position:relative}
+.exchange-checkbox{width:18px;height:18px;border:1px solid rgba(255,255,255,.3);border-radius:50%;background:transparent;flex-shrink:0;margin-top:4px;position:relative}
 .exchange-checkbox.checked{background:#0a2e1a;border-color:#1a3d28}
-.exchange-checkbox.checked:after{content:'✓';position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);font-size:14px;font-weight:800;color:#fff}
-.exchange-agree-text{font-size:14px;color:rgba(255,255,255,.9);line-height:1.4}
+.exchange-checkbox.checked:after{content:'✓';position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);font-size:12px;font-weight:800;color:#fff}
+.exchange-agree-text{font-size:13px;color:rgba(255,255,255,.8);line-height:1.4}
 .exchange-agree-text span{color:#fff;text-decoration:underline;text-decoration-color:rgba(255,255,255,.5);text-underline-offset:3px;cursor:pointer}
 .exchange-create{width:100%;height:52px;border-radius:12px;border:1px solid rgba(255,255,255,.15);background:rgba(255,255,255,.03);color:rgba(255,255,255,.4);pointer-events:none;font-size:15px;font-weight:400}
 .exchange-create.active{background:#0a2e1a;border-color:#1a3d28;color:#fff;cursor:pointer;pointer-events:auto}
@@ -204,22 +204,22 @@ tg-main-button{display:none}
 
       <div class="exchange-field">
         <div class="exchange-field-label">Фамилия <span class="exchange-required">*</span></div>
-        <input type="text" id="exchange-lname" class="exchange-field-input" placeholder="Иванов">
+        <input type="text" id="exchange-lname" class="exchange-field-input">
       </div>
 
       <div class="exchange-field">
         <div class="exchange-field-label">Имя <span class="exchange-required">*</span></div>
-        <input type="text" id="exchange-fname" class="exchange-field-input" placeholder="Иван">
+        <input type="text" id="exchange-fname" class="exchange-field-input">
       </div>
 
       <div class="exchange-field">
         <div class="exchange-field-label">Отчество <span class="exchange-required">*</span></div>
-        <input type="text" id="exchange-pname" class="exchange-field-input" placeholder="Иванович">
+        <input type="text" id="exchange-pname" class="exchange-field-input">
       </div>
 
       <div class="exchange-field">
         <div class="exchange-field-label">Адрес кошелька TRC-20 (34 символа) <span class="exchange-required">*</span></div>
-        <input type="text" id="exchange-wallet" class="exchange-field-input" placeholder="T…" maxlength="34">
+        <input type="text" id="exchange-wallet" class="exchange-field-input" placeholder="Т…" maxlength="34">
       </div>
     </div>
 
