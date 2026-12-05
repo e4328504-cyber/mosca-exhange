@@ -352,7 +352,8 @@ async def lifespan(app: FastAPI):
                 BotCommand(command="rates", description="Курсы USDT"),
                 BotCommand(command="orders", description="Мои заявки"),
                 BotCommand(command="support", description="Поддержка"),
-                BotCommand(command="about", description="О сервисе"),\n                BotCommand(command="admin", description="Панель администратора"),
+                BotCommand(command="about", description="О сервисе"),
+                BotCommand(command="admin", description="Панель администратора"),
             ])
             polling_task = asyncio.create_task(
                 DP.start_polling(BOT, allowed_updates=DP.resolve_used_update_types())
