@@ -470,7 +470,6 @@ async def create_order(payload: OrderIn, x_telegram_init_data: str = Header(defa
             configured = configured_sell_wallets()
             if not configured:
                 raise HTTPException(503, "Добавьте TRC-20 адреса в backend/sell_wallets.txt")
-            conn.execute("DELETE FROM sell_wallet_reservations WHERE reserved_at <= ?", (int(time.time()) - 1800,))
             reserved = {r["wallet"] for r in conn.execute("SELECT wallet FROM sell_wallet_reservations").fetchall()}
             available = [w for w in configured if w not in reserved]
             if not available:
