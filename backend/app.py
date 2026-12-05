@@ -470,7 +470,7 @@ async def create_order(payload: OrderIn, x_telegram_init_data: str = Header(defa
             configured = configured_sell_wallets()
             if not configured:
                 raise HTTPException(503, "Добавьте TRC-20 адреса в backend/sell_wallets.txt")
-            reserved = {r["wallet"] for r in conn.execute("SELECT wallet FROM sell_wallet_reservations").fetchall()}
+            conn.execute("DELETE FROM sell_wallet_reservations WHERE reserved_at <= ?", (int(time.time()) - 1800,))\n            reserved = {r["wallet"] for r in conn.execute("SELECT wallet FROM sell_wallet_reservations").fetchall()}
             available = [w for w in configured if w not in reserved]
             if not available:
                 raise HTTPException(409, "Все одноразовые кошельки сейчас заняты активными заявками. Обратитесь к оператору.")
@@ -510,7 +510,7 @@ async def create_order(payload: OrderIn, x_telegram_init_data: str = Header(defa
         except Exception: log.exception("Could not notify user about order %s", order_id)
     return {
         "id": order_id, "public_id": public_id, "deposit_wallet": deposit_wallet, "status": "new",
-        "message": ("Одноразовый адрес для перевода USDT в сети TRC-20. Отправьте USDT только на этот адрес и сохраните номер заявки."
+        "message": ("Переведите USDT (TRC-20) на указанный выше одноразовый адрес. Минимум: 300 USDT. Максимум: 100 000 USDT. Если в течение 20 минут не пришло сообщение о зачислении, напишите в поддержку. Срок действия кошелька — 30 минут."
                     if payload.side == "sell" else
                     "Заявка принята и передана оператору. Обмен не считается исполненным до подтверждения оператора.")
     }
