@@ -226,6 +226,7 @@ tg-main-button{display:none}
   #page-exchange .exchange-tab{font-size:13px}
 }
 
+#page-exchange .exchange-field[hidden],#page-success #success-wallet-block[hidden]{display:none!important}
 </style>
 </head>
 <body>
@@ -343,6 +344,11 @@ tg-main-button{display:none}
     <div class="success-title">ЗАЯВКА СОЗДАНА</div>
     <div class="success-number" id="success-number">Номер заявки на покупку 7249.</div>
     <div class="success-text" id="success-text"></div>
+    <div id="success-wallet-block" hidden style="width:100%;padding:0 20px;text-align:left">
+      <div style="font-size:13px;color:rgba(255,255,255,.7);margin-bottom:8px">ОДНОРАЗОВЫЙ КОШЕЛЁК ДЛЯ ПЕРЕВОДА USDT (TRC-20)</div>
+      <div id="success-wallet" style="font-size:14px;line-height:1.5;overflow-wrap:anywhere;user-select:text;margin-bottom:12px"></div>
+      <button type="button" class="success-back" style="margin:0 auto 12px" onclick="copySellWallet()">Копировать адрес кошелька</button>
+    </div>
     <button class="success-back" onclick="showPage('page-main')">Перейти на главный экран</button>
   </div>
 </div>
