@@ -23,9 +23,17 @@
     if(walletField) walletField.style.display=mode==="buy"?"block":"none";
     if(label) label.textContent="Введите сумму в рублях";
     if(btn){
+      const ready=!!(
+        document.getElementById("exchange-sum").value.trim() &&
+        document.getElementById("exchange-lname").value.trim() &&
+        document.getElementById("exchange-fname").value.trim() &&
+        document.getElementById("exchange-pname").value.trim() &&
+        document.getElementById("exchange-wallet").value.trim() &&
+        agreed
+      );
       btn.textContent=mode==="buy"?"Создать заявку":"Получить одноразовый кошелек";
-      btn.disabled=mode==="sell";
-      btn.classList.toggle("active",mode==="buy"&&btn.classList.contains("active"));
+      btn.disabled=mode==="sell"||!ready;
+      btn.classList.toggle("active",mode==="buy"&&ready);
     }
   };
   window.createApplication=async function(){
