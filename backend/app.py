@@ -496,10 +496,12 @@ async def create_order(payload: OrderIn, x_telegram_init_data: str = Header(defa
         conn.close()
         raise
     conn.close()
-    message_text = (f"Новая заявка №{public_id}\nОперация: {'Покупка' if payload.side == 'buy' else 'Продажа'} USDT\n"
-                    (f"Сумма: {payload.amount:g}\n" if payload.side == "buy" else "") +
-                    f"ФИО: {full_name}\nКошелёк: {deposit_wallet if payload.side == 'sell' else payload.wallet}\n"
-                    f"Telegram ID: {user['id']}")
+    message_text = (
+        f"Новая заявка №{public_id}\nОперация: {'Покупка' if payload.side == 'buy' else 'Продажа'} USDT\n"
+        + (f"Сумма: {payload.amount:g}\n" if payload.side == "buy" else "")
+        + f"ФИО: {full_name}\nКошелёк: {deposit_wallet if payload.side == 'sell' else payload.wallet}\n"
+        + f"Telegram ID: {user['id']}"
+    )
     if BOT:
         for admin_id in ADMIN_IDS:
             try: await BOT.send_message(admin_id, message_text)
