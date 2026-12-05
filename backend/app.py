@@ -102,6 +102,12 @@ def db():
         updated_at INTEGER NOT NULL
     )""")
     conn.execute("INSERT OR IGNORE INTO rates VALUES(1, '—', '—', ?)", (int(time.time()),))
+    columns = {row["name"] for row in conn.execute("PRAGMA table_info(orders)").fetchall()}
+    if "public_id" not in columns:
+        conn.execute("ALTER TABLE orders ADD COLUMN public_id INTEGER")
+    conn.execute("""CREATE TABLE IF NOT EXISTS sell_wallet_reservations (
+        wallet TEXT PRIMARY KEY, order_id INTEGER NOT NULL UNIQUE, reserved_at INTEGER NOT NULL
+    )""")
     conn.commit()
     return conn
 
@@ -157,7 +163,7 @@ class OrderIn(BaseModel):
     last_name: str = Field(min_length=1, max_length=80)
     first_name: str = Field(min_length=1, max_length=80)
     middle_name: str = Field(default="", max_length=80)
-    wallet: str = Field(min_length=34, max_length=34)
+    wallet: str | None = Field(default=None, min_length=34, max_length=34)
 
 
 class RateIn(BaseModel):
@@ -436,45 +442,75 @@ def get_rates():
     return current_rates()
 
 
+def configured_sell_wallets():
+    wallet_file = ROOT / "backend" / "sell_wallets.txt"
+    if not wallet_file.is_file():
+        return []
+    result = []
+    for line in wallet_file.read_text(encoding="utf-8").splitlines():
+        address = line.strip()
+        if address and not address.startswith("#") and TRON_RE.fullmatch(address) and address not in result:
+            result.append(address)
+    return result
+
+
 @app.post("/api/orders")
 async def create_order(payload: OrderIn, x_telegram_init_data: str = Header(default="")):
     user = current_user(x_telegram_init_data)
-    if not TRON_RE.fullmatch(payload.wallet):
+    if payload.side == "buy" and (not payload.wallet or not TRON_RE.fullmatch(payload.wallet)):
         raise HTTPException(422, "Проверьте TRON TRC-20 адрес")
+    if payload.side == "sell" and payload.wallet:
+        raise HTTPException(422, "Для продажи адрес выдаётся автоматически")
     full_name = " ".join(part for part in (payload.last_name, payload.first_name, payload.middle_name) if part)
     conn = db()
-    cursor = conn.execute(
-        """INSERT INTO orders(tg_id, username, side, amount, full_name, wallet, created_at)
-           VALUES(?, ?, ?, ?, ?, ?, ?)""",
-        (user["id"], user.get("username", ""), payload.side, payload.amount, full_name, payload.wallet, int(time.time())),
-    )
-    order_id = cursor.lastrowid
-    conn.commit()
+    deposit_wallet = None
+    try:
+        conn.execute("BEGIN IMMEDIATE")
+        if payload.side == "sell":
+            configured = configured_sell_wallets()
+            if len(configured) != 5:
+                raise HTTPException(503, "Добавьте ровно пять TRC-20 адресов в backend/sell_wallets.txt")
+            reserved = {r["wallet"] for r in conn.execute("SELECT wallet FROM sell_wallet_reservations").fetchall()}
+            available = [w for w in configured if w not in reserved]
+            if not available:
+                raise HTTPException(409, "Все одноразовые кошельки сейчас заняты активными заявками. Обратитесь к оператору.")
+            deposit_wallet = secrets.choice(available)
+        cur = conn.execute("""INSERT INTO orders(tg_id, username, side, amount, full_name, wallet, created_at)
+            VALUES(?, ?, ?, ?, ?, ?, ?)""",
+            (user["id"], user.get("username", ""), payload.side, payload.amount, full_name,
+             deposit_wallet if payload.side == "sell" else payload.wallet, int(time.time())))
+        order_id = cur.lastrowid
+        public_id = order_id
+        if payload.side == "sell":
+            used = {r["public_id"] for r in conn.execute("SELECT public_id FROM orders WHERE public_id IS NOT NULL").fetchall()}
+            free = [n for n in range(9200, 10000) if n not in used]
+            if not free:
+                raise HTTPException(503, "Свободные номера заявок закончились. Обратитесь к оператору.")
+            public_id = secrets.choice(free)
+            conn.execute("UPDATE orders SET public_id=? WHERE id=?", (public_id, order_id))
+            conn.execute("INSERT INTO sell_wallet_reservations(wallet, order_id, reserved_at) VALUES(?, ?, ?)",
+                         (deposit_wallet, order_id, int(time.time())))
+        conn.commit()
+    except Exception:
+        conn.rollback()
+        conn.close()
+        raise
     conn.close()
-
-    message_text = (
-        f"Новая заявка №{order_id}\n"
-        f"Операция: {'Покупка' if payload.side == 'buy' else 'Продажа'} USDT\n"
-        f"Сумма: {payload.amount:g}\nФИО: {full_name}\n"
-        f"Кошелёк: {payload.wallet}\nTelegram ID: {user['id']}"
-    )
+    message_text = (f"Новая заявка №{public_id}\nОперация: {'Покупка' if payload.side == 'buy' else 'Продажа'} USDT\n"
+                    f"Сумма: {payload.amount:g}\nФИО: {full_name}\nКошелёк: {deposit_wallet if payload.side == 'sell' else payload.wallet}\n"
+                    f"Telegram ID: {user['id']}")
     if BOT:
         for admin_id in ADMIN_IDS:
-            try:
-                await BOT.send_message(admin_id, message_text)
-            except Exception:
-                log.exception("Could not notify admin %s about order %s", admin_id, order_id)
-        try:
-            await BOT.send_message(user["id"], f"Заявка №{order_id} принята и передана оператору. Статус: новая.")
-        except Exception:
-            log.exception("Could not notify user about order %s", order_id)
-
+            try: await BOT.send_message(admin_id, message_text)
+            except Exception: log.exception("Could not notify admin %s about order %s", admin_id, order_id)
+        try: await BOT.send_message(user["id"], f"Заявка №{public_id} принята. Статус: новая.")
+        except Exception: log.exception("Could not notify user about order %s", order_id)
     return {
-        "id": order_id,
-        "status": "new",
-        "message": "Заявка принята и передана оператору. Обмен не считается исполненным до подтверждения оператора.",
+        "id": order_id, "public_id": public_id, "deposit_wallet": deposit_wallet, "status": "new",
+        "message": ("Одноразовый адрес для перевода USDT в сети TRC-20. Отправьте USDT только на этот адрес и сохраните номер заявки."
+                    if payload.side == "sell" else
+                    "Заявка принята и передана оператору. Обмен не считается исполненным до подтверждения оператора.")
     }
-
 
 @app.get("/api/orders")
 def my_orders(x_telegram_init_data: str = Header(default="")):
@@ -502,6 +538,8 @@ def update_order_status(order_id: int, payload: OrderStatusIn, x_admin_key: str 
     require_admin(x_admin_key)
     conn = db()
     cursor = conn.execute("UPDATE orders SET status=? WHERE id=?", (payload.status, order_id))
+    if cursor.rowcount and payload.status in {"completed", "cancelled"}:
+        conn.execute("DELETE FROM sell_wallet_reservations WHERE order_id=?", (order_id,))
     conn.commit()
     conn.close()
     if cursor.rowcount == 0:
