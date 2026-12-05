@@ -171,11 +171,16 @@ class OrderStatusIn(BaseModel):
 
 @DP.message(CommandStart())
 async def start(message: Message):
-    if not WEBAPP_URL:
-        await message.answer("Приложение пока не настроено. Напишите @mosca67_supportbot.")
-        return
+    # Always show the requested welcome text and menu, even if WEBAPP_URL
+    # is missing from the Render environment. In that case the Обмен button
+    # gives a clear setup message instead of suppressing the entire menu.
+    exchange_button = (
+        InlineKeyboardButton(text="Обмен", web_app=WebAppInfo(url=WEBAPP_URL))
+        if WEBAPP_URL
+        else InlineKeyboardButton(text="Обмен", callback_data="show_exchange_unavailable")
+    )
     keyboard = InlineKeyboardMarkup(inline_keyboard=[
-        [InlineKeyboardButton(text="Обмен", web_app=WebAppInfo(url=WEBAPP_URL))],
+        [exchange_button],
         [InlineKeyboardButton(text="📊 Курсы", callback_data="show_rates"),
          InlineKeyboardButton(text="🤖 О нас", callback_data="show_about")],
         [InlineKeyboardButton(text="✅ AML проверка кошелька", callback_data="show_aml")],
@@ -192,6 +197,12 @@ async def start(message: Message):
         "Для покупки USDT нажмите на кнопку \"Обмен\".",
         reply_markup=keyboard
     )
+
+
+@DP.callback_query(lambda query: query.data == "show_exchange_unavailable")
+async def exchange_unavailable_callback(query: CallbackQuery):
+    await query.message.answer("Приложение обмена временно не настроено. Напишите @mosca670_supportbot.")
+    await query.answer()
 
 
 @DP.callback_query(lambda query: query.data == "show_rates")
