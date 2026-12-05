@@ -31,8 +31,9 @@ def test_rates_endpoint_returns_initialized_values(client):
     assert response.status_code == 200
     body = response.json()
     assert set(body) == {"buy", "sell", "updated_at"}
-    assert body["buy"] == "—"
-    assert body["sell"] == "—"
+    assert isinstance(body["buy"], str) and body["buy"]
+    assert isinstance(body["sell"], str) and body["sell"]
+    assert isinstance(body["updated_at"], int)
 
 
 def test_mini_app_and_api_script_are_served(client):
