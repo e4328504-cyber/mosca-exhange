@@ -128,6 +128,30 @@ tg-main-button{display:none}
 .success-text{font-size:15px;color:rgba(255,255,255,.85);line-height:1.55;width:100%;padding:0 24px}
 .success-text b{color:#fff;font-weight:700}
 .success-back{width:100%;max-width:340px;height:52px;border-radius:12px;border:1px solid rgba(255,255,255,.15);background:rgba(255,255,255,.03);margin-top:32px}
+
+/* Scoped exchange form improvements; main page styles remain untouched. */
+#page-exchange{min-height:100vh;min-height:100dvh;overflow-x:hidden;overflow-y:auto;overscroll-behavior-y:contain;-webkit-overflow-scrolling:touch;padding-bottom:max(28px,env(safe-area-inset-bottom))}
+#page-exchange .exchange-header{padding-bottom:8px}
+#page-exchange .exchange-field{position:relative;margin-bottom:19px;padding-top:8px}
+#page-exchange .exchange-field-input{display:block;width:100%;height:48px;padding:15px 0 7px;border:0;border-bottom:1px solid rgba(255,255,255,.34);border-radius:0;background:transparent;color:#fff;font:400 16px/1.35 'Montserrat',sans-serif;outline:none;transition:border-color .18s ease,padding .18s ease;-webkit-appearance:none;appearance:none}
+#page-exchange .exchange-field-label{position:absolute;left:0;top:20px;margin:0;color:rgba(255,255,255,.78);font:400 16px/1.25 'Montserrat',sans-serif;pointer-events:none;transform-origin:left top;transition:transform .18s ease,top .18s ease,color .18s ease,font-size .18s ease}
+#page-exchange .floating-field:focus-within .exchange-field-label,#page-exchange .floating-field.has-value .exchange-field-label{top:0;transform:translateY(-1px);color:rgba(255,255,255,.62);font-size:11px}
+#page-exchange .floating-field:focus-within .exchange-field-input{border-bottom-color:rgba(35,178,128,.95)}
+#page-exchange .exchange-field-input::placeholder{color:transparent}
+#page-exchange .exchange-field-input:focus{outline:none}
+#page-exchange .exchange-field-input.invalid{border-bottom-color:#ff7777}
+#page-exchange .field-error{min-height:0;margin-top:0;color:#ff9999;font:400 11px/1.35 'Montserrat',sans-serif}
+#page-exchange .field-error:not(:empty){margin-top:5px}
+#page-exchange .exchange-form-message{min-height:0;margin:0 0 10px;color:#ffb0a8;font-size:12px;line-height:1.4;text-align:left}
+#page-exchange .exchange-create:disabled{opacity:.55;cursor:not-allowed}
+#page-exchange .exchange-agree{align-items:flex-start;touch-action:manipulation}
+#page-exchange .exchange-checkbox{flex:0 0 18px}
+#page-exchange .exchange-sum-input{max-width:100%;border-radius:0}
+#page-exchange input{font-size:16px}
+#page-exchange .btn-back-main{flex:0 0 52px}
+@media(max-width:380px){#page-exchange{padding-left:16px;padding-right:16px}#page-exchange .exchange-title{font-size:25px}#page-exchange .exchange-tab{font-size:14px}#page-exchange .exchange-field-label{font-size:14px}}
+@media(prefers-reduced-motion:reduce){#page-exchange .exchange-field-label,#page-exchange .exchange-field-input{transition:none}}
+
 </style>
 </head>
 <body>
@@ -196,30 +220,34 @@ tg-main-button{display:none}
 
     <div class="exchange-sum">
       <div class="exchange-sum-label">Введите сумму в рублях</div>
-      <input type="text" id="exchange-sum" class="exchange-sum-input" placeholder="0" maxlength="12">
+      <input type="text" id="exchange-sum" class="exchange-sum-input" placeholder="0" inputmode="decimal" autocomplete="off" maxlength="12" aria-label="Сумма в рублях">
     </div>
 
     <div class="exchange-data">
       <div class="exchange-data-label">Данные:</div>
 
-      <div class="exchange-field">
-        <div class="exchange-field-label">Фамилия <span class="exchange-required">*</span></div>
-        <input type="text" id="exchange-lname" class="exchange-field-input">
+      <div class="exchange-field floating-field">
+        <input type="text" id="exchange-lname" class="exchange-field-input" autocomplete="family-name" autocapitalize="words" required aria-label="Фамилия">
+        <label class="exchange-field-label" for="exchange-lname">Фамилия <span class="exchange-required">*</span></label>
+        <div class="field-error" aria-live="polite"></div>
       </div>
 
-      <div class="exchange-field">
-        <div class="exchange-field-label">Имя <span class="exchange-required">*</span></div>
-        <input type="text" id="exchange-fname" class="exchange-field-input">
+      <div class="exchange-field floating-field">
+        <input type="text" id="exchange-fname" class="exchange-field-input" autocomplete="given-name" autocapitalize="words" required aria-label="Имя">
+        <label class="exchange-field-label" for="exchange-fname">Имя <span class="exchange-required">*</span></label>
+        <div class="field-error" aria-live="polite"></div>
       </div>
 
-      <div class="exchange-field">
-        <div class="exchange-field-label">Отчество <span class="exchange-required">*</span></div>
-        <input type="text" id="exchange-pname" class="exchange-field-input">
+      <div class="exchange-field floating-field">
+        <input type="text" id="exchange-pname" class="exchange-field-input" autocomplete="additional-name" autocapitalize="words" required aria-label="Отчество">
+        <label class="exchange-field-label" for="exchange-pname">Отчество <span class="exchange-required">*</span></label>
+        <div class="field-error" aria-live="polite"></div>
       </div>
 
-      <div class="exchange-field">
-        <div class="exchange-field-label">Адрес кошелька TRC-20 (34 символа) <span class="exchange-required">*</span></div>
-        <input type="text" id="exchange-wallet" class="exchange-field-input" placeholder="Т…" maxlength="34">
+      <div class="exchange-field floating-field">
+        <input type="text" id="exchange-wallet" class="exchange-field-input" placeholder=" " maxlength="34" autocapitalize="off" autocomplete="off" spellcheck="false" required aria-label="Адрес кошелька TRC-20">
+        <label class="exchange-field-label" for="exchange-wallet">Адрес кошелька TRC-20 (34 символа) <span class="exchange-required">*</span></label>
+        <div class="field-error" aria-live="polite"></div>
       </div>
     </div>
 
@@ -228,7 +256,8 @@ tg-main-button{display:none}
       <div class="exchange-agree-text">Я прочитал <span>правила</span> и принимаю условия сервиса</div>
     </label>
 
-    <button class="exchange-create" id="exchange-create" onclick="createApplication()">Создать заявку</button>
+    <div class="exchange-form-message" id="exchange-form-message" role="status" aria-live="polite"></div>
+    <button class="exchange-create" id="exchange-create" type="button" onclick="createApplication()" disabled>Создать заявку</button>
     <button class="btn-back-main" style="margin-top:16px" onclick="showPage('page-main')">Перейти на главный экран</button>
   </div>
 </div>
