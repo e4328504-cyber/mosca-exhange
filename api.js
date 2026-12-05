@@ -38,7 +38,7 @@ const body=document.createElement("div");body.className="order-card-body";
 const status=document.createElement("strong");status.className="order-status";
 const sideName=x.side==="sell"?"продажу":"покупку";
 const statusText={new:"в обработке",processing:"в обработке",completed:"выполнена",cancelled:"отклонена"}[x.status]||"принята";
-status.textContent="Заявка на "+sideName+" "+statusText;
+status.textContent=x.status==="cancelled"?"Заявка отклонена":x.status==="completed"?"Заявка выполнена":"Заявка на "+sideName+" "+statusText;
 const number=document.createElement("div");number.className="order-number";number.textContent="Номер заявки: "+(x.public_id||x.id);
 body.append(status,number);
 if(x.side==="sell"&&x.wallet){const wallet=document.createElement("div");wallet.className="order-wallet";wallet.textContent="Адрес кошелька: "+x.wallet;body.append(wallet);}
