@@ -45,6 +45,8 @@
       const r=await request("/rates");
       document.getElementById("rates-buy").textContent=r.buy+" RUB";
       document.getElementById("rates-sell").textContent=r.sell+" RUB";
+      const stamp=document.getElementById("rates-updated");
+      if(stamp) stamp.textContent="Последнее изменение курса: "+new Date(r.updated_at*1000).toLocaleString("ru-RU");
     }catch(e){
       document.getElementById("rates-buy").textContent="Уточняйте у оператора";
       document.getElementById("rates-sell").textContent="Уточняйте у оператора";
@@ -69,4 +71,5 @@
     agreement.addEventListener("click",()=>{agreed=!agreed;});
   }
   loadRates();
+  window.setInterval(loadRates,60000);
 })();
