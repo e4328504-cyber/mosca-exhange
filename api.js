@@ -15,8 +15,18 @@
     side=mode;
     document.getElementById("tab-buy").classList.toggle("active",mode==="buy");
     document.getElementById("tab-sell").classList.toggle("active",mode==="sell");
+    const sum=document.querySelector(".exchange-sum");
+    const walletField=document.getElementById("exchange-wallet")?.closest(".exchange-field");
     const label=document.querySelector(".exchange-sum-label");
-    if(label) label.textContent=mode==="buy"?"Введите сумму в рублях":"Введите сумму в USDT";
+    const btn=document.getElementById("exchange-create");
+    if(sum) sum.style.display=mode==="buy"?"block":"none";
+    if(walletField) walletField.style.display=mode==="buy"?"block":"none";
+    if(label) label.textContent="Введите сумму в рублях";
+    if(btn){
+      btn.textContent=mode==="buy"?"Создать заявку":"Получить одноразовый кошелек";
+      btn.disabled=mode==="sell";
+      btn.classList.toggle("active",mode==="buy"&&btn.classList.contains("active"));
+    }
   };
   window.createApplication=async function(){
     const btn=document.getElementById("exchange-create");
