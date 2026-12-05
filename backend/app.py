@@ -520,7 +520,7 @@ def my_orders(x_telegram_init_data: str = Header(default="")):
     user = current_user(x_telegram_init_data)
     conn = db()
     rows = conn.execute(
-        "SELECT id, public_id, side, amount, status, created_at FROM orders WHERE tg_id=? ORDER BY id DESC LIMIT 50",
+        "SELECT id, public_id, side, amount, wallet, status, created_at FROM orders WHERE tg_id=? ORDER BY id DESC LIMIT 50",
         (user["id"],),
     ).fetchall()
     conn.close()
