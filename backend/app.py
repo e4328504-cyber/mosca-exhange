@@ -14,7 +14,7 @@ from urllib.parse import parse_qsl
 
 from aiogram import Bot, Dispatcher
 from aiogram.filters import Command, CommandStart
-from aiogram.types import BotCommand, InlineKeyboardButton, InlineKeyboardMarkup, Message, WebAppInfo
+from aiogram.types import BotCommand, CallbackQuery, InlineKeyboardButton, InlineKeyboardMarkup, Message, WebAppInfo
 from dotenv import load_dotenv
 from fastapi import FastAPI, Header, HTTPException
 from fastapi.middleware.cors import CORSMiddleware
@@ -63,6 +63,13 @@ def db():
     conn.execute("INSERT OR IGNORE INTO rates VALUES(1, '—', '—', ?)", (int(time.time()),))
     conn.commit()
     return conn
+
+
+def db_rate(field: str):
+    conn = db()
+    row = conn.execute("SELECT buy, sell FROM rates WHERE id=1").fetchone()
+    conn.close()
+    return row[field]
 
 
 def validate_init_data(raw: str):
@@ -145,6 +152,15 @@ async def start(message: Message):
     )
 
 
+@DP.callback_query(lambda query: query.data == "show_rates")
+async def rates_callback(query: CallbackQuery):
+    await query.message.answer("Курс обмена рублей на USDT:\\n\\nКупить 1 USDT = " + str(db_rate("buy")) + " RUB\\nПродать 1 USDT = " + str(db_rate("sell")) + " RUB\\n\\nКомиссия за вывод USDT в сети Tron — 4 USDT.\\n\\nДля получения пропуска в офис и покупки USDT создайте заявку — нажмите «Обмен».")
+    await query.answer()
+
+@DP.callback_query(lambda query: query.data == "show_about")
+async def about_callback(query: CallbackQuery):
+    await query.message.answer("🤖 О нас\\n\\nДобро пожаловать в наш бот для обмена криптовалюты!\\n\\n💰 Мы занимаемся обменом криптовалют более 3 лет.\\n\\n📅 Мы работаем для вас 24/7.\\n\\n💵 Мы работаем только за наличные рубли.\\n\\n💹 У нас вы можете купить USDT без комиссии по выгодному курсу.\\n\\nКомиссия за вывод USDT в сети Tron — 3 USDT.\\n\\nНаш адрес: Москва, Пресненская набережная 12, Башня Федерация. Восток, этаж 11.\\n\\nДля получения пропуска в офис и покупки USDT создайте заявку через приложение — нажмите «Обмен».")
+    await query.answer()
 @DP.message(Command("help"))
 async def help_command(message: Message):
     await message.answer(
