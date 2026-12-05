@@ -159,7 +159,7 @@ def require_admin(key: str):
 
 class OrderIn(BaseModel):
     side: Literal["buy", "sell"]
-    amount: float = Field(gt=0, le=100000000)
+    amount: float = Field(default=0, ge=0, le=100000000)
     last_name: str = Field(min_length=1, max_length=80)
     first_name: str = Field(min_length=1, max_length=80)
     middle_name: str = Field(default="", max_length=80)
@@ -457,8 +457,8 @@ def configured_sell_wallets():
 @app.post("/api/orders")
 async def create_order(payload: OrderIn, x_telegram_init_data: str = Header(default="")):
     user = current_user(x_telegram_init_data)
-    if payload.side == "buy" and (not payload.wallet or not TRON_RE.fullmatch(payload.wallet)):
-        raise HTTPException(422, "Проверьте TRON TRC-20 адрес")
+    if payload.side == "buy" and (payload.amount <= 0 or not payload.wallet or not TRON_RE.fullmatch(payload.wallet)):
+        raise HTTPException(422, "Для покупки укажите сумму и корректный TRC-20 адрес")
     if payload.side == "sell" and payload.wallet:
         raise HTTPException(422, "Для продажи адрес выдаётся автоматически")
     full_name = " ".join(part for part in (payload.last_name, payload.first_name, payload.middle_name) if part)
@@ -468,8 +468,8 @@ async def create_order(payload: OrderIn, x_telegram_init_data: str = Header(defa
         conn.execute("BEGIN IMMEDIATE")
         if payload.side == "sell":
             configured = configured_sell_wallets()
-            if len(configured) != 5:
-                raise HTTPException(503, "Добавьте ровно пять TRC-20 адресов в backend/sell_wallets.txt")
+            if not configured:
+                raise HTTPException(503, "Добавьте TRC-20 адреса в backend/sell_wallets.txt")
             reserved = {r["wallet"] for r in conn.execute("SELECT wallet FROM sell_wallet_reservations").fetchall()}
             available = [w for w in configured if w not in reserved]
             if not available:
@@ -497,7 +497,8 @@ async def create_order(payload: OrderIn, x_telegram_init_data: str = Header(defa
         raise
     conn.close()
     message_text = (f"Новая заявка №{public_id}\nОперация: {'Покупка' if payload.side == 'buy' else 'Продажа'} USDT\n"
-                    f"Сумма: {payload.amount:g}\nФИО: {full_name}\nКошелёк: {deposit_wallet if payload.side == 'sell' else payload.wallet}\n"
+                    (f"Сумма: {payload.amount:g}\n" if payload.side == "buy" else "") +
+                    f"ФИО: {full_name}\nКошелёк: {deposit_wallet if payload.side == 'sell' else payload.wallet}\n"
                     f"Telegram ID: {user['id']}")
     if BOT:
         for admin_id in ADMIN_IDS:
