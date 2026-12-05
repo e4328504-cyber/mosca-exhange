@@ -153,6 +153,10 @@ tg-main-button{display:none}
 @media(prefers-reduced-motion:reduce){#page-exchange .exchange-field-label,#page-exchange .exchange-field-input{transition:none}}
 
 
+
+/* Ensure the amount row is actually hidden in Sell mode despite .exchange-sum display styles. */
+#page-exchange .exchange-sum[hidden]{display:none !important;}
+
 /* Exchange screen refinements: compact header/tabs and reliable finger scrolling. */
 #page-exchange{
   height:100vh;
