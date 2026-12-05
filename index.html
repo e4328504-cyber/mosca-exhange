@@ -492,19 +492,23 @@ function escapeHtml(text){
     .replace(/'/g,'&#039;');
 }
 
+// AML wallet-check controls are currently hidden while the service is under maintenance.
+// Keep this script safe if those controls are added or removed in a future release.
 const amlInput=document.getElementById('aml-input');
 const amlBtn=document.getElementById('aml-btn');
 const amlError=document.getElementById('aml-error');
 
-amlInput.addEventListener('input',()=>{
-  if(amlInput.value.length>=34){
-    amlError.style.display='block';
-    amlBtn.disabled=true;
-  }else{
-    amlError.style.display='none';
-    amlBtn.disabled=false;
-  }
-});
+if(amlInput && amlBtn && amlError){
+  amlInput.addEventListener('input',()=>{
+    if(amlInput.value.length>=34){
+      amlError.style.display='block';
+      amlBtn.disabled=true;
+    }else{
+      amlError.style.display='none';
+      amlBtn.disabled=false;
+    }
+  });
+}
 
 </script>
 
