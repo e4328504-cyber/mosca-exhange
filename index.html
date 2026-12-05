@@ -179,6 +179,7 @@ tg-main-button{display:none}
 
   <button class="btn-wide main-aml" onclick="showPage('page-aml')">AML проверка</button>
   <button class="btn-wide main-ref" onclick="showPage('page-referral')">Реферальная программа</button>
+  <button class="btn-wide" style="margin-top:10px" onclick="showPage('page-find')">Как нас найти</button>
 </div>
 
 <!-- Страница обмена -->
@@ -284,7 +285,7 @@ tg-main-button{display:none}
       <span>Курс может меняться. Итоговый курс подтвердит оператор перед обменом.</span>
     </div>
 
-    <div class="rates-note">Комиссия за вывод USDT в сети Tron — 4 USDT.<br><br>Для получения пропуска в офис и покупки USDT создайте заявку — нажмите «Обмен».</div>
+    <div class="rates-note"><span id="rates-updated">Время последнего обновления загружается…</span><br><br>Комиссия за вывод USDT в сети Tron — 4 USDT.<br><br>Для получения пропуска в офис и покупки USDT создайте заявку — нажмите «Обмен».</div>
     <button class="btn-back-main" onclick="showPage('page-main')">Перейти на главный экран</button>
   </div>
 </div>
@@ -347,6 +348,19 @@ tg-main-button{display:none}
       <p>Для получения пропуска к нам в офис и покупки USDT создайте заявку через приложение — нажмите «Обмен».</p>
     </div>
 
+    <button class="btn-back-main" onclick="showPage('page-main')">Перейти на главный экран</button>
+  </div>
+</div>
+
+<!-- Как нас найти -->
+<div class="container" id="page-find">
+  <div class="section-content">
+    <h1 class="section-title">КАК НАС НАЙТИ</h1>
+    <div class="section-text">
+      <p>Инструкция, как пройти в наш офис, находится по ссылке ниже 👇</p>
+      <p><a class="support-link" href="https://teletype.in/@mssk/office" target="_blank" rel="noopener">Открыть инструкцию, как пройти в офис</a></p>
+      <p>Москва, Пресненская набережная 12, Башня Федерация. Восток, этаж 11.</p>
+    </div>
     <button class="btn-back-main" onclick="showPage('page-main')">Перейти на главный экран</button>
   </div>
 </div>
