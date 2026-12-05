@@ -231,6 +231,18 @@ tg-main-button{display:none}
 }
 
 #page-exchange .exchange-field[hidden],#page-success #success-wallet-block[hidden]{display:none!important}
+
+/* История заявок пользователя */
+#page-orders .stub-title{margin:34px 0 22px;text-align:left;font-size:23px;font-weight:700}
+#page-orders .orders-list{width:100%;margin:0;text-align:left;color:#fff}
+#page-orders .orders-date{margin:22px 0 10px;color:rgba(255,255,255,.55);font-size:13px;font-weight:500;text-transform:lowercase}
+#page-orders .order-card{display:flex;align-items:flex-start;gap:13px;padding:15px 0;border-bottom:1px solid rgba(255,255,255,.12)}
+#page-orders .order-icon{width:36px;height:36px;flex:0 0 36px;border-radius:11px;background:rgba(255,255,255,.07);display:flex;align-items:center;justify-content:center}
+#page-orders .order-icon svg{width:20px;height:20px;fill:none;stroke:rgba(255,255,255,.78);stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+#page-orders .order-card-body{min-width:0;flex:1}
+#page-orders .order-status{display:block;font-size:14px;line-height:1.4;font-weight:650;color:#fff;margin:0 0 8px}
+#page-orders .order-number{font-size:13px;color:rgba(255,255,255,.82);margin-bottom:6px}
+#page-orders .order-wallet{font-size:12px;line-height:1.5;color:rgba(255,255,255,.58);overflow-wrap:anywhere}
 </style>
 </head>
 <body>
@@ -521,6 +533,6 @@ if(tg){
 
 </script>
 
-<script src="./api.js?v=sell-error-details-3"></script>
+<script src="./api.js?v=orders-history-1"></script>
 </body>
 </html>
