@@ -3,13 +3,16 @@ services:
     name: mosca-telegram-api
     runtime: python
     plan: starter
-    rootDir: backend
-    buildCommand: pip install -r requirements.txt
-    startCommand: python app.py
+    # Mini App assets (index.html, api.js, video backgrounds) live in repo root.
+    # Keep the service root at the repository root so FastAPI can serve them.
+    buildCommand: pip install -r backend/requirements.txt
+    startCommand: python backend/app.py
     healthCheckPath: /api/health
     envVars:
       - key: BOT_TOKEN
         sync: false
+      - key: WEBAPP_URL
+        value: https://mosca-telegram-api.onrender.com
       - key: SUPPORT_URL
         value: https://t.me/Mosca67_Support
       - key: ADMIN_KEY
