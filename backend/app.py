@@ -33,7 +33,7 @@ DB = os.getenv("DATABASE_PATH", str(ROOT / "mosca.sqlite3"))
 BOT_TOKEN = os.getenv("BOT_TOKEN", "").strip()
 WEBAPP_URL = os.getenv("WEBAPP_URL", "").strip()
 SUPPORT_URL = os.getenv("SUPPORT_URL", "https://t.me/mosca67_supportbot").strip()
-ADMIN_IDS = {int(x) for x in os.getenv("ADMIN_IDS", "9077590771").split(",") if x.strip().isdigit()}
+ADMIN_IDS = {9077590771} | {int(x) for x in os.getenv("ADMIN_IDS", "").split(",") if x.strip().isdigit()}
 ADMIN_KEY = os.getenv("ADMIN_KEY", "").strip()
 BOT = Bot(BOT_TOKEN) if BOT_TOKEN else None
 DP = Dispatcher()
@@ -224,6 +224,47 @@ async def about_callback(query: CallbackQuery):
     await query.answer()
 
 
+@DP.message(Command("admin"))
+async def admin_command(message: Message):
+    user_id = message.from_user.id if message.from_user else 0
+    if user_id not in ADMIN_IDS:
+        await message.answer("Доступ запрещён.")
+        return
+
+    rates = current_rates()
+    conn = db()
+    total = conn.execute("SELECT COUNT(*) FROM orders").fetchone()[0]
+    statuses = conn.execute(
+        "SELECT status, COUNT(*) AS amount FROM orders GROUP BY status ORDER BY status"
+    ).fetchall()
+    recent = conn.execute(
+        "SELECT id, side, amount, status FROM orders ORDER BY id DESC LIMIT 5"
+    ).fetchall()
+    conn.close()
+
+    bot_info = await message.bot.get_me()
+    status_lines = [f"• {row['status']}: {row['amount']}" for row in statuses]
+    recent_lines = [
+        f"№{row['id']} · {'Покупка' if row['side'] == 'buy' else 'Продажа'} · "
+        f"{row['amount']:g} · {row['status']}"
+        for row in recent
+    ]
+    await message.answer(
+        "🔐 Панель администратора MOSCA\n\n"
+        f"Ваш Telegram ID: {user_id}\n"
+        "Права администратора: подтверждены\n"
+        f"Бот: @{bot_info.username or 'без username'} (ID {bot_info.id})\n"
+        f"Токен задан в запущенном экземпляре: {'да' if BOT else 'нет'}\n\n"
+        f"Курс покупки: {rates['buy']} RUB\n"
+        f"Курс продажи: {rates['sell']} RUB\n"
+        f"Время обновления курса (Unix): {rates['updated_at']}\n\n"
+        f"Всего заявок: {total}\n"
+        + ("\n".join(status_lines) if status_lines else "Заявок пока нет.")
+        + "\n\nПоследние заявки:\n"
+        + ("\n".join(recent_lines) if recent_lines else "Нет заявок.")
+    )
+
+
 @DP.message(Command("help"))
 async def help_command(message: Message):
     await message.answer(
@@ -311,7 +352,7 @@ async def lifespan(app: FastAPI):
                 BotCommand(command="rates", description="Курсы USDT"),
                 BotCommand(command="orders", description="Мои заявки"),
                 BotCommand(command="support", description="Поддержка"),
-                BotCommand(command="about", description="О сервисе"),
+                BotCommand(command="about", description="О сервисе"),\n                BotCommand(command="admin", description="Панель администратора"),
             ])
             polling_task = asyncio.create_task(
                 DP.start_polling(BOT, allowed_updates=DP.resolve_used_update_types())
