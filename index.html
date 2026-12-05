@@ -22,14 +22,14 @@ body{font-family:'Montserrat',-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto
 
 /* Логотип MOSCA — строгий засечечный шрифт как на втором фото */
 .logo{margin:0 0 26px;text-align:center;cursor:pointer;width:100%;color:#fff}
-.mosca-wordmark{display:flex;align-items:center;justify-content:center;gap:0;margin:0 auto;width:max-content;max-width:100%;font-family:'Bodoni Moda',Georgia,serif;font-size:72px;font-weight:600;line-height:1;letter-spacing:-3px;color:#fff;white-space:nowrap}
+.mosca-wordmark{display:flex;align-items:center;justify-content:center;gap:0;margin:0 auto;width:max-content;max-width:100%;font-family:'Bodoni Moda',Georgia,serif;font-size:52px;font-weight:500;line-height:1;letter-spacing:-2px;color:#fff;white-space:nowrap}
 .mosca-letter{display:block}
-.mosca-o{display:block;width:64px;height:64px;flex:0 0 64px;margin:0 1px}
-.mosca-caption{margin-top:8px;font:800 16px/1.2 'Montserrat',sans-serif;letter-spacing:2.2px;text-align:center;color:#fff;text-transform:uppercase;white-space:nowrap}
+.mosca-o{display:block;width:40px;height:40px;flex:0 0 40px;margin:0 1px}
+.mosca-caption{margin-top:8px;font:800 12px/1.2 'Montserrat',sans-serif;letter-spacing:1.6px;text-align:center;color:#fff;text-transform:uppercase;white-space:nowrap}
 @media(max-width:380px){
-  .mosca-wordmark{font-size:62px;letter-spacing:-2px}
-  .mosca-o{width:56px;height:56px;flex-basis:56px}
-  .mosca-caption{font-size:13px;letter-spacing:1.8px}
+  .mosca-wordmark{font-size:48px;letter-spacing:-1.5px}
+  .mosca-o{width:37px;height:37px;flex-basis:37px}
+  .mosca-caption{font-size:11px;letter-spacing:1.3px}
 }
 
 /* Главное меню — кнопки без изменений (высота 48 px) */
@@ -160,11 +160,11 @@ tg-main-button{display:none}
     <div class="mosca-caption">ОБМЕН КРИПТОВАЛЮТ</div>
   </div>
 
-  <button class="btn-wide main-buy" onclick="showPage('page-exchange')">Обмен</button>
+  <button class="btn-wide main-buy" onclick="showPage('page-exchange')">Купить / Продать USDT</button>
 
   <div class="btn-row main-row1">
     <button class="btn-half" onclick="showPage('page-rates')">Курс</button>
-    <button class="btn-half" onclick="showPage('page-orders')">Мои заявки</button>
+    <button class="btn-half" onclick="showPage('page-orders')">Все заявки</button>
   </div>
 
   <div class="btn-row main-row2">
