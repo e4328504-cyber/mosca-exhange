@@ -8,6 +8,8 @@ import re
 import secrets
 import sqlite3
 import time
+import urllib.error
+import urllib.request
 from contextlib import asynccontextmanager
 from pathlib import Path
 from urllib.parse import parse_qsl
@@ -37,6 +39,45 @@ BOT = Bot(BOT_TOKEN) if BOT_TOKEN else None
 DP = Dispatcher()
 
 TRON_RE = re.compile(r"^T[1-9A-HJ-NP-Za-km-z]{33}$")
+
+# CoinGecko USDT/RUB market reference; refresh at most once per minute.
+# The supplied 89/87 example defines a +/- 1 RUB desk spread around spot.
+MARKET_RATE_URL = "https://api.coingecko.com/api/v3/simple/price?ids=tether&vs_currencies=rub"
+_market_rate_cache = {"checked_at": 0, "spot": None}
+
+
+def refresh_market_rates(force: bool = False):
+    now = time.time()
+    if not force and _market_rate_cache["spot"] is not None and now - _market_rate_cache["checked_at"] < 60:
+        return
+    request = urllib.request.Request(
+        MARKET_RATE_URL,
+        headers={"User-Agent": "MOSCA-Exchange/1.0", "Accept": "application/json"},
+    )
+    try:
+        with urllib.request.urlopen(request, timeout=8) as response:
+            payload = json.loads(response.read().decode("utf-8"))
+        spot = float(payload["tether"]["rub"])
+        if not (0 < spot < 100000):
+            raise ValueError("Invalid USDT/RUB market quote")
+        buy, sell = f"{spot + 1:.2f}", f"{max(0.01, spot - 1):.2f}"
+        conn = db()
+        conn.execute("UPDATE rates SET buy=?, sell=?, updated_at=? WHERE id=1", (buy, sell, int(now)))
+        conn.commit()
+        conn.close()
+        _market_rate_cache.update({"checked_at": now, "spot": spot})
+        log.info("USDT/RUB market reference refreshed: spot=%s buy=%s sell=%s", spot, buy, sell)
+    except (OSError, ValueError, KeyError, TypeError, json.JSONDecodeError, urllib.error.URLError):
+        log.exception("USDT/RUB market refresh failed; retaining last saved rates")
+        _market_rate_cache["checked_at"] = now
+
+
+def current_rates():
+    refresh_market_rates()
+    conn = db()
+    row = conn.execute("SELECT buy, sell, updated_at FROM rates WHERE id=1").fetchone()
+    conn.close()
+    return dict(row)
 
 
 def db():
@@ -147,20 +188,41 @@ async def start(message: Message):
         "💵 Мы работаем только за наличные рубли.\n\n"
         "💹 Самый низкий курс на покупку USDT и лучший курс покупки USDT в Москве.\n\n"
         "🤑 Без комиссии за покупку и продажу USDT. Комиссия за вывод в сети Tron — 3 USDT.\n\n"
-        "Для покупки USDT нажмите кнопку «Обмен».",
+        "Для покупки USDT нажмите на кнопку \\"Обмен\\".",
         reply_markup=keyboard
     )
 
 
 @DP.callback_query(lambda query: query.data == "show_rates")
 async def rates_callback(query: CallbackQuery):
-    await query.message.answer("Курс обмена рублей на USDT:\n\nКупить 1 USDT = " + str(db_rate("buy")) + " RUB\nПродать 1 USDT = " + str(db_rate("sell")) + " RUB\n\nКомиссия за вывод USDT в сети Tron — 4 USDT.\n\nДля получения пропуска в офис и покупки USDT создайте заявку — нажмите «Обмен».")
+    row = current_rates()
+    await query.message.answer(
+        "Курс обмена рублей на USDT:\\n\\n"
+        f"Купить 1 USDT = {row['buy']} RUB\\n"
+        f"Продать 1 USDT = {row['sell']} RUB\\n\\n"
+        "*данный курс является биржевым и меняется каждую минуту.\\n\\n"
+        "Комиссия 4$ за вывод USDT в сети Tron.\\n\\n"
+        "Для получения пропуска к нам в офис и покупки USDT, вам нужно создать заявку - нажмите на кнопку \\"Обмен\\""
+    )
     await query.answer()
+
 
 @DP.callback_query(lambda query: query.data == "show_about")
 async def about_callback(query: CallbackQuery):
-    await query.message.answer("🤖 О нас\n\nДобро пожаловать в наш бот для обмена криптовалюты!\n\n💰 Мы занимаемся обменом криптовалют более 3 лет.\n\n📅 Мы работаем для вас 24/7.\n\n💵 Мы работаем только за наличные рубли.\n\n💹 У нас вы можете купить USDT без комиссии по самому лучшему курсу в Москве.\n\nКомиссия за вывод USDT в сети Tron — 3 USDT.\n\nНаш адрес: Москва, Пресненская набережная 12, Башня Федерация. Восток, этаж 11.\n\nДля получения пропуска в офис и покупки USDT создайте заявку через приложение — нажмите «Обмен».")
+    await query.message.answer(
+        "🤖 О нас\\n\\n"
+        "Добро пожаловать в наш бот для обмена криптовалюты!\\n\\n"
+        "💰 Мы занимаемся обменом криптовалют более 3х лет.\\n\\n"
+        "📅 Мы работаем для вас 24/7.\\n\\n"
+        "💵 Мы работаем только за наличные рубли.\\n\\n"
+        "💹 У нас вы можете купить USDT без комиссии по самому лучшему курсу в Москве.\\n\\n"
+        "Комиссия 3$ за вывод USDT в сети Tron.\\n\\n"
+        "Наш адрес: Москва, Пресненская набережная 12, Башня Федерация. Восток, этаж 11\\n\\n"
+        "Для получения пропуска к нам в офис и покупки USDT, вам нужно создать заявку через приложение"
+    )
     await query.answer()
+
+
 @DP.message(Command("help"))
 async def help_command(message: Message):
     await message.answer(
@@ -175,18 +237,14 @@ async def help_command(message: Message):
 
 @DP.message(Command("rates"))
 async def rates_command(message: Message):
-    conn = db()
-    row = conn.execute("SELECT buy, sell, updated_at FROM rates WHERE id=1").fetchone()
-    conn.close()
+    row = current_rates()
     await message.answer(
-        f"Курс обмена рублей на USDT:\n\n"
-        f"Купить 1 USDT = {row['buy']} RUB\n"
-        f"Продать 1 USDT = {row['sell']} RUB\n\n"
-        f"Данные курса обновлены: {time.strftime('%d.%m.%Y %H:%M', time.localtime(row['updated_at']))}\n"
-        "Курс может меняться. Окончательный курс подтверждает оператор перед обменом.\n\n"
-        "Комиссия за вывод USDT в сети Tron — 4 USDT.\n\n"
-        "Для получения пропуска в офис и покупки USDT создайте заявку — нажмите «Обмен»."
-
+        "Курс обмена рублей на USDT:\\n\\n"
+        f"Купить 1 USDT = {row['buy']} RUB\\n"
+        f"Продать 1 USDT = {row['sell']} RUB\\n\\n"
+        "*данный курс является биржевым и меняется каждую минуту.\\n\\n"
+        "Комиссия 4$ за вывод USDT в сети Tron.\\n\\n"
+        "Для получения пропуска к нам в офис и покупки USDT, вам нужно создать заявку - нажмите на кнопку \\"Обмен\\""
     )
 
 
@@ -221,15 +279,15 @@ async def support_command(message: Message):
 @DP.message(Command("about"))
 async def about_command(message: Message):
     await message.answer(
-        "🤖 О нас\n\n"
-        "Добро пожаловать в наш бот для обмена криптовалюты!\n\n"
-        "💰 Мы занимаемся обменом криптовалют более 3 лет.\n\n"
-        "📅 Мы работаем для вас 24/7.\n\n"
-        "💵 Мы работаем только за наличные рубли.\n\n"
-        "💹 У нас вы можете купить USDT без комиссии по выгодному курсу.\n\n"
-        "Комиссия за вывод USDT в сети Tron — 3 USDT.\n\n"
-        "Наш адрес: Москва, Пресненская набережная 12, Башня Федерация. Восток, этаж 11.\n\n"
-        "Для получения пропуска в офис и покупки USDT создайте заявку через приложение — нажмите «Обмен»."
+        "🤖 О нас\\n\\n"
+        "Добро пожаловать в наш бот для обмена криптовалюты!\\n\\n"
+        "💰 Мы занимаемся обменом криптовалют более 3х лет.\\n\\n"
+        "📅 Мы работаем для вас 24/7.\\n\\n"
+        "💵 Мы работаем только за наличные рубли.\\n\\n"
+        "💹 У нас вы можете купить USDT без комиссии по самому лучшему курсу в Москве.\\n\\n"
+        "Комиссия 3$ за вывод USDT в сети Tron.\\n\\n"
+        "Наш адрес: Москва, Пресненская набережная 12, Башня Федерация. Восток, этаж 11\\n\\n"
+        "Для получения пропуска к нам в офис и покупки USDT, вам нужно создать заявку через приложение"
     )
 
 
@@ -294,10 +352,7 @@ def health():
 
 @app.get("/api/rates")
 def get_rates():
-    conn = db()
-    row = conn.execute("SELECT buy, sell, updated_at FROM rates WHERE id=1").fetchone()
-    conn.close()
-    return dict(row)
+    return current_rates()
 
 
 @app.post("/api/orders")
