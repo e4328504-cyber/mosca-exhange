@@ -92,29 +92,31 @@ tg-main-button{display:none}
 .stub-title{font-size:20px;font-weight:600;text-align:center;margin-top:50px}
 .stub-text{font-size:14px;color:rgba(255,255,255,.6);text-align:center;margin-top:10px}
 
-/* Форма обмена */
+/* Форма обмена — уменьшено и приведено ко второму фото */
 .exchange-header{width:100%;margin-top:8px}
-.exchange-title{font-size:32px;font-weight:800;line-height:1.05;margin-bottom:24px}
-.exchange-tabs{width:100%;display:flex;gap:0;margin-bottom:24px;padding:0;border:1px solid rgba(0,91,64,.55);border-radius:20px;background:rgba(0,0,0,.06);overflow:hidden}
-.exchange-tab{flex:1;min-width:0;height:52px;border:0;background:transparent;color:rgba(255,255,255,.7);font:600 16px 'Montserrat',sans-serif;cursor:pointer;white-space:nowrap}
-.exchange-tab.active{background:#174b3a;color:#fff}
+.exchange-title{font-size:24px;font-weight:800;line-height:1.05;margin-bottom:16px}
+.exchange-tabs{width:100%;display:flex;gap:0;margin-bottom:16px;padding:0;border:1px solid rgba(255,255,255,.15);border-radius:12px;background:rgba(0,0,0,.2);overflow:hidden}
+.exchange-tab{flex:1;min-width:0;height:44px;border:0;background:transparent;color:rgba(255,255,255,.7);font:600 15px 'Montserrat',sans-serif;cursor:pointer;white-space:nowrap}
+.exchange-tab.active{background:#0a4d3a;color:#fff}
+.exchange-tab:first-child{border-right:1px solid rgba(255,255,255,.15)}
 .exchange-tab:active{transform:scale(.98)}
-.exchange-sum,.exchange-data{width:100%;margin-bottom:24px}
-.exchange-sum-label,.exchange-field-label{font-size:20px;color:rgba(255,255,255,.9);margin-bottom:10px}
-.exchange-sum-input,.exchange-field-input{width:100%;height:44px;background:transparent;border:0;border-bottom:1px solid rgba(255,255,255,.3);color:#fff;font:400 16px 'Montserrat',sans-serif;padding:0 0 4px;outline:none}
-.exchange-sum-input{font-size:18px;font-weight:500}
-.exchange-sum-input::placeholder,.exchange-field-input::placeholder{color:rgba(255,255,255,.4)}
-.exchange-data-label{font-size:20px;font-weight:500;margin-bottom:12px}
-.exchange-field{width:100%;margin-bottom:16px}
-.exchange-field-label{margin-bottom:8px}
-.exchange-required{color:rgba(255,255,255,.6);font-size:16px}
-.exchange-agree{width:100%;display:flex;align-items:flex-start;gap:10px;margin-bottom:24px;cursor:pointer}
-.exchange-checkbox{width:20px;height:20px;border:1px solid rgba(255,255,255,.3);border-radius:4px;background:transparent;flex-shrink:0;margin-top:2px;position:relative}
+.exchange-sum,.exchange-data{width:100%;margin-bottom:20px}
+.exchange-sum-label{font-size:16px;color:rgba(255,255,255,.9);margin-bottom:8px}
+.exchange-sum-input{width:100%;height:36px;background:transparent;border:0;border-bottom:1px solid rgba(255,255,255,.3);color:#fff;font:400 16px 'Montserrat',sans-serif;padding:0 0 4px;outline:none}
+.exchange-sum-input::placeholder{color:rgba(255,255,255,.4)}
+.exchange-data-label{font-size:16px;font-weight:500;color:rgba(255,255,255,.9);margin-bottom:10px}
+.exchange-field{width:100%;margin-bottom:14px}
+.exchange-field-label{font-size:15px;color:rgba(255,255,255,.9);margin-bottom:6px}
+.exchange-required{color:rgba(255,255,255,.6);font-size:15px}
+.exchange-field-input{width:100%;height:36px;background:transparent;border:0;border-bottom:1px solid rgba(255,255,255,.3);color:#fff;font:400 15px 'Montserrat',sans-serif;padding:0 0 4px;outline:none}
+.exchange-field-input::placeholder{color:rgba(255,255,255,.4)}
+.exchange-agree{width:100%;display:flex;align-items:flex-start;gap:10px;margin-bottom:20px;cursor:pointer}
+.exchange-checkbox{width:18px;height:18px;border:1px solid rgba(255,255,255,.3);border-radius:50%;background:transparent;flex-shrink:0;margin-top:3px;position:relative}
 .exchange-checkbox.checked{background:#0a2e1a;border-color:#1a3d28}
-.exchange-checkbox.checked:after{content:'✓';position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);font-size:14px;font-weight:800;color:#fff}
-.exchange-agree-text{font-size:14px;color:rgba(255,255,255,.9);line-height:1.4}
+.exchange-checkbox.checked:after{content:'✓';position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);font-size:12px;font-weight:800;color:#fff}
+.exchange-agree-text{font-size:13px;color:rgba(255,255,255,.8);line-height:1.4}
 .exchange-agree-text span{color:#fff;text-decoration:underline;text-decoration-color:rgba(255,255,255,.5);text-underline-offset:3px;cursor:pointer}
-.exchange-create{width:100%;height:52px;border-radius:12px;border:1px solid rgba(255,255,255,.15);background:rgba(255,255,255,.03);color:rgba(255,255,255,.4);pointer-events:none}
+.exchange-create{width:100%;height:44px;border-radius:12px;border:1px solid rgba(255,255,255,.15);background:rgba(255,255,255,.03);color:rgba(255,255,255,.4);pointer-events:none;font-size:15px;font-weight:400}
 .exchange-create.active{background:#0a2e1a;border-color:#1a3d28;color:#fff;cursor:pointer;pointer-events:auto}
 .exchange-create.active:active{background:#0b3822;transform:scale(.98)}
 .success-content{width:100%;display:flex;flex-direction:column;align-items:center;text-align:center;gap:20px;margin-top:60px}
