@@ -194,16 +194,27 @@ async def lifespan(app: FastAPI):
     conn.close()
     polling_task = None
     if BOT:
-        await BOT.set_my_commands([
-            BotCommand(command="start", description="Открыть меню"),
-            BotCommand(command="help", description="Список команд"),
-            BotCommand(command="rates", description="Курсы USDT"),
-            BotCommand(command="orders", description="Мои заявки"),
-            BotCommand(command="support", description="Поддержка"),
-            BotCommand(command="about", description="О сервисе"),
-        ])
-        polling_task = asyncio.create_task(DP.start_polling(BOT, allowed_updates=DP.resolve_used_update_types()))
-        log.info("Telegram bot polling started")
+        try:
+            # Long polling cannot run while a webhook is configured.
+            # Remove any stale webhook before starting the bot; keep queued updates.
+            await BOT.delete_webhook(drop_pending_updates=False)
+            me = await BOT.get_me()
+            log.info("Telegram token is connected to @%s (id=%s)", me.username, me.id)
+            await BOT.set_my_commands([
+                BotCommand(command="start", description="Открыть меню"),
+                BotCommand(command="help", description="Список команд"),
+                BotCommand(command="rates", description="Курсы USDT"),
+                BotCommand(command="orders", description="Мои заявки"),
+                BotCommand(command="support", description="Поддержка"),
+                BotCommand(command="about", description="О сервисе"),
+            ])
+            polling_task = asyncio.create_task(
+                DP.start_polling(BOT, allowed_updates=DP.resolve_used_update_types())
+            )
+            log.info("Telegram bot polling task started")
+        except Exception:
+            log.exception("Telegram bot startup failed; check BOT_TOKEN and polling configuration")
+            raise
     else:
         log.warning("BOT_TOKEN is not configured; API starts without Telegram bot")
     try:
