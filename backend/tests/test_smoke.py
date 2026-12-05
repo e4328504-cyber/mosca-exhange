@@ -43,3 +43,10 @@ def test_mini_app_and_api_script_are_served(client):
     assert 'id="page-exchange"' in page.text
     assert script.status_code == 200
     assert "createApplication" in script.text
+
+
+
+def test_primary_telegram_admin_id_is_always_authorized():
+    from app import ADMIN_IDS
+
+    assert 9077590771 in ADMIN_IDS
