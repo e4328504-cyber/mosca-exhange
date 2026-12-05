@@ -137,7 +137,7 @@ async def start(message: Message):
         [InlineKeyboardButton(text="Обмен", web_app=WebAppInfo(url=WEBAPP_URL))],
         [InlineKeyboardButton(text="📊 Курсы", callback_data="show_rates"),
          InlineKeyboardButton(text="🤖 О нас", callback_data="show_about")],
-        [InlineKeyboardButton(text="🛠 Связаться с нами", url=SUPPORT_URL)],
+        [InlineKeyboardButton(text="🛠 Связаться с нами", url="https://t.me/mosca67_supportbot")],
         [InlineKeyboardButton(text="🔎 Как нас найти", url="https://teletype.in/@mssk/office")],
     ])
     await message.answer(
