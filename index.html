@@ -293,8 +293,8 @@ tg-main-button{display:none}
     <h1 class="exchange-title">ОБМЕН</h1>
 
     <div class="exchange-tabs">
-      <button class="exchange-tab active" id="tab-buy" onclick="switchTab('buy')">КУПИТЬ USDT</button>
-      <button class="exchange-tab" id="tab-sell" onclick="switchTab('sell')">ПРОДАТЬ USDT</button>
+      <button class="exchange-tab active" id="tab-buy" onclick="document.getElementById('exchange-sum-block').style.display='';switchTab('buy')">КУПИТЬ USDT</button>
+      <button class="exchange-tab" id="tab-sell" onclick="document.getElementById('exchange-sum-block').style.display='none';switchTab('sell')">ПРОДАТЬ USDT</button>
     </div>
 
     <div class="exchange-sum" id="exchange-sum-block">
@@ -521,6 +521,6 @@ if(tg){
 
 </script>
 
-<script src="./api.js"></script>
+<script src="./api.js?v=sell-hide-2"></script>
 </body>
 </html>
