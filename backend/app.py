@@ -30,7 +30,7 @@ ROOT = Path(__file__).resolve().parent.parent
 DB = os.getenv("DATABASE_PATH", str(ROOT / "mosca.sqlite3"))
 BOT_TOKEN = os.getenv("BOT_TOKEN", "").strip()
 WEBAPP_URL = os.getenv("WEBAPP_URL", "").strip()
-SUPPORT_URL = os.getenv("SUPPORT_URL", "https://t.me/Mosca67_Support").strip()
+SUPPORT_URL = os.getenv("SUPPORT_URL", "https://t.me/mosca67_supportbot").strip()
 ADMIN_IDS = {int(x) for x in os.getenv("ADMIN_IDS", "").split(",") if x.strip().isdigit()}
 ADMIN_KEY = os.getenv("ADMIN_KEY", "").strip()
 BOT = Bot(BOT_TOKEN) if BOT_TOKEN else None
@@ -127,10 +127,22 @@ async def start(message: Message):
         await message.answer("Приложение пока не настроено. Попробуйте позже или обратитесь в поддержку.")
         return
     keyboard = InlineKeyboardMarkup(inline_keyboard=[
-        [InlineKeyboardButton(text="Открыть приложение", web_app=WebAppInfo(url=WEBAPP_URL))],
-        [InlineKeyboardButton(text="Поддержка", url=SUPPORT_URL)],
+        [InlineKeyboardButton(text="Обмен", web_app=WebAppInfo(url=WEBAPP_URL))],
+        [InlineKeyboardButton(text="📊 Курсы", callback_data="show_rates"),
+         InlineKeyboardButton(text="🤖 О нас", callback_data="show_about")],
+        [InlineKeyboardButton(text="🛠 Связаться с нами", url=SUPPORT_URL)],
+        [InlineKeyboardButton(text="🔎 Как нас найти", url="https://teletype.in/@mssk/office")],
     ])
-    await message.answer("Добро пожаловать! Выберите действие:", reply_markup=keyboard)
+    await message.answer(
+        "Добро пожаловать в Mosca\n\n"
+        "📍 Москва, Пресненская набережная 12, Башня Федерация. Восток, этаж 11\n\n"
+        "📅 Мы работаем для вас 24/7. Без обеда и выходных.\n\n"
+        "💵 Мы работаем только за наличные рубли.\n\n"
+        "💹 Выгодный курс покупки и продажи USDT в Москве.\n\n"
+        "🤑 Без комиссии за покупку и продажу USDT. Комиссия за вывод в сети Tron — 3 USDT.\n\n"
+        "Для покупки USDT нажмите кнопку «Обмен».",
+        reply_markup=keyboard
+    )
 
 
 @DP.message(Command("help"))
@@ -151,8 +163,14 @@ async def rates_command(message: Message):
     row = conn.execute("SELECT buy, sell, updated_at FROM rates WHERE id=1").fetchone()
     conn.close()
     await message.answer(
-        f"Курс USDT\nПокупка: {row['buy']} RUB\nПродажа: {row['sell']} RUB\n"
-        "Итоговый курс подтверждает оператор перед обменом."
+        f"Курс обмена рублей на USDT:\n\n"
+        f"Купить 1 USDT = {row['buy']} RUB\n"
+        f"Продать 1 USDT = {row['sell']} RUB\n\n"
+        f"Данные курса обновлены: {time.strftime('%d.%m.%Y %H:%M', time.localtime(row['updated_at']))}\n"
+        "Курс может меняться. Окончательный курс подтверждает оператор перед обменом.\n\n"
+        "Комиссия за вывод USDT в сети Tron — 4 USDT.\n\n"
+        "Для получения пропуска в офис и покупки USDT создайте заявку — нажмите «Обмен»."
+
     )
 
 
@@ -177,14 +195,25 @@ async def orders_command(message: Message):
 
 @DP.message(Command("support"))
 async def support_command(message: Message):
-    await message.answer(f"Поддержка MOSCA: {SUPPORT_URL}")
+    await message.answer(
+        "Наши операторы на связи 24/7 и готовы ответить на любые ваши вопросы.\n\n"
+        "Для связи с нами напишите — @mosca67_supportbot\n\n"
+        "Для получения пропуска в офис и покупки USDT создайте заявку — нажмите «Обмен»."
+    )
 
 
 @DP.message(Command("about"))
 async def about_command(message: Message):
     await message.answer(
-        "MOSCA — сервис оформления заявок на обмен USDT.\n"
-        "Заявка передаётся оператору; бот не переводит средства и не исполняет обмен автоматически."
+        "🤖 О нас\n\n"
+        "Добро пожаловать в наш бот для обмена криптовалюты!\n\n"
+        "💰 Мы занимаемся обменом криптовалют более 3 лет.\n\n"
+        "📅 Мы работаем для вас 24/7.\n\n"
+        "💵 Мы работаем только за наличные рубли.\n\n"
+        "💹 У нас вы можете купить USDT без комиссии по выгодному курсу.\n\n"
+        "Комиссия за вывод USDT в сети Tron — 3 USDT.\n\n"
+        "Наш адрес: Москва, Пресненская набережная 12, Башня Федерация. Восток, этаж 11.\n\n"
+        "Для получения пропуска в офис и покупки USDT создайте заявку через приложение — нажмите «Обмен»."
     )
 
 
