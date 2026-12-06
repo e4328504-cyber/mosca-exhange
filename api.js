@@ -20,32 +20,10 @@ window.copySellWallet=async function(){const address=$("success-wallet")?.textCo
 window.createApplication=async function(){if(submitting)return;const d=validate(true);if(!d.valid){formMessage(!agreed?"Подтвердите согласие с правилами.":"Проверьте заполнение обязательных полей.");const bad=document.querySelector("#page-exchange .exchange-field-input.invalid")||(!d.amountText&&side==="buy"?$("exchange-sum"):null);bad?.focus({preventScroll:false});bad?.scrollIntoView({behavior:"smooth",block:"center"});return;}if(!initData){formMessage("Откройте приложение через Telegram-бота, чтобы подтвердить вашу учётную запись.");return;}
 submitting=true;validate();formMessage("");try{const p={side,last_name:d.last_name,first_name:d.first_name,middle_name:d.middle_name};if(side==="buy"){p.amount=d.amount;p.wallet=d.wallet;}const o=await request("/orders",{method:"POST",body:JSON.stringify(p)});$("success-number").textContent="Заявка №"+(o.public_id||o.id);$("success-text").textContent=o.message||"Заявка принята.";const block=$("success-wallet-block");if(o.deposit_wallet){$("success-wallet").textContent=o.deposit_wallet;block.hidden=false;}else{$("success-wallet").textContent="";block.hidden=true;}const title=document.querySelector("#page-success .success-title");if(title)title.textContent=side==="sell"?"ЗАЯВКА СОЗДАНА":"ЗАЯВКА ПРИНЯТА";if(side==="sell"){$("success-number").textContent="Номер заявки на продажу: "+(o.public_id||o.id)+"."; $("success-text").textContent="Ваш кошелёк для перевода указан выше. Необходимо перевести на него USDT (TRC-20). Минимальная сумма — 300 USDT, платежи меньшей суммы обработаны не будут. Максимальная сумма — 100 000 USDT, платежи свыше этой суммы обработаны не будут. Внимание! Если в течение 20 минут вам не пришло сообщение в Боте о зачислении, напишите в поддержку. Время жизни кошелька — 30 минут. Спустя 30 минут кошелёк будет недоступен."}window.showPage("page-success");["exchange-sum",...fields].forEach(id=>{const i=$(id);if(i){i.value="";sync(i);setFieldError(id,"");}});agreed=false;$("exchange-checkbox")?.classList.remove("checked");validate();}catch(e){formMessage(e.message||"Ошибка отправки заявки.");}finally{submitting=false;validate();}};
 async function loadRates(){try{const r=await request("/rates");if($("rates-buy"))$("rates-buy").textContent=r.buy+" RUB";if($("rates-sell"))$("rates-sell").textContent=r.sell+" RUB";}catch(_){if($("rates-buy"))$("rates-buy").textContent="Уточняйте у оператора";if($("rates-sell"))$("rates-sell").textContent="Уточняйте у оператора";}}
-async function renderOrders(){
+function renderOrders(){
 const p=$("page-orders"),o=p?.querySelector(".stub-text");if(!p||!o)return;
-o.className="orders-list";o.textContent="Загружаем…";
-try{
-const list=await request("/orders");o.replaceChildren();
-if(!list.length){o.className="stub-text";o.textContent="У вас пока нет заявок.";return;}
-const grouped=new Map();
-list.sort((a,b)=>b.created_at-a.created_at).forEach(x=>{const date=new Date(x.created_at*1000);const key=date.toLocaleDateString("ru-RU",{year:"numeric",month:"2-digit",day:"2-digit"});if(!grouped.has(key))grouped.set(key,{date,items:[]});grouped.get(key).items.push(x);});
-for(const group of grouped.values()){
-const heading=document.createElement("div");heading.className="orders-date";heading.textContent=group.date.toLocaleDateString("ru-RU",{weekday:"long",day:"numeric",month:"long"});o.append(heading);
-for(const x of group.items){
-const item=document.createElement("article");item.className="order-card";
-const icon=document.createElement("div");icon.className="order-icon";
-icon.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3.8h7l4 4v12.4H7z"/><path d="M14 3.8v4h4M9.5 12h6M9.5 15.5h6"/></svg>';
-const body=document.createElement("div");body.className="order-card-body";
-const status=document.createElement("strong");status.className="order-status";
-const sideName=x.side==="sell"?"продажу":"покупку";
-const statusText={new:"в обработке",processing:"в обработке",completed:"выполнена",cancelled:"отклонена"}[x.status]||"принята";
-status.textContent=x.status==="cancelled"?"Заявка отклонена":x.status==="completed"?"Заявка выполнена":"Заявка на "+sideName+" "+statusText;
-const number=document.createElement("div");number.className="order-number";number.textContent="Номер заявки: "+(x.public_id||x.id);
-body.append(status,number);
-if(x.side==="sell"&&x.wallet){const wallet=document.createElement("div");wallet.className="order-wallet";wallet.textContent="Адрес кошелька: "+x.wallet;body.append(wallet);}
-item.append(icon,body);o.append(item);
-}
-}
-}catch(e){o.className="stub-text";o.textContent=e.message;}
+o.className="stub-text";
+o.textContent="Пока нет заявок.";
 }
 const original=window.showPage;window.showPage=function(id){original(id);if(id==="page-orders")renderOrders();if(id==="page-rates")loadRates();if(id==="page-exchange")validate();};
 [ "exchange-sum",...fields].forEach(id=>{const i=$(id);if(!i)return;i.addEventListener("input",()=>{sync(i);setFieldError(id,"");formMessage("");validate();});i.addEventListener("focus",()=>setTimeout(()=>{if(document.activeElement===i)i.scrollIntoView({behavior:"smooth",block:"center"});},220));i.addEventListener("blur",()=>sync(i));sync(i);});
