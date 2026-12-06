@@ -40,9 +40,12 @@ DP = Dispatcher()
 
 TRON_RE = re.compile(r"^T[1-9A-HJ-NP-Za-km-z]{33}$")
 
-# CoinGecko USDT/RUB market reference; refresh at most once per minute.
-# The supplied 89/87 example defines a +/- 1 RUB desk spread around spot.
-MARKET_RATE_URL = "https://api.coingecko.com/api/v3/simple/price?ids=tether&vs_currencies=rub"
+# USDT/RUB market reference with automatic provider fallback.
+# CoinPaprika free endpoint requires no API key; CoinGecko is the secondary source.
+MARKET_RATE_SOURCES = (
+    ("CoinPaprika", "https://api.coinpaprika.com/v1/tickers/usdt-tether?quotes=RUB"),
+    ("CoinGecko", "https://api.coingecko.com/api/v3/simple/price?ids=tether&vs_currencies=rub"),
+)
 _market_rate_cache = {"checked_at": 0, "spot": None}
 
 
@@ -50,27 +53,35 @@ def refresh_market_rates(force: bool = False):
     now = time.time()
     if not force and now - _market_rate_cache["checked_at"] < 60:
         return
-    headers = {"User-Agent": "MOSCA-Exchange/1.0", "Accept": "application/json"}
-    coingecko_key = os.getenv("COINGECKO_API_KEY", "").strip()
-    if coingecko_key:
-        headers["x-cg-demo-api-key"] = coingecko_key
-    request = urllib.request.Request(MARKET_RATE_URL, headers=headers)
-    try:
-        with urllib.request.urlopen(request, timeout=8) as response:
-            payload = json.loads(response.read().decode("utf-8"))
-        spot = float(payload["tether"]["rub"])
-        if not (0 < spot < 100000):
-            raise ValueError("Invalid USDT/RUB market quote")
-        buy, sell = f"{spot + 1:.2f}", f"{max(0.01, spot - 1):.2f}"
-        conn = db()
-        conn.execute("UPDATE rates SET buy=?, sell=?, updated_at=? WHERE id=1", (buy, sell, int(now)))
-        conn.commit()
-        conn.close()
-        _market_rate_cache.update({"checked_at": now, "spot": spot})
-        log.info("USDT/RUB market reference refreshed: spot=%s buy=%s sell=%s", spot, buy, sell)
-    except (OSError, ValueError, KeyError, TypeError, json.JSONDecodeError, urllib.error.URLError):
-        log.exception("USDT/RUB market refresh failed; retaining last saved rates")
-        _market_rate_cache["checked_at"] = now
+    last_error = None
+    for source_name, source_url in MARKET_RATE_SOURCES:
+        headers = {"User-Agent": "MOSCA-Exchange/1.0", "Accept": "application/json"}
+        coingecko_key = os.getenv("COINGECKO_API_KEY", "").strip()
+        if source_name == "CoinGecko" and coingecko_key:
+            headers["x-cg-demo-api-key"] = coingecko_key
+        try:
+            request = urllib.request.Request(source_url, headers=headers)
+            with urllib.request.urlopen(request, timeout=8) as response:
+                payload = json.loads(response.read().decode("utf-8"))
+            if source_name == "CoinPaprika":
+                spot = float(payload["quotes"]["RUB"]["price"])
+            else:
+                spot = float(payload["tether"]["rub"])
+            if not (0 < spot < 100000):
+                raise ValueError("Invalid USDT/RUB market quote")
+            buy, sell = f"{spot + 1:.2f}", f"{max(0.01, spot - 1):.2f}"
+            conn = db()
+            conn.execute("UPDATE rates SET buy=?, sell=?, updated_at=? WHERE id=1", (buy, sell, int(now)))
+            conn.commit()
+            conn.close()
+            _market_rate_cache.update({"checked_at": now, "spot": spot})
+            log.info("USDT/RUB market reference refreshed via %s: spot=%s buy=%s sell=%s", source_name, spot, buy, sell)
+            return
+        except (OSError, ValueError, KeyError, TypeError, json.JSONDecodeError, urllib.error.URLError) as exc:
+            last_error = exc
+            log.warning("USDT/RUB source %s failed: %s", source_name, exc)
+    log.error("All USDT/RUB market sources failed; retaining last saved rates: %s", last_error)
+    _market_rate_cache["checked_at"] = now
 
 
 def current_rates():
@@ -464,8 +475,14 @@ async def create_order(payload: OrderIn, x_telegram_init_data: str = Header(defa
     # without Telegram identity so the customer can still receive a reserved
     # deposit address. These guest orders are stored with tg_id=0 and remain
     # visible to admins; Telegram notifications/history are unavailable.
-    if payload.side == "sell" and not BOT_TOKEN:
-        user = {"id": 0, "username": ""}
+    if payload.side == "sell":
+        # A sale request must not be lost because Telegram initData is absent,
+        # expired, or signed with a token that has just been rotated.
+        try:
+            user = current_user(x_telegram_init_data) if x_telegram_init_data else {"id": 0, "username": ""}
+        except HTTPException as exc:
+            log.warning("Accepting sale request without Telegram identity: %s", exc.detail)
+            user = {"id": 0, "username": ""}
     else:
         user = current_user(x_telegram_init_data)
     if payload.side == "buy" and (payload.amount <= 0 or not payload.wallet or not TRON_RE.fullmatch(payload.wallet)):
