@@ -1,6 +1,6 @@
 (function () {
 "use strict";
-const API=window.MOSCA_API_BASE||"/api",tg=window.Telegram&&window.Telegram.WebApp,initData=tg?tg.initData:"";
+const API=window.MOSCA_API_BASE||"https://mosca-telegram-api.onrender.com/api",tg=window.Telegram&&window.Telegram.WebApp,initData=tg?tg.initData:"";
 const $=id=>document.getElementById(id),fields=["exchange-lname","exchange-fname","exchange-pname","exchange-wallet"];
 let side="buy",agreed=false,submitting=false;
 async function request(path,options={}){const headers={"Content-Type":"application/json","X-Telegram-Init-Data":initData,...(options.headers||{})};let r;try{r=await fetch(API+path,{...options,headers});}catch(e){throw new Error("Нет связи с сервером обмена. Проверьте подключение и попробуйте ещё раз.");}const raw=await r.text();let d={};try{d=raw?JSON.parse(raw):{};}catch(_){}if(!r.ok)throw new Error(d.detail||("Ошибка сервера ("+r.status+"). "+(raw&&!raw.startsWith("<")?raw.slice(0,180):"Проверьте, что сервер обмена обновлён.")));return d;}
