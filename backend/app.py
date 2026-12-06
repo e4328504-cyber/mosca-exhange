@@ -470,6 +470,13 @@ async def create_order(payload: OrderIn, x_telegram_init_data: str = Header(defa
     try:
         conn.execute("BEGIN IMMEDIATE")
         if payload.side == "sell":
+            # A deposit address is promised for 30 minutes in the Mini App.
+            # Release expired reservations before selecting the next address.
+            now = int(time.time())
+            conn.execute(
+                "DELETE FROM sell_wallet_reservations WHERE reserved_at <= ?",
+                (now - 30 * 60,),
+            )
             configured = configured_sell_wallets()
             if not configured:
                 raise HTTPException(503, "Добавьте TRC-20 адреса в backend/sell_wallets.txt")
