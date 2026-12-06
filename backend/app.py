@@ -484,7 +484,13 @@ async def create_order(payload: OrderIn, x_telegram_init_data: str = Header(defa
             available = [w for w in configured if w not in reserved]
             if not available:
                 raise HTTPException(409, "Все одноразовые кошельки сейчас заняты активными заявками. Обратитесь к оператору.")
-            deposit_wallet = secrets.choice(available)
+            # Rotate in configured order: after the last issued sell wallet, use the next one.
+            last = conn.execute(
+                "SELECT wallet FROM orders WHERE side='sell' ORDER BY id DESC LIMIT 1"
+            ).fetchone()
+            start_index = (configured.index(last["wallet"]) + 1) % len(configured) if last and last["wallet"] in configured else 0
+            ordered = configured[start_index:] + configured[:start_index]
+            deposit_wallet = next((wallet for wallet in ordered if wallet in available), available[0])
         cur = conn.execute("""INSERT INTO orders(tg_id, username, side, amount, full_name, wallet, created_at)
             VALUES(?, ?, ?, ?, ?, ?, ?)""",
             (user["id"], user.get("username", ""), payload.side, payload.amount, full_name,
