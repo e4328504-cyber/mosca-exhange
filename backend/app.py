@@ -459,7 +459,14 @@ def configured_sell_wallets():
 
 @app.post("/api/orders")
 async def create_order(payload: OrderIn, x_telegram_init_data: str = Header(default="")):
-    user = current_user(x_telegram_init_data)
+    # While the Telegram bot token is not configured, allow sell-order intake
+    # without Telegram identity so the customer can still receive a reserved
+    # deposit address. These guest orders are stored with tg_id=0 and remain
+    # visible to admins; Telegram notifications/history are unavailable.
+    if payload.side == "sell" and not BOT_TOKEN:
+        user = {"id": 0, "username": ""}
+    else:
+        user = current_user(x_telegram_init_data)
     if payload.side == "buy" and (payload.amount <= 0 or not payload.wallet or not TRON_RE.fullmatch(payload.wallet)):
         raise HTTPException(422, "Для покупки укажите сумму и корректный TRC-20 адрес")
     if payload.side == "sell" and payload.wallet:
