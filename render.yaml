@@ -11,6 +11,8 @@ services:
     envVars:
       - key: BOT_TOKEN
         sync: false
+      - key: COINGECKO_API_KEY
+        sync: false
       - key: WEBAPP_URL
         value: https://mosca-telegram-api.onrender.com
       - key: SUPPORT_URL
