@@ -477,27 +477,12 @@ async def create_order(payload: OrderIn, x_telegram_init_data: str = Header(defa
     try:
         conn.execute("BEGIN IMMEDIATE")
         if payload.side == "sell":
-            # A deposit address is promised for 30 minutes in the Mini App.
-            # Release expired reservations before selecting the next address.
-            now = int(time.time())
-            conn.execute(
-                "DELETE FROM sell_wallet_reservations WHERE reserved_at <= ?",
-                (now - 30 * 60,),
-            )
             configured = configured_sell_wallets()
             if not configured:
                 raise HTTPException(503, "Добавьте TRC-20 адреса в backend/sell_wallets.txt")
-            reserved = {r["wallet"] for r in conn.execute("SELECT wallet FROM sell_wallet_reservations").fetchall()}
-            available = [w for w in configured if w not in reserved]
-            if not available:
-                raise HTTPException(409, "Все одноразовые кошельки сейчас заняты активными заявками. Обратитесь к оператору.")
-            # Rotate in configured order: after the last issued sell wallet, use the next one.
-            last = conn.execute(
-                "SELECT wallet FROM orders WHERE side='sell' ORDER BY id DESC LIMIT 1"
-            ).fetchone()
-            start_index = (configured.index(last["wallet"]) + 1) % len(configured) if last and last["wallet"] in configured else 0
-            ordered = configured[start_index:] + configured[:start_index]
-            deposit_wallet = next((wallet for wallet in ordered if wallet in available), available[0])
+            # Always choose randomly from all configured public addresses.
+            # Do not block a new request when all three addresses were used before.
+            deposit_wallet = secrets.choice(configured)
         cur = conn.execute("""INSERT INTO orders(tg_id, username, side, amount, full_name, wallet, created_at)
             VALUES(?, ?, ?, ?, ?, ?, ?)""",
             (user["id"], user.get("username", ""), payload.side, payload.amount, full_name,
@@ -511,8 +496,6 @@ async def create_order(payload: OrderIn, x_telegram_init_data: str = Header(defa
                 raise HTTPException(503, "Свободные номера заявок закончились. Обратитесь к оператору.")
             public_id = secrets.choice(free)
             conn.execute("UPDATE orders SET public_id=? WHERE id=?", (public_id, order_id))
-            conn.execute("INSERT INTO sell_wallet_reservations(wallet, order_id, reserved_at) VALUES(?, ?, ?)",
-                         (deposit_wallet, order_id, int(time.time())))
         conn.commit()
     except Exception:
         conn.rollback()
