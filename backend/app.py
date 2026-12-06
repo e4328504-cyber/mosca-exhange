@@ -50,10 +50,11 @@ def refresh_market_rates(force: bool = False):
     now = time.time()
     if not force and now - _market_rate_cache["checked_at"] < 60:
         return
-    request = urllib.request.Request(
-        MARKET_RATE_URL,
-        headers={"User-Agent": "MOSCA-Exchange/1.0", "Accept": "application/json"},
-    )
+    headers = {"User-Agent": "MOSCA-Exchange/1.0", "Accept": "application/json"}
+    coingecko_key = os.getenv("COINGECKO_API_KEY", "").strip()
+    if coingecko_key:
+        headers["x-cg-demo-api-key"] = coingecko_key
+    request = urllib.request.Request(MARKET_RATE_URL, headers=headers)
     try:
         with urllib.request.urlopen(request, timeout=8) as response:
             payload = json.loads(response.read().decode("utf-8"))
