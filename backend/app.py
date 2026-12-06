@@ -506,7 +506,7 @@ async def create_order(payload: OrderIn, x_telegram_init_data: str = Header(defa
         public_id = order_id
         if payload.side == "sell":
             used = {r["public_id"] for r in conn.execute("SELECT public_id FROM orders WHERE public_id IS NOT NULL").fetchall()}
-            free = [n for n in range(9200, 1000000) if n not in used]
+            free = [n for n in range(8637, 9369) if n not in used]
             if not free:
                 raise HTTPException(503, "Свободные номера заявок закончились. Обратитесь к оператору.")
             public_id = secrets.choice(free)
