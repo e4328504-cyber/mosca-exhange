@@ -120,12 +120,12 @@ tg-main-button{display:none}
 .exchange-create{width:100%;height:52px;border-radius:12px;border:1px solid rgba(255,255,255,.15);background:rgba(255,255,255,.03);color:rgba(255,255,255,.4);pointer-events:none;font-size:15px;font-weight:400}
 .exchange-create.active{background:#0a2e1a;border-color:#1a3d28;color:#fff;cursor:pointer;pointer-events:auto}
 .exchange-create.active:active{background:#0b3822;transform:scale(.98)}
-.success-content{width:100%;display:flex;flex-direction:column;align-items:center;text-align:center;gap:20px;margin-top:60px}
+.success-content{width:100%;display:flex;flex-direction:column;align-items:stretch;text-align:left;gap:16px;margin-top:40px}
 .success-badge{width:88px;height:88px;border:2px solid #00ff88;border-radius:50%;display:flex;align-items:center;justify-content:center}
 .success-check{font-size:40px;color:#00ff88}
-.success-title{font-size:28px;font-weight:800;line-height:1.1}
-.success-number{font-size:17px;font-weight:600;color:rgba(255,255,255,.9);margin:6px 0 18px}
-.success-text{font-size:15px;color:rgba(255,255,255,.85);line-height:1.55;width:100%;padding:0 24px}
+.success-title{font-size:28px;font-weight:800;line-height:1.1;text-align:left}
+.success-number{font-size:17px;font-weight:600;color:rgba(255,255,255,.9);margin:0;text-align:left}
+.success-text{font-size:15px;color:rgba(255,255,255,.85);line-height:1.55;width:100%;padding:0;text-align:left;white-space:normal}.success-text p{margin:0 0 14px}.success-text p:last-child{margin-bottom:0}
 .success-text b{color:#fff;font-weight:700}
 .success-back{width:100%;max-width:340px;height:52px;border-radius:12px;border:1px solid rgba(255,255,255,.15);background:rgba(255,255,255,.03);margin-top:32px}
 
@@ -356,15 +356,14 @@ tg-main-button{display:none}
 <!-- Успешное создание заявки -->
 <div class="container" id="page-success">
   <div class="success-content">
-    <div class="success-badge"><div class="success-check">✓</div></div>
-    <div class="success-title">ЗАЯВКА СОЗДАНА</div>
-    <div class="success-number" id="success-number">Номер заявки на покупку 7249.</div>
-    <div class="success-text" id="success-text"></div>
+    <div class="success-title">Заявка создана</div>
+    <div class="success-number" id="success-number">Номер заявки на продажу: 8029.</div>
     <div id="success-wallet-block" hidden style="width:100%;padding:0 20px;text-align:left">
-      <div style="font-size:13px;color:rgba(255,255,255,.7);margin-bottom:8px">ОДНОРАЗОВЫЙ КОШЕЛЁК ДЛЯ ПЕРЕВОДА USDT (TRC-20)</div>
+      <div style="font-size:15px;color:#fff;margin-bottom:8px">Адрес кошелька:</div>
       <div id="success-wallet" style="font-size:14px;line-height:1.5;overflow-wrap:anywhere;user-select:text;margin-bottom:12px"></div>
       <button type="button" class="success-back" style="margin:0 auto 12px" onclick="copySellWallet()">Копировать адрес кошелька</button>
     </div>
+    <div class="success-text" id="success-text"></div>
     <button class="success-back" onclick="showPage('page-main')">Перейти на главный экран</button>
   </div>
 </div>
