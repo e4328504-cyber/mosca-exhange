@@ -244,6 +244,28 @@ tg-main-button{display:none}
 
 #page-exchange .exchange-field[hidden],#page-success #success-wallet-block[hidden]{display:none!important}
 
+/* Продажа: компактный экран подтверждения по референсу */
+#page-success.sell-success{padding-top:10px;padding-bottom:20px}
+#page-success.sell-success .success-content{margin-top:0;gap:12px}
+#page-success.sell-success .success-badge{width:58px;height:58px;border-width:2px}
+#page-success.sell-success .success-check{font-size:29px}
+#page-success.sell-success .success-title{font-size:20px;line-height:1.15;text-align:center}
+#page-success.sell-success .success-number{font-size:15px;line-height:1.35;font-weight:500}
+#page-success.sell-success #success-wallet-block{padding:0!important}
+#page-success.sell-success #success-wallet-block>div{font-size:14px!important;line-height:1.4}
+#page-success.sell-success #success-wallet{font-size:14px!important;line-height:1.4!important;overflow-wrap:anywhere}
+#page-success.sell-success .success-text{font-size:14px;line-height:1.35}
+#page-success.sell-success .success-text p{margin-bottom:10px}
+#page-success.sell-success .success-text .sell-warning{font-size:13px;line-height:1.3;margin-top:22px}
+#page-success.sell-success .success-text .sell-warning p{margin-bottom:12px}
+#page-success.sell-success .success-back{height:48px;min-height:48px;font-size:14px;margin-top:0}
+#page-success.sell-success .success-back:first-of-type{margin-top:28px!important}
+@media(max-height:740px){
+ #page-success.sell-success .success-content{gap:9px}
+ #page-success.sell-success .success-text .sell-warning{margin-top:12px}
+ #page-success.sell-success .success-back:first-of-type{margin-top:12px!important}
+}
+
 /* История заявок пользователя */
 #page-orders .stub-title{margin:34px 0 22px;text-align:left;font-size:23px;font-weight:700}
 #page-orders .orders-list{width:100%;margin:0;text-align:left;color:#fff}
