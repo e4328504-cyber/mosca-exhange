@@ -121,6 +121,10 @@ tg-main-button{display:none}
 .exchange-create.active{background:#0a2e1a;border-color:#1a3d28;color:#fff;cursor:pointer;pointer-events:auto}
 .exchange-create.active:active{background:#0b3822;transform:scale(.98)}
 .success-content{width:100%;display:flex;flex-direction:column;align-items:stretch;text-align:left;gap:16px;margin-top:40px}
+#page-success .success-content,#page-success .success-content>.success-title,#page-success .success-content>.success-number,#page-success .success-content>#success-wallet-block,#page-success .success-content>.success-text{ text-align:left!important; }
+#page-success .success-text>p{ text-align:left!important; }
+#page-success .success-text>.sell-warning{ display:block;width:100%;text-align:center!important;color:#ffd700!important; }
+#page-success .success-text>.sell-warning>p{ text-align:center!important;color:#ffd700!important; }
 .success-badge{width:88px;height:88px;border:2px solid #00ff88;border-radius:50%;display:flex;align-items:center;justify-content:center}
 .success-check{font-size:40px;color:#00ff88}
 .success-title{font-size:28px;font-weight:800;line-height:1.1;text-align:left}
@@ -532,6 +536,6 @@ if(tg){
 
 </script>
 
-<script src="./api.js?v=sell-warning-yellow-center-3"></script>
+<script src="./api.js?v=sell-warning-yellow-center-4"></script>
 </body>
 </html>
