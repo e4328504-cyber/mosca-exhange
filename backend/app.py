@@ -403,8 +403,9 @@ async def lifespan(app: FastAPI):
             )
             log.info("Telegram bot polling task started")
         except Exception:
-            log.exception("Telegram bot startup failed; check BOT_TOKEN and polling configuration")
-            raise
+            # Keep the HTTP API available even if Telegram polling cannot start.
+            # The bot can be repaired/restarted without taking down Mini App requests.
+            log.exception("Telegram bot startup failed; HTTP API will remain available")
     else:
         log.warning("BOT_TOKEN is not configured; API starts without Telegram bot")
     try:
@@ -425,7 +426,9 @@ async def lifespan(app: FastAPI):
 app = FastAPI(title="MOSCA Exchange API", version="1.0.0", lifespan=lifespan)
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=[WEBAPP_URL] if WEBAPP_URL else [],
+    # The API is public-facing; write endpoints independently verify Telegram initData.
+    # Wildcard avoids Mini App origin mismatches between Telegram clients and Render URLs.
+    allow_origins=["*"],
     allow_credentials=False,
     allow_methods=["GET", "POST", "PATCH", "OPTIONS"],
     allow_headers=["Content-Type", "X-Telegram-Init-Data", "X-Admin-Key"],
