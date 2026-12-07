@@ -134,7 +134,7 @@ tg-main-button{display:none}
 #page-success .success-text>.sell-warning>p{ text-align:center!important; }
 #page-success .success-text>.sell-warning,
 #page-success .success-text>.sell-warning>p{ color:#ffd700!important; }.success-badge{width:68px;height:68px;border:2px solid #00ff88;border-radius:50%;display:flex;align-items:center;justify-content:center;margin:0 auto}
-.success-check{font-family:Arial,sans-serif;font-size:30px;font-weight:400;line-height:1;color:#00ff88;transform:scaleX(1.05) scaleY(.88)}
+.success-check-icon{display:block;width:30px;height:30px;fill:none;stroke:#00ff88;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
 .success-title{font-size:28px;font-weight:800;line-height:1.1;text-align:left}
 .success-number{font-size:17px;font-weight:600;color:rgba(255,255,255,.9);margin:0;text-align:left}
 .success-text{font-size:15px;color:rgba(255,255,255,.85);line-height:1.55;width:100%;padding:0;text-align:left;white-space:normal}.success-text p{margin:0 0 14px}.success-text p:last-child{margin-bottom:0}.success-text .sell-warning{color:#ffd700;text-align:center;width:100%;margin-top:4px}.success-text .sell-warning p{text-align:center;color:#ffd700}
@@ -248,6 +248,7 @@ tg-main-button{display:none}
 #page-success.sell-success{padding-top:10px;padding-bottom:20px}
 #page-success.sell-success .success-content{margin-top:0;gap:12px}
 #page-success.sell-success .success-badge{width:58px;height:58px;border-width:2px}
+#page-success.sell-success .success-badge + .success-title{margin-top:12px}
 #page-success.sell-success .success-check{font-size:29px}
 #page-success.sell-success .success-title{font-size:20px;line-height:1.15;text-align:center}
 #page-success.sell-success .success-number{font-size:15px;line-height:1.35;font-weight:500}
@@ -390,7 +391,7 @@ tg-main-button{display:none}
 <!-- Успешное создание заявки -->
 <div class="container" id="page-success">
   <div class="success-content">
-    <div class="success-badge" aria-label="Успешно"><div class="success-check">✓</div></div>
+    <div class="success-badge" aria-label="Успешно"><svg class="success-check-icon" viewBox="0 0 30 30" aria-hidden="true"><path d="M4.5 15.5 11.5 22 25.5 7.5"/></svg></div>
     <div class="success-title">Заявка создана</div>
     <div class="success-number" id="success-number">Номер заявки на продажу: 8029.</div>
     <div id="success-wallet-block" hidden style="width:100%;padding:0 20px;text-align:left">
