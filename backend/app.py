@@ -40,48 +40,56 @@ DP = Dispatcher()
 
 TRON_RE = re.compile(r"^T[1-9A-HJ-NP-Za-km-z]{33}$")
 
-# USDT/RUB market reference with automatic provider fallback.
-# CoinPaprika free endpoint requires no API key; CoinGecko is the secondary source.
-MARKET_RATE_SOURCES = (
-    ("CoinPaprika", "https://api.coinpaprika.com/v1/tickers/usdt-tether?quotes=RUB"),
-    ("CoinGecko", "https://api.coingecko.com/api/v3/simple/price?ids=tether&vs_currencies=rub"),
-)
-_market_rate_cache = {"checked_at": 0, "spot": None}
+# Live USDT/RUB reference from Rapira, calibrated to MOSCA's target spread.
+RAPIRA_RATES_URL = "https://api.rapira.net/open/market/rates"
+RATE_REFRESH_SECONDS = 60
+RATE_PRICE_OFFSET = float(os.getenv("RATE_PRICE_OFFSET", "0.30"))
+RATE_SPREAD = float(os.getenv("RATE_SPREAD", "0.50"))
+_market_rate_cache = {"checked_at": 0, "mid": None}
 
 
 def refresh_market_rates(force: bool = False):
     now = time.time()
-    if not force and now - _market_rate_cache["checked_at"] < 60:
+    if not force and now - _market_rate_cache["checked_at"] < RATE_REFRESH_SECONDS:
         return
-    last_error = None
-    for source_name, source_url in MARKET_RATE_SOURCES:
-        headers = {"User-Agent": "MOSCA-Exchange/1.0", "Accept": "application/json"}
-        coingecko_key = os.getenv("COINGECKO_API_KEY", "").strip()
-        if source_name == "CoinGecko" and coingecko_key:
-            headers["x-cg-demo-api-key"] = coingecko_key
-        try:
-            request = urllib.request.Request(source_url, headers=headers)
-            with urllib.request.urlopen(request, timeout=8) as response:
-                payload = json.loads(response.read().decode("utf-8"))
-            if source_name == "CoinPaprika":
-                spot = float(payload["quotes"]["RUB"]["price"])
-            else:
-                spot = float(payload["tether"]["rub"])
-            if not (0 < spot < 100000):
-                raise ValueError("Invalid USDT/RUB market quote")
-            buy, sell = f"{spot + 1:.2f}", f"{max(0.01, spot - 1):.2f}"
-            conn = db()
-            conn.execute("UPDATE rates SET buy=?, sell=?, updated_at=? WHERE id=1", (buy, sell, int(now)))
-            conn.commit()
-            conn.close()
-            _market_rate_cache.update({"checked_at": now, "spot": spot})
-            log.info("USDT/RUB market reference refreshed via %s: spot=%s buy=%s sell=%s", source_name, spot, buy, sell)
-            return
-        except (OSError, ValueError, KeyError, TypeError, json.JSONDecodeError, urllib.error.URLError) as exc:
-            last_error = exc
-            log.warning("USDT/RUB source %s failed: %s", source_name, exc)
-    log.error("All USDT/RUB market sources failed; retaining last saved rates: %s", last_error)
-    _market_rate_cache["checked_at"] = now
+    try:
+        request = urllib.request.Request(
+            RAPIRA_RATES_URL,
+            headers={"User-Agent": "MOSCA-Exchange/1.0", "Accept": "application/json"},
+        )
+        with urllib.request.urlopen(request, timeout=8) as response:
+            payload = json.loads(response.read().decode("utf-8"))
+        if payload.get("code") != 0 or payload.get("message") != "SUCCESS":
+            raise ValueError("Rapira returned an unsuccessful market response")
+        market = next(
+            (item for item in payload.get("data", []) if item.get("symbol") == "USDT/RUB"),
+            None,
+        )
+        if not market:
+            raise ValueError("Rapira response does not contain USDT/RUB")
+        ask = float(market["askPrice"])
+        bid = float(market["bidPrice"])
+        if not (0 < bid <= ask < 100000):
+            raise ValueError("Invalid Rapira USDT/RUB bid/ask")
+        market_mid = (ask + bid) / 2
+        calibrated_mid = market_mid + RATE_PRICE_OFFSET
+        buy = f"{calibrated_mid + RATE_SPREAD:.2f}"
+        sell = f"{max(0.01, calibrated_mid - RATE_SPREAD):.2f}"
+        conn = db()
+        conn.execute(
+            "UPDATE rates SET buy=?, sell=?, updated_at=? WHERE id=1",
+            (buy, sell, int(now)),
+        )
+        conn.commit()
+        conn.close()
+        _market_rate_cache.update({"checked_at": now, "mid": market_mid})
+        log.info(
+            "USDT/RUB refreshed via Rapira: bid=%s ask=%s mid=%s offset=%s spread=%s buy=%s sell=%s",
+            bid, ask, market_mid, RATE_PRICE_OFFSET, RATE_SPREAD, buy, sell,
+        )
+    except (OSError, ValueError, KeyError, TypeError, json.JSONDecodeError, urllib.error.URLError) as exc:
+        log.error("Rapira USDT/RUB refresh failed; retaining last saved rates: %s", exc)
+        _market_rate_cache["checked_at"] = now
 
 
 def current_rates():
