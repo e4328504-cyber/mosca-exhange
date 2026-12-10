@@ -214,7 +214,7 @@ async def start(message: Message):
         [InlineKeyboardButton(text="🔎 Как нас найти", callback_data="show_location")],
     ])
     await message.answer(
-        "Добро пожаловать в Mosca\n\n"
+        "Добро пожаловать в Mosca!\n\n"
         "📍 Москва, Пресненская набережная 12, Башня Федерация. Восток, этаж 11\n\n"
         "📅 Мы работаем для вас 24/7. Без обеда и выходных.\n\n"
         "💵 Мы работаем только за наличные рубли.\n\n"
@@ -227,7 +227,7 @@ async def start(message: Message):
 
 @DP.callback_query(lambda query: query.data == "show_exchange_unavailable")
 async def exchange_unavailable_callback(query: CallbackQuery):
-    await query.message.answer("Приложение обмена временно не настроено. Напишите @mosca670_supportbot.")
+    await query.message.answer("Приложение обмена временно не настроено. Напишите @Mosca67_supportbot.")
     await query.answer()
 
 
@@ -272,7 +272,7 @@ async def aml_callback(query: CallbackQuery):
 async def support_callback(query: CallbackQuery):
     await query.message.answer(
         "Наши операторы на связи 24/7 и готовы ответить на любые ваши вопросы.\n\n"
-        "Для связи с нами напишите  - @mosca670_supportbot\n\n"
+        "Для связи с нами напишите  - @Mosca67_supportbot\n\n"
         "Для получения пропуска к нам в офис и покупки USDT, вам нужно создать заявку - нажмите на кнопку \"Обмен\""
     )
     await query.answer()
@@ -377,7 +377,7 @@ async def orders_command(message: Message):
 async def support_command(message: Message):
     await message.answer(
         "Наши операторы на связи 24/7 и готовы ответить на любые ваши вопросы.\n\n"
-        "Для связи с нами напишите  - @mosca670_supportbot\n\n"
+        "Для связи с нами напишите  - @Mosca67_supportbot\n\n"
         "Для получения пропуска к нам в офис и покупки USDT, вам нужно создать заявку - нажмите на кнопку \"Обмен\""
     )
 
@@ -409,6 +409,9 @@ async def lifespan(app: FastAPI):
             await BOT.delete_webhook(drop_pending_updates=False)
             me = await BOT.get_me()
             log.info("Telegram token is connected to @%s (id=%s)", me.username, me.id)
+            await BOT.set_my_short_description(
+                "Добро пожаловать бот криптобиржи Mosca! Поддержка 24/7: @Mosca67_supportbot"
+            )
             await BOT.set_my_commands([
                 BotCommand(command="start", description="Открыть меню"),
                 BotCommand(command="help", description="Список команд"),
