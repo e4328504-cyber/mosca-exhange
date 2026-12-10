@@ -408,6 +408,7 @@ async def lifespan(app: FastAPI):
             # and never start a competing getUpdates long-polling consumer.
             me = await BOT.get_me()
             log.info("Telegram token is connected to @%s (id=%s)", me.username, me.id)
+            await BOT.set_my_name("Mosca | Обмен USDT")
             await BOT.set_my_description(
                 "Добро пожаловать бот криптобиржи Mosca!\n\nПоддержка 24/7:\n@Mosca67_supportbot"
             )
