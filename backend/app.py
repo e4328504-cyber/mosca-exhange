@@ -401,47 +401,24 @@ async def about_command(message: Message):
 async def lifespan(app: FastAPI):
     conn = db()
     conn.close()
-    polling_task = None
     if BOT:
         try:
-            # Long polling cannot run while a webhook is configured.
-            # Remove any stale webhook before starting the bot; keep queued updates.
-            await BOT.delete_webhook(drop_pending_updates=False)
+            # The Telegram bot is managed by the external bot creator.
+            # This service only provides the Mini App/API: never delete its webhook
+            # and never start a competing getUpdates long-polling consumer.
             me = await BOT.get_me()
             log.info("Telegram token is connected to @%s (id=%s)", me.username, me.id)
             await BOT.set_my_short_description(
                 "Добро пожаловать бот криптобиржи Mosca! Поддержка 24/7: @Mosca67_supportbot"
             )
-            await BOT.set_my_commands([
-                BotCommand(command="start", description="Открыть меню"),
-                BotCommand(command="help", description="Список команд"),
-                BotCommand(command="rates", description="Курсы USDT"),
-                BotCommand(command="orders", description="Мои заявки"),
-                BotCommand(command="support", description="Поддержка"),
-                BotCommand(command="about", description="О сервисе"),
-                BotCommand(command="admin", description="Панель администратора"),
-            ])
-            polling_task = asyncio.create_task(
-                DP.start_polling(BOT, allowed_updates=DP.resolve_used_update_types())
-            )
-            log.info("Telegram bot polling task started")
         except Exception:
-            # Keep the HTTP API available even if Telegram polling cannot start.
-            # The bot can be repaired/restarted without taking down Mini App requests.
-            log.exception("Telegram bot startup failed; HTTP API will remain available")
+            # Keep the HTTP API available even if Telegram profile sync fails.
+            log.exception("Telegram profile sync failed; HTTP API will remain available")
     else:
         log.warning("BOT_TOKEN is not configured; API starts without Telegram bot")
     try:
         yield
     finally:
-        if polling_task:
-            await DP.stop_polling()
-            try:
-                await polling_task
-            except asyncio.CancelledError:
-                pass
-            except Exception:
-                log.exception("Telegram polling stopped with an error")
         if BOT:
             await BOT.session.close()
 
