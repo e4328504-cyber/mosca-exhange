@@ -518,12 +518,24 @@ async def create_order(payload: OrderIn, x_telegram_init_data: str = Header(defa
         + f"ФИО: {full_name}\nКошелёк: {deposit_wallet if payload.side == 'sell' else payload.wallet}\n"
         + f"Telegram ID: {user['id']}"
     )
+    async def notify_order():
+        if not BOT:
+            return
+        async def send_safely(chat_id, text_to_send, label):
+            try:
+                await asyncio.wait_for(BOT.send_message(chat_id, text_to_send), timeout=5)
+            except Exception:
+                log.exception("Could not notify %s about order %s", label, order_id)
+        await asyncio.gather(
+            *(send_safely(admin_id, message_text, f"admin {admin_id}") for admin_id in ADMIN_IDS),
+            *([send_safely(user["id"], f"Заявка №{public_id} принята. Статус: новая.", "user")]
+              if user["id"] else [])
+        )
+
     if BOT:
-        for admin_id in ADMIN_IDS:
-            try: await BOT.send_message(admin_id, message_text)
-            except Exception: log.exception("Could not notify admin %s about order %s", admin_id, order_id)
-        try: await BOT.send_message(user["id"], f"Заявка №{public_id} принята. Статус: новая.")
-        except Exception: log.exception("Could not notify user about order %s", order_id)
+        # The order and its deposit wallet are already committed. Do not make
+        # the customer's response wait for Telegram's notification service.
+        asyncio.create_task(notify_order())
     return {
         "id": order_id, "public_id": public_id, "deposit_wallet": deposit_wallet, "status": "new",
         "message": ("Переведите USDT (TRC-20) на указанный выше одноразовый адрес. Минимум: 300 USDT. Максимум: 100 000 USDT. Если в течение 20 минут не пришло сообщение о зачислении, напишите в поддержку. Срок действия кошелька — 30 минут."
