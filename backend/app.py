@@ -125,6 +125,9 @@ def db():
     columns = {row["name"] for row in conn.execute("PRAGMA table_info(orders)").fetchall()}
     if "public_id" not in columns:
         conn.execute("ALTER TABLE orders ADD COLUMN public_id INTEGER")
+    if "request_key" not in columns:
+        conn.execute("ALTER TABLE orders ADD COLUMN request_key TEXT")
+    conn.execute("CREATE UNIQUE INDEX IF NOT EXISTS idx_orders_request_key ON orders(request_key) WHERE request_key IS NOT NULL")
     conn.execute("""CREATE TABLE IF NOT EXISTS sell_wallet_reservations (
         wallet TEXT PRIMARY KEY, order_id INTEGER NOT NULL UNIQUE, reserved_at INTEGER NOT NULL
     )""")
@@ -184,6 +187,7 @@ class OrderIn(BaseModel):
     first_name: str = Field(min_length=1, max_length=80)
     middle_name: str = Field(default="", max_length=80)
     wallet: str | None = Field(default=None, min_length=34, max_length=34)
+    request_key: str | None = Field(default=None, min_length=16, max_length=80, pattern=r"^[A-Za-z0-9._:-]+$")
 
 
 class RateIn(BaseModel):
@@ -463,13 +467,9 @@ def configured_sell_wallets():
 
 @app.post("/api/orders")
 async def create_order(payload: OrderIn, x_telegram_init_data: str = Header(default="")):
-    # While the Telegram bot token is not configured, allow sell-order intake
-    # without Telegram identity so the customer can still receive a reserved
-    # deposit address. These guest orders are stored with tg_id=0 and remain
-    # visible to admins; Telegram notifications/history are unavailable.
     if payload.side == "sell":
-        # A sale request must not be lost because Telegram initData is absent,
-        # expired, or signed with a token that has just been rotated.
+        # Preserve the existing sale-intake behavior: a Telegram auth problem
+        # must not silently discard a sale request.
         try:
             user = current_user(x_telegram_init_data) if x_telegram_init_data else {"id": 0, "username": ""}
         except HTTPException as exc:
@@ -477,55 +477,123 @@ async def create_order(payload: OrderIn, x_telegram_init_data: str = Header(defa
             user = {"id": 0, "username": ""}
     else:
         user = current_user(x_telegram_init_data)
+
     if payload.side == "buy" and (payload.amount <= 0 or not payload.wallet or not TRON_RE.fullmatch(payload.wallet)):
         raise HTTPException(422, "Для покупки укажите сумму и корректный TRC-20 адрес")
     if payload.side == "sell" and payload.wallet:
         raise HTTPException(422, "Для продажи адрес выдаётся автоматически")
+
     full_name = " ".join(part for part in (payload.last_name, payload.first_name, payload.middle_name) if part)
+    now = int(time.time())
     conn = db()
     deposit_wallet = None
+    order_id = None
+    public_id = None
     try:
+        # Serialize allocation and insertion. This prevents two simultaneous
+        # requests from reserving the same deposit address or public order ID.
         conn.execute("BEGIN IMMEDIATE")
+
+        # A retry after a network timeout must return the original order,
+        # not create a second one.
+        if payload.side == "sell" and payload.request_key:
+            existing = conn.execute(
+                "SELECT id, public_id, wallet, status FROM orders WHERE request_key=? AND side='sell'",
+                (payload.request_key,),
+            ).fetchone()
+            if existing:
+                conn.commit()
+                conn.close()
+                return {
+                    "id": existing["id"],
+                    "public_id": existing["public_id"] or existing["id"],
+                    "deposit_wallet": existing["wallet"],
+                    "status": existing["status"],
+                    "message": "Заявка уже создана. Переведите USDT (TRC-20) на указанный выше одноразовый адрес. Минимум: 300 USDT. Максимум: 100 000 USDT. Срок действия кошелька — 30 минут.",
+                }
+
         if payload.side == "sell":
             configured = configured_sell_wallets()
             if not configured:
-                raise HTTPException(503, "Добавьте TRC-20 адреса в backend/sell_wallets.txt")
-            # Always choose randomly from all configured public addresses.
-            # Do not block a new request when all three addresses were used before.
-            deposit_wallet = secrets.choice(configured)
-        cur = conn.execute("""INSERT INTO orders(tg_id, username, side, amount, full_name, wallet, created_at)
-            VALUES(?, ?, ?, ?, ?, ?, ?)""",
-            (user["id"], user.get("username", ""), payload.side, payload.amount, full_name,
-             deposit_wallet if payload.side == "sell" else payload.wallet, int(time.time())))
+                raise HTTPException(503, "Не настроены адреса для продажи. Обратитесь в поддержку.")
+
+            # Deposit addresses are one-time for a 30-minute reservation window.
+            # Expired reservations are released; currently active orders remain reserved.
+            cutoff = now - 30 * 60
+            conn.execute("DELETE FROM sell_wallet_reservations WHERE reserved_at<=?", (cutoff,))
+            reserved = {
+                row["wallet"]
+                for row in conn.execute(
+                    "SELECT wallet FROM sell_wallet_reservations"
+                ).fetchall()
+            }
+            active_recent = {
+                row["wallet"]
+                for row in conn.execute(
+                    """SELECT wallet FROM orders
+                       WHERE side='sell' AND status NOT IN ('completed','cancelled')
+                         AND created_at>?""",
+                    (cutoff,),
+                ).fetchall()
+            }
+            available = [address for address in configured if address not in reserved and address not in active_recent]
+            if not available:
+                raise HTTPException(
+                    503,
+                    "Сейчас все одноразовые кошельки заняты. Попробуйте через несколько минут или обратитесь в поддержку.",
+                )
+            deposit_wallet = secrets.choice(available)
+
+        cur = conn.execute(
+            """INSERT INTO orders(tg_id, username, side, amount, full_name, wallet, status, created_at, request_key)
+               VALUES(?, ?, ?, ?, ?, ?, 'new', ?, ?)""",
+            (
+                user["id"], user.get("username", ""), payload.side, payload.amount, full_name,
+                deposit_wallet if payload.side == "sell" else payload.wallet, now,
+                payload.request_key if payload.side == "sell" else None,
+            ),
+        )
         order_id = cur.lastrowid
-        public_id = order_id
+
+        used = {
+            row["public_id"]
+            for row in conn.execute("SELECT public_id FROM orders WHERE public_id IS NOT NULL").fetchall()
+        }
+        free_numbers = [number for number in range(8637, 9369) if number not in used]
+        if not free_numbers:
+            raise HTTPException(503, "Свободные номера заявок закончились. Обратитесь к оператору.")
+        public_id = secrets.choice(free_numbers)
+        conn.execute("UPDATE orders SET public_id=? WHERE id=?", (public_id, order_id))
+
         if payload.side == "sell":
-            used = {r["public_id"] for r in conn.execute("SELECT public_id FROM orders WHERE public_id IS NOT NULL").fetchall()}
-            free = [n for n in range(8637, 9369) if n not in used]
-            if not free:
-                raise HTTPException(503, "Свободные номера заявок закончились. Обратитесь к оператору.")
-            public_id = secrets.choice(free)
-            conn.execute("UPDATE orders SET public_id=? WHERE id=?", (public_id, order_id))
+            conn.execute(
+                "INSERT INTO sell_wallet_reservations(wallet, order_id, reserved_at) VALUES(?, ?, ?)",
+                (deposit_wallet, order_id, now),
+            )
         conn.commit()
     except Exception:
         conn.rollback()
         conn.close()
         raise
     conn.close()
+
     message_text = (
         f"Новая заявка №{public_id}\nОперация: {'Покупка' if payload.side == 'buy' else 'Продажа'} USDT\n"
         + (f"Сумма: {payload.amount:g}\n" if payload.side == "buy" else "")
         + f"ФИО: {full_name}\nКошелёк: {deposit_wallet if payload.side == 'sell' else payload.wallet}\n"
         + f"Telegram ID: {user['id']}"
     )
+
     async def notify_order():
         if not BOT:
             return
+
         async def send_safely(chat_id, text_to_send, label):
             try:
                 await asyncio.wait_for(BOT.send_message(chat_id, text_to_send), timeout=5)
             except Exception:
                 log.exception("Could not notify %s about order %s", label, order_id)
+
         await asyncio.gather(
             *(send_safely(admin_id, message_text, f"admin {admin_id}") for admin_id in ADMIN_IDS),
             *([send_safely(user["id"], f"Заявка №{public_id} принята. Статус: новая.", "user")]
@@ -533,14 +601,21 @@ async def create_order(payload: OrderIn, x_telegram_init_data: str = Header(defa
         )
 
     if BOT:
-        # The order and its deposit wallet are already committed. Do not make
-        # the customer's response wait for Telegram's notification service.
+        # Customer response does not wait for Telegram notification delivery.
         asyncio.create_task(notify_order())
+
     return {
-        "id": order_id, "public_id": public_id, "deposit_wallet": deposit_wallet, "status": "new",
-        "message": ("Переведите USDT (TRC-20) на указанный выше одноразовый адрес. Минимум: 300 USDT. Максимум: 100 000 USDT. Если в течение 20 минут не пришло сообщение о зачислении, напишите в поддержку. Срок действия кошелька — 30 минут."
-                    if payload.side == "sell" else
-                    "Заявка принята и передана оператору. Обмен не считается исполненным до подтверждения оператора.")
+        "id": order_id,
+        "public_id": public_id,
+        "deposit_wallet": deposit_wallet,
+        "status": "new",
+        "message": (
+            "Переведите USDT (TRC-20) на указанный выше одноразовый адрес. Минимум: 300 USDT. "
+            "Максимум: 100 000 USDT. Если в течение 20 минут не пришло сообщение о зачислении, "
+            "напишите в поддержку. Срок действия кошелька — 30 минут."
+            if payload.side == "sell" else
+            "Заявка принята и передана оператору. Обмен не считается исполненным до подтверждения оператора."
+        ),
     }
 
 @app.get("/api/orders")
