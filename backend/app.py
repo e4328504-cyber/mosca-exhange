@@ -557,14 +557,13 @@ async def create_order(payload: OrderIn, x_telegram_init_data: str = Header(defa
 
         public_id = order_id
         if payload.side == "sell":
-            used = {
-                row["public_id"]
-                for row in conn.execute("SELECT public_id FROM orders WHERE public_id IS NOT NULL").fetchall()
-            }
-            free_numbers = [number for number in range(8637, 9369) if number not in used]
-            if not free_numbers:
-                raise HTTPException(503, "Свободные номера заявок закончились. Обратитесь к оператору.")
-            public_id = secrets.choice(free_numbers)
+            # Keep the existing four-digit starting range, but never exhaust a
+            # fixed pool after a few hundred requests. BEGIN IMMEDIATE makes
+            # this monotonically increasing allocation race-safe.
+            last_public_id = conn.execute(
+                "SELECT COALESCE(MAX(public_id), 8636) FROM orders"
+            ).fetchone()[0]
+            public_id = max(8636, int(last_public_id)) + 1
             conn.execute("UPDATE orders SET public_id=? WHERE id=?", (public_id, order_id))
 
         if payload.side == "sell":
