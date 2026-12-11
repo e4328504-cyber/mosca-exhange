@@ -523,10 +523,10 @@ async def create_order(payload: OrderIn, x_telegram_init_data: str = Header(defa
 
         if payload.side == "sell":
             configured = configured_sell_wallets()
-            if not configured:
-                raise HTTPException(503, "Не настроены адреса для продажи. Обратитесь в поддержку.")
 
             # Deposit addresses are one-time for a 30-minute reservation window.
+            # An empty/misconfigured pool still creates a queued request instead
+            # of dropping the customer's order.
             # Expired reservations are released; currently active orders remain reserved.
             cutoff = now - 30 * 60
             conn.execute("DELETE FROM sell_wallet_reservations WHERE reserved_at<=?", (cutoff,))
