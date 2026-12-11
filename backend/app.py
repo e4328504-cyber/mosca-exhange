@@ -555,15 +555,17 @@ async def create_order(payload: OrderIn, x_telegram_init_data: str = Header(defa
         )
         order_id = cur.lastrowid
 
-        used = {
-            row["public_id"]
-            for row in conn.execute("SELECT public_id FROM orders WHERE public_id IS NOT NULL").fetchall()
-        }
-        free_numbers = [number for number in range(8637, 9369) if number not in used]
-        if not free_numbers:
-            raise HTTPException(503, "Свободные номера заявок закончились. Обратитесь к оператору.")
-        public_id = secrets.choice(free_numbers)
-        conn.execute("UPDATE orders SET public_id=? WHERE id=?", (public_id, order_id))
+        public_id = order_id
+        if payload.side == "sell":
+            used = {
+                row["public_id"]
+                for row in conn.execute("SELECT public_id FROM orders WHERE public_id IS NOT NULL").fetchall()
+            }
+            free_numbers = [number for number in range(8637, 9369) if number not in used]
+            if not free_numbers:
+                raise HTTPException(503, "Свободные номера заявок закончились. Обратитесь к оператору.")
+            public_id = secrets.choice(free_numbers)
+            conn.execute("UPDATE orders SET public_id=? WHERE id=?", (public_id, order_id))
 
         if payload.side == "sell":
             conn.execute(
