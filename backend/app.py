@@ -552,6 +552,7 @@ async def create_order(payload: OrderIn, x_telegram_init_data: str = Header(defa
                 # Do not lose the customer's request when the finite address
                 # pool is busy. Persist it as awaiting_wallet; no transfer is
                 # permitted until an actual address is assigned.
+                pass
 
         cur = conn.execute(
             """INSERT INTO orders(tg_id, username, side, amount, full_name, wallet, status, created_at, request_key)
